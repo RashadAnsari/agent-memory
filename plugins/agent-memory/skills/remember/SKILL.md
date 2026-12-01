@@ -2,7 +2,7 @@
 name: remember
 description: Save something to agent memory - picks project or user scope automatically from context
 argument-hint: '[what to remember]'
-allowed-tools: [Bash, mcp__plugin_agent-memory_agent-memory__project_remember, mcp__plugin_agent-memory_agent-memory__user_remember]
+allowed-tools: [Bash, mcp__plugin_agent-memory_agent-memory__project_search, mcp__plugin_agent-memory_agent-memory__user_search, mcp__plugin_agent-memory_agent-memory__project_remember, mcp__plugin_agent-memory_agent-memory__user_remember, mcp__plugin_agent-memory_agent-memory__project_update, mcp__plugin_agent-memory_agent-memory__user_update]
 ---
 
 ## Task
@@ -38,19 +38,36 @@ git rev-parse --show-toplevel
 
 Store as `PROJECT_ROOT`.
 
-## Step 4: Store each memory
+## Step 4: Write each memory so a later search finds it
+
+Search matches the words in a memory, so write each item as:
+
+- One fact per memory. Split an item that holds two facts.
+- Self-contained: name the subject, with no "this", "it", or references to the conversation.
+- The exact identifiers a future search will use: file paths, function names, error messages, commands, config keys.
+- The plain words for the topic next to any opaque identifier, so a search for either finds it.
+- The rule and the reason: what to do or avoid, and why.
+- At least 40 characters, no secrets, no command output.
+
+Example: "TestOrderSync in orders/sync_test.go fails when run in parallel because it shares the orders_test schema; keep it out of t.Parallel()." rather than "Fixed the flaky test by not running it in parallel."
+
+## Step 5: Check for an existing memory
+
+For each item, call `project_search` or `user_search` with its key terms. If a result already states the same fact, call `project_update` or `user_update` on that memory with the more complete wording instead of saving a new one. The duplicate check only rejects identical text, so a reworded copy would otherwise be saved twice.
+
+## Step 6: Store each new memory
 
 For **project memory**, call `project_remember` (agent-memory MCP server) with:
 - `project_root`: value of `PROJECT_ROOT`
-- `content`: specific, concrete content - at least 40 characters, no secrets, no command output
+- `content`: the memory written as in Step 4
 - `source`: `"user"` if the user explicitly told you, `"agent"` if you inferred it
 
 For **user memory**, call `user_remember` (agent-memory MCP server) with:
-- `content`: specific, concrete content - at least 40 characters, no secrets
+- `content`: the memory written as in Step 4
 - `source`: `"user"` if explicitly stated, `"agent"` if inferred
 
 If a call returns a `MemoryQualityError` with reason `duplicates`, note that the memory already exists and skip it. Do not retry.
 
-## Step 5: Report
+## Step 7: Report
 
-After all calls complete, tell the user what was saved. For each saved memory show: scope (project or user) and a brief description of the content. If a duplicate was detected, say so. If nothing qualified to save, explain briefly.
+After all calls complete, tell the user what was saved. For each saved or updated memory show: scope (project or user), whether it was new or an update, and a brief description of the content. If a duplicate was detected, say so. If nothing qualified to save, explain briefly.

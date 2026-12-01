@@ -11,7 +11,7 @@ from ..embedding import EMBEDDING_DIM
 from ._project_memories import ProjectMemoriesMixin
 from ._projects import ProjectsMixin
 from ._user_memories import UserMemoriesMixin
-from ._utils import pack_vector
+from ._utils import keyword_query, pack_vector
 
 # Python 3.12 deprecated the built-in sqlite3 datetime adapter. Yoyo triggers it
 # when logging migration timestamps. Registering an explicit adapter fixes the root cause.
@@ -53,12 +53,60 @@ class AgentMemoryStore(ProjectsMixin, ProjectMemoriesMixin, UserMemoriesMixin):
             self._conn.rollback()
             raise
 
-    def _write_embedding(self, table: str, memory_id: int, vector: list[float]) -> None:
+    def _write_embedding(self, table: str, memory_id: int, vector: list[float], **columns: object) -> None:
+        values = {"memory_id": memory_id, **columns, "embedding": pack_vector(vector)}
         self._conn.execute(f"DELETE FROM {table} WHERE memory_id = ?", (memory_id,))
         self._conn.execute(
-            f"INSERT INTO {table} (memory_id, embedding) VALUES (?, ?)",
-            (memory_id, pack_vector(vector)),
+            f"INSERT INTO {table} ({', '.join(values)}) VALUES ({', '.join('?' * len(values))})",
+            tuple(values.values()),
         )
+
+    def _archive_embedding(self, table: str, memory_id: int) -> None:
+        self._conn.execute(f"UPDATE {table} SET archived = 1 WHERE memory_id = ?", (memory_id,))
+
+    def _candidate_ids(
+        self,
+        kind: str,
+        query_vector: bytes,
+        query: str,
+        limit: int,
+        include_archived: bool,
+        project_id: int | None = None,
+    ) -> set[int]:
+        """Ids of the `limit` nearest memories by embedding plus the `limit` best keyword matches.
+
+        `kind` is "project" or "user". Filters run inside both searches, so memories of
+        other projects and archived memories never take a place in either list.
+        """
+        memories = f"{kind}_memories"
+        vec_filters, fts_filters, filter_params = [], [], []
+        if project_id is not None:
+            vec_filters.append("project_id = ?")
+            fts_filters.append(f"{memories}.project_id = ?")
+            filter_params.append(project_id)
+        if not include_archived:
+            vec_filters.append("archived = 0")
+            fts_filters.append(f"{memories}.archived_at IS NULL")
+
+        rows = self._conn.execute(
+            f"SELECT memory_id FROM {kind}_memory_vec WHERE embedding MATCH ? AND k = ?"
+            + "".join(f" AND {f}" for f in vec_filters),
+            (query_vector, limit, *filter_params),
+        ).fetchall()
+        ids = {r[0] for r in rows}
+
+        fts_query = keyword_query(query)
+        if fts_query:
+            rows = self._conn.execute(
+                f"SELECT {memories}.id FROM {kind}_memory_fts"
+                f" JOIN {memories} ON {memories}.id = {kind}_memory_fts.rowid"
+                f" WHERE {kind}_memory_fts MATCH ?"
+                + "".join(f" AND {f}" for f in fts_filters)
+                + " ORDER BY rank LIMIT ?",
+                (fts_query, *filter_params, limit),
+            ).fetchall()
+            ids.update(r[0] for r in rows)
+        return ids
 
     def _apply_migrations(self, db_path: str) -> None:
         uri = f"sqlite:///{db_path}"
@@ -110,13 +158,40 @@ class AgentMemoryStore(ProjectsMixin, ProjectMemoriesMixin, UserMemoriesMixin):
         return applied
 
     def _ensure_vec_tables(self) -> None:
-        self._conn.executescript(f"""
-            CREATE VIRTUAL TABLE IF NOT EXISTS project_memory_vec USING vec0(
-                memory_id INTEGER PRIMARY KEY,
-                embedding float[{EMBEDDING_DIM}]
-            );
-            CREATE VIRTUAL TABLE IF NOT EXISTS user_memory_vec USING vec0(
-                memory_id INTEGER PRIMARY KEY,
-                embedding float[{EMBEDDING_DIM}]
-            );
-        """)
+        self._ensure_vec_table("project_memory_vec", "project_memories", ["project_id"])
+        self._ensure_vec_table("user_memory_vec", "user_memories", [])
+
+    def _ensure_vec_table(self, table: str, memories: str, partition_keys: list[str]) -> None:
+        """Create the vec0 table, or rebuild it when its stored definition differs.
+
+        Search filters by project and archived state inside the KNN query, so both live
+        in the vec0 table: the project as a partition key, archived as a metadata column.
+        A rebuild copies every stored embedding and reads both values from `memories`.
+        """
+        columns = ["memory_id INTEGER PRIMARY KEY"]
+        columns += [f"{key} INTEGER PARTITION KEY" for key in partition_keys]
+        columns += ["archived BOOLEAN", f"embedding float[{EMBEDDING_DIM}]"]
+        definition = f"CREATE VIRTUAL TABLE {table} USING vec0({', '.join(columns)})"
+
+        with self._transaction():
+            # Several servers can start at once; the write lock makes one of them do the rebuild.
+            self._conn.execute("BEGIN IMMEDIATE")
+            row = self._conn.execute("SELECT sql FROM sqlite_master WHERE name = ?", (table,)).fetchone()
+            if row and row[0] == definition:
+                return
+            embeddings = []
+            if row:
+                embeddings = self._conn.execute(
+                    f"SELECT {table}.memory_id, {table}.embedding,"
+                    + "".join(f" {memories}.{key}," for key in partition_keys)
+                    + f" {memories}.archived_at IS NOT NULL"
+                    f" FROM {table} JOIN {memories} ON {memories}.id = {table}.memory_id"
+                ).fetchall()
+                self._conn.execute(f"DROP TABLE {table}")
+                logger.info("rebuilding %s with %d embeddings", table, len(embeddings))
+            self._conn.execute(definition)
+            names = ["memory_id", "embedding", *partition_keys, "archived"]
+            self._conn.executemany(
+                f"INSERT INTO {table} ({', '.join(names)}) VALUES ({', '.join('?' * len(names))})",
+                [tuple(r) for r in embeddings],
+            )

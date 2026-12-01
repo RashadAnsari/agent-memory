@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 import sqlite3
 import struct
 from datetime import UTC, datetime
@@ -19,6 +20,16 @@ def now_iso() -> str:
 
 def pack_vector(vector: list[float]) -> bytes:
     return struct.pack(f"{len(vector)}f", *vector)
+
+
+def keyword_query(text: str) -> str | None:
+    """FTS5 query matching memories that contain any word of `text`, or None when it has no words.
+
+    Each word is quoted, so FTS5 operators in the text are searched as plain words. A word
+    such as `resolve_tenant_id` becomes a phrase that matches the identifier exactly.
+    """
+    words = re.findall(r"\w+", text)
+    return " OR ".join(f'"{word}"' for word in words) or None
 
 
 def parse_json_array(value: str) -> list[str]:

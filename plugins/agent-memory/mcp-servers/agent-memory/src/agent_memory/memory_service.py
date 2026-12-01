@@ -1,12 +1,17 @@
 import logging
 from datetime import UTC, datetime, timedelta
 
+from . import rerank
 from .db import AgentMemoryStore, pack_vector
 from .embedding import embed_one
 from .quality import evaluate_memory_quality, evaluate_user_memory_quality, looks_like_secret
 from .types import ProjectMemoryRecord, UserMemoryRecord
 
 logger = logging.getLogger(__name__)
+
+# Each of the embedding search and the keyword search contributes at least this many
+# candidates; the reranker then scores all of them.
+_MIN_CANDIDATES = 20
 
 
 class MemoryQualityError(ValueError):
@@ -22,6 +27,16 @@ def _clean_optional(value: str | None) -> str | None:
 
 def _clamp(value: int, lo: int, hi: int) -> int:
     return max(lo, min(hi, value))
+
+
+async def _relevant[M: (ProjectMemoryRecord, UserMemoryRecord)](
+    query: str, candidates: list[M], limit: int, offset: int
+) -> list[M]:
+    """The candidates the reranker scores as relevant to the query, best first, paginated."""
+    scores = await rerank.score(query, [c.content for c in candidates])
+    ranked = sorted(zip(scores, candidates, strict=True), key=lambda pair: pair[0], reverse=True)
+    relevant = [memory for s, memory in ranked if s >= rerank.RELEVANCE_CUTOFF]
+    return relevant[offset : offset + limit]
 
 
 class ProjectMemoryService:
@@ -66,28 +81,21 @@ class ProjectMemoryService:
         limit = _clamp(k, 1, 25)
         skip = _clamp(offset, 0, 100)
 
-        if all_projects:
-            query_vector = pack_vector(await embed_one(query))
-            return self._store.search_all_project_memories(
-                query_vector=query_vector,
-                limit=limit,
-                offset=skip,
-                include_archived=include_archived,
-            )
+        project_id = None
+        if not all_projects:
+            project = self._store.get_project(project_root)
+            if not project:
+                return []
+            project_id = project.id
 
-        project = self._store.get_project(project_root)
-        if not project:
-            return []
-
-        query_vector = pack_vector(await embed_one(query))
-
-        return self._store.search_project_memories(
-            project_id=project.id,
-            query_vector=query_vector,
-            limit=limit,
-            offset=skip,
+        candidates = self._store.search_project_memories(
+            query_vector=pack_vector(await embed_one(query)),
+            query=query,
+            limit=max(_MIN_CANDIDATES, skip + limit),
+            project_id=project_id,
             include_archived=include_archived,
         )
+        return await _relevant(query, candidates, limit, skip)
 
     def purge_archived(self, project_root: str, days: int = 90) -> int:
         project = self._store.get_project(project_root)
@@ -181,14 +189,13 @@ class UserMemoryService:
         limit = _clamp(k, 1, 25)
         skip = _clamp(offset, 0, 100)
 
-        query_vector = pack_vector(await embed_one(query))
-
-        return self._store.search_user_memories(
-            query_vector=query_vector,
-            limit=limit,
-            offset=skip,
+        candidates = self._store.search_user_memories(
+            query_vector=pack_vector(await embed_one(query)),
+            query=query,
+            limit=max(_MIN_CANDIDATES, skip + limit),
             include_archived=include_archived,
         )
+        return await _relevant(query, candidates, limit, skip)
 
     def purge_archived(self, days: int = 90) -> int:
         before = (datetime.now(tz=UTC) - timedelta(days=days)).isoformat()

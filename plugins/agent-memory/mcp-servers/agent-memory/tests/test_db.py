@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_memory.db import AgentMemoryStore
+from agent_memory.db import AgentMemoryStore, pack_vector
 from agent_memory.embedding import EMBEDDING_DIM
 
 _DUMMY_VECTOR = [0.0] * EMBEDDING_DIM
@@ -418,3 +418,151 @@ def test_legacy_v2_database_bootstraps_without_remigration(tmp_path):
     assert "002_fingerprint" in applied
 
     agent_store.close()
+
+
+def _axis_vector(axis: int) -> list[float]:
+    vector = [0.0] * EMBEDDING_DIM
+    vector[axis] = 1.0
+    return vector
+
+
+def _add_project_memory(store, project_id: int, content: str, axis: int):
+    return store.create_project_memory(
+        project_id=project_id, content=content, source=None, source_ref=None, vector=_axis_vector(axis)
+    )
+
+
+def _search_ids(store, axis: int, query: str = "", limit: int = 1, **kwargs) -> set[int]:
+    results = store.search_project_memories(pack_vector(_axis_vector(axis)), query, limit, **kwargs)
+    return {m.id for m in results}
+
+
+def _git_dir(path: Path) -> str:
+    path.mkdir(exist_ok=True)
+    subprocess.run(["git", "init"], cwd=str(path), capture_output=True, check=False)
+    return str(path)
+
+
+def test_project_search_is_not_crowded_out_by_other_projects(bare_store, tmp_path):
+    project_a = bare_store.get_or_create_project(_git_dir(tmp_path / "a"))
+    project_b = bare_store.get_or_create_project(_git_dir(tmp_path / "b"))
+    for i in range(5):
+        _add_project_memory(bare_store, project_b.id, f"Project B memory number {i} about something else.", axis=0)
+    own = _add_project_memory(bare_store, project_a.id, "Project A memory that is far from the query.", axis=1)
+
+    assert _search_ids(bare_store, axis=0, project_id=project_a.id) == {own.id}
+
+
+def test_project_search_is_not_crowded_out_by_archived_memories(bare_store, tmp_path):
+    project = bare_store.get_or_create_project(str(tmp_path))
+    for i in range(5):
+        archived = _add_project_memory(bare_store, project.id, f"Archived memory number {i}.", axis=0)
+        bare_store.archive_project_memory(archived.id)
+    active = _add_project_memory(bare_store, project.id, "Active memory that is far from the query.", axis=1)
+
+    assert _search_ids(bare_store, axis=0, project_id=project.id) == {active.id}
+    assert active.id not in _search_ids(bare_store, axis=0, project_id=project.id, include_archived=True)
+
+
+def test_user_search_is_not_crowded_out_by_archived_memories(bare_store):
+    for i in range(5):
+        archived = bare_store.create_user_memory(f"Archived user memory {i}.", None, None, _axis_vector(0))
+        bare_store.archive_user_memory(archived.id)
+    active = bare_store.create_user_memory("Active user memory far from the query.", None, None, _axis_vector(1))
+
+    results = bare_store.search_user_memories(pack_vector(_axis_vector(0)), "", 1)
+    assert [m.id for m in results] == [active.id]
+
+
+def test_keyword_search_finds_memory_far_by_embedding(bare_store, tmp_path):
+    project = bare_store.get_or_create_project(str(tmp_path))
+    for i in range(5):
+        _add_project_memory(bare_store, project.id, f"Nearby memory number {i} without the identifier.", axis=0)
+    target = _add_project_memory(
+        bare_store, project.id, "ERR_CONN_RESET means the upstream pod was OOM-killed.", axis=1
+    )
+
+    assert target.id not in _search_ids(bare_store, axis=0, project_id=project.id)
+    assert target.id in _search_ids(bare_store, axis=0, query="ERR_CONN_RESET", project_id=project.id)
+
+
+def test_keyword_search_ignores_fts_syntax_in_query(bare_store, tmp_path):
+    project = bare_store.get_or_create_project(str(tmp_path))
+    target = _add_project_memory(bare_store, project.id, "Use NOT NULL columns for required fields.", axis=1)
+
+    for query in ['"unbalanced quote', "NOT", "a AND OR b", "c++ (x)*", "?!"]:
+        bare_store.search_project_memories(pack_vector(_axis_vector(0)), query, 5, project_id=project.id)
+    assert target.id in _search_ids(bare_store, axis=0, query="NOT NULL", project_id=project.id)
+
+
+def test_keyword_index_follows_updates_and_deletes(bare_store, tmp_path):
+    project = bare_store.get_or_create_project(str(tmp_path))
+    nearest = _add_project_memory(bare_store, project.id, "Nearest memory, returned by the embedding search.", axis=0)
+    memory = _add_project_memory(bare_store, project.id, "The billing cron job runs at 02:15 UTC.", axis=1)
+
+    bare_store.update_project_memory(memory.id, content="The invoicing cron job runs at 03:30 UTC.", archived_at=None)
+    assert _search_ids(bare_store, axis=0, query="billing", project_id=project.id) == {nearest.id}
+    assert _search_ids(bare_store, axis=0, query="invoicing", project_id=project.id) == {nearest.id, memory.id}
+
+    bare_store.hard_delete_project_memory(memory.id, project.id)
+    assert _search_ids(bare_store, axis=0, query="invoicing", project_id=project.id) == {nearest.id}
+
+
+def test_search_all_projects_includes_provenance(bare_store, tmp_path):
+    project = bare_store.get_or_create_project(str(tmp_path))
+    memory = _add_project_memory(bare_store, project.id, "Memory with a project name attached.", axis=0)
+
+    [found] = bare_store.search_project_memories(pack_vector(_axis_vector(0)), "", 1)
+    assert (found.id, found.project_name, found.project_root) == (memory.id, project.name, project.root_path)
+
+
+def test_unpartitioned_database_gains_partitions_and_keyword_index(tmp_path):
+    """A database with unpartitioned vector tables and no keyword index keeps its
+    embeddings and becomes searchable by project, archived state, and keyword."""
+    db_path = str(tmp_path / "memory.sqlite")
+    store = AgentMemoryStore(db_path)
+    project = store.get_or_create_project(_git_dir(tmp_path))
+    kept = _add_project_memory(store, project.id, "Kafka topic orders-v2 is partitioned by customer_id.", axis=0)
+    archived = _add_project_memory(store, project.id, "Kafka consumers used to commit offsets manually.", axis=0)
+    store.archive_project_memory(archived.id)
+    user = store.create_user_memory("User prefers table-driven tests in Go.", None, None, _axis_vector(0))
+
+    conn = store._conn
+    for table, memories in (("project_memory_vec", "project_memories"), ("user_memory_vec", "user_memories")):
+        rows = conn.execute(f"SELECT memory_id, embedding FROM {table}").fetchall()
+        conn.execute(f"DROP TABLE {table}")
+        conn.execute(
+            f"CREATE VIRTUAL TABLE {table} USING vec0(memory_id INTEGER PRIMARY KEY, embedding float[{EMBEDDING_DIM}])"
+        )
+        conn.executemany(f"INSERT INTO {table} (memory_id, embedding) VALUES (?, ?)", [tuple(r) for r in rows])
+        conn.execute(f"DROP TABLE {memories.replace('memories', 'memory')}_fts")
+    conn.execute("DELETE FROM _yoyo_migration WHERE migration_id = '004_keyword_search'")
+    conn.commit()
+    store.close()
+
+    store = AgentMemoryStore(db_path)
+    try:
+        assert _search_ids(store, axis=0, limit=5, project_id=project.id) == {kept.id}
+        assert _search_ids(store, axis=0, limit=5, project_id=project.id, include_archived=True) == {
+            kept.id,
+            archived.id,
+        }
+        assert _search_ids(store, axis=1, query="customer_id", project_id=project.id) == {kept.id}
+        users = store.search_user_memories(pack_vector(_axis_vector(1)), "table-driven", 1)
+        assert [m.id for m in users] == [user.id]
+    finally:
+        store.close()
+
+
+def test_reopening_database_keeps_embeddings(tmp_path):
+    db_path = str(tmp_path / "memory.sqlite")
+    store = AgentMemoryStore(db_path)
+    project = store.get_or_create_project(_git_dir(tmp_path))
+    memory = _add_project_memory(store, project.id, "Embedding that must survive a reopen.", axis=0)
+    store.close()
+
+    store = AgentMemoryStore(db_path)
+    try:
+        assert _search_ids(store, axis=0, project_id=project.id) == {memory.id}
+    finally:
+        store.close()

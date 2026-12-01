@@ -37,7 +37,7 @@ class UserMemoriesMixin:
             if not memory:
                 raise RuntimeError("Failed to create user memory.")
             logger.info("user memory created id=%s", memory.id)
-            self._write_embedding("user_memory_vec", memory.id, vector)
+            self._write_embedding("user_memory_vec", memory.id, vector, archived=False)
         return memory
 
     def update_user_memory(
@@ -66,7 +66,9 @@ class UserMemoriesMixin:
                 raise RuntimeError(f"User memory not found after update: {memory_id}")
             logger.debug("user memory updated id=%s", memory_id)
             if vector is not None:
-                self._write_embedding("user_memory_vec", memory_id, vector)
+                self._write_embedding("user_memory_vec", memory_id, vector, archived=memory.archived_at is not None)
+            elif archived_at is not None:
+                self._archive_embedding("user_memory_vec", memory_id)
         return memory
 
     def archive_user_memory(self, memory_id: int) -> UserMemoryRecord:
@@ -79,6 +81,7 @@ class UserMemoriesMixin:
             memory = self.get_user_memory(memory_id)
             if not memory:
                 raise RuntimeError(f"User memory not found after archive: {memory_id}")
+            self._archive_embedding("user_memory_vec", memory_id)
             logger.info("user memory archived id=%s", memory_id)
         return memory
 
@@ -94,26 +97,17 @@ class UserMemoriesMixin:
     def search_user_memories(
         self,
         query_vector: bytes,
+        query: str,
         limit: int,
-        offset: int = 0,
         include_archived: bool = False,
     ) -> list[UserMemoryRecord]:
-        archived_where = "" if include_archived else "AND user_memories.archived_at IS NULL"
+        """Search candidates: the nearest memories by embedding plus the best keyword matches, unordered."""
+        ids = self._candidate_ids("user", query_vector, query, limit, include_archived)
+        if not ids:
+            return []
         rows = self._conn.execute(
-            f"""WITH knn AS (
-                    SELECT memory_id, distance
-                    FROM user_memory_vec
-                    WHERE embedding MATCH ?
-                      AND k = ?
-                )
-                SELECT user_memories.*
-                FROM knn
-                JOIN user_memories ON user_memories.id = knn.memory_id
-                WHERE 1=1
-                  {archived_where}
-                ORDER BY knn.distance
-                LIMIT ? OFFSET ?""",
-            (query_vector, limit + offset, limit, offset),
+            f"SELECT * FROM user_memories WHERE id IN ({', '.join('?' * len(ids))})",
+            tuple(ids),
         ).fetchall()
         return [map_user_memory(r) for r in rows]
 

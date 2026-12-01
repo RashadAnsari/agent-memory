@@ -44,7 +44,7 @@ These are hard requirements. No exceptions.
 
 You MUST call user memory at the start of every session:
 
-1. Call `user_search` with domain terms relevant to the current task (e.g. `"typescript"`, `"git workflow"`, `"testing"`).
+1. Call `user_search` with domain terms relevant to the current task (e.g. `"typescript"`, `"git workflow"`, `"testing"`), one topic per search. See "Searching Effectively".
 2. Apply what you find throughout the session without being asked.
 
 User memory is a guide, not a constraint. Explicit user instructions in the current session take precedence.
@@ -89,7 +89,7 @@ Every user memory must satisfy all of these:
 **Before each final response (when something durable was learned):**
 ```
 Durable = preference, gotcha, convention, behavior pattern, architecture fact
-1. user_remember for each durable cross-project fact
+1. user_remember for each durable cross-project fact, written as in "Writing Memories That Can Be Found"
 2. source="agent" or source="user", source_ref=<context>
 3. Tell the user what you saved and why, in the same reply
 ```
@@ -109,7 +109,7 @@ Durable = preference, gotcha, convention, behavior pattern, architecture fact
 
 You MUST call project memory before any work on a codebase:
 
-1. Call `project_search` with task-specific terms: file names, function names, domain concepts, error messages.
+1. Call `project_search` with task-specific terms: file names, function names, domain concepts, error messages, one topic per search. See "Searching Effectively".
 2. Verify findings against the actual repo before acting on them.
 
 Memory can be stale. Always confirm what it says against current files, tests, and docs.
@@ -154,7 +154,7 @@ Same rules as user memory:
 **Before each final response (when something durable was learned):**
 ```
 Durable = decision, convention, architecture fact, gotcha, workflow step, dependency quirk
-1. project_remember for each durable repo-scoped fact
+1. project_remember for each durable repo-scoped fact, written as in "Writing Memories That Can Be Found"
 2. source="agent" or source="user", source_ref=<file path, PR, or test command>
 ```
 
@@ -224,14 +224,42 @@ Guardrails:
 
 ## Searching Effectively
 
-Both `project_search` and `user_search` use vector KNN search. Queries and memories are embedded with `BAAI/bge-small-en-v1.5` (384-dimensional), and nearest neighbours are retrieved by cosine distance. This means search finds memories by meaning, not word overlap: "login issue" will surface "authentication problem with tokens" even though the two share no words.
+`project_search` and `user_search` find candidates two ways, by meaning (embeddings) and by keyword, then a reranker reads each candidate next to the query and keeps only the ones it judges relevant, most relevant first. Results are already filtered: expect fewer than `k`, and an empty list means no stored memory matches the words you used.
 
-**Use specific terms, not generic questions:**
-- Good: `"sqlite fts fallback"`, `"migration project_id backfill"`, `"typescript strict return types"`
-- Avoid: `"how does memory work"`, `"what did the user say"`
+The reranker relies on the words in the query, so what you search with decides what you find.
 
-**Use multiple short searches when context is broad:**
-- Search `"authentication"` then `"session token"` rather than `"authentication session token flow"`
+**Search with the terms the memory would contain:** file paths, function and class names, error codes, commands, config keys, library and tool names.
+- Good: `"ERR_CONN_RESET"`, `"resolve_tenant_id"`, `"uv.lock"`, `"Stripe webhook retries"`
+- A question works when it carries such a term: `"why do JWT logins fail early"`
+
+**One topic per search.** Run several short searches instead of one combined query:
+- Search `"unit tests for public functions"`, then `"module layer imports"`, not `"unit test convention module decision"`
+
+**These fail:**
+- Broad queries: `"conventions"`, `"architecture decision"`, `"how does this repo work"`
+- Short synonyms with no word in common with the memory: `"authentication failures"` misses a memory that says "users cannot sign in"
+
+**When a search returns nothing**, search once more with the other words the memory might use (`"login"`, `"sign in"`, `"JWT"`, `"session"`) before concluding that nothing is stored.
+
+---
+
+## Writing Memories That Can Be Found
+
+A memory is only useful if a later search finds it, and search matches the words in the memory. Write each one for the agent who will search for it in a new session:
+
+- **One fact per memory.** A memory holding two facts matches each of them less well; save two memories.
+- **Self-contained.** Name the subject. No "this", "it", "the bug above": the reader has none of your context.
+- **Exact identifiers.** Include the file paths, function names, error messages, commands, and config keys a future search will use.
+- **Plain words too.** Add the everyday term next to an opaque identifier, so a search for either finds it: "Login (JWT auth) fails when ...".
+- **Rule and reason.** Say what to do or avoid and why.
+- **Subject first.** "Kafka consumer group orders-v2 must ...", not "We found out that ...".
+
+| Weak | Strong |
+|---|---|
+| "Fixed the flaky test by not running it in parallel." | "TestOrderSync in orders/sync_test.go fails when run in parallel because it shares the orders_test schema; keep it out of t.Parallel()." |
+| "User doesn't like long answers." | "User wants answers led by the conclusion, with no filler or long introductions." |
+
+**Search before you write.** Search for the fact with its key terms first. If a memory already covers it, correct or extend that one with `project_update` / `user_update`. The duplicate check only catches identical text, so a reworded copy is saved as a second memory.
 
 ---
 

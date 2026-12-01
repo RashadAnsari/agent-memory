@@ -1,0 +1,442 @@
+{
+  "tools": [
+    {
+      "name": "project_remember",
+      "description": "Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. Search for the fact first and use project_update if a memory already covers it: the duplicate check only rejects identical text. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "project_root": {
+            "description": "Absolute path to the project root. Used to scope memory to the correct project.",
+            "type": "string"
+          },
+          "content": {
+            "description": "The durable memory content: one self-contained fact that names its subject, gives the rule and the reason, and includes the exact identifiers (file paths, function names, error messages, commands) and the plain words a future search would use. At least 40 characters or 7 words, non-vague, and secret-free.",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Where this knowledge came from, e.g. 'agent' or 'user'."
+          },
+          "source_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional reference such as a file path, PR number, or test command."
+          }
+        },
+        "required": [
+          "project_root",
+          "content"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "project_search",
+      "description": "Search project memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Call this at task start with specific terms: file names, function names, domain concepts, error messages. Do not use generic questions as queries. An empty list means no stored memory is relevant; before concluding that, retry once with different specific terms. Set all_projects: true only when looking for knowledge from other repositories, such as a similar problem solved elsewhere or a convention shared across projects; memories from other projects may not apply to the current one, so check the project_name/project_root provenance on each result. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "project_root": {
+            "description": "Absolute path to the project root. Used to scope memory to the correct project.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Specific search terms: file names, function names, concepts, or error messages.",
+            "type": "string"
+          },
+          "k": {
+            "default": 8,
+            "description": "Maximum relevant results to return. Default 8, max 25.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip for pagination. Default 0.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "include_archived": {
+            "default": false,
+            "description": "Include soft-deleted memories in results.",
+            "type": "boolean"
+          },
+          "all_projects": {
+            "default": false,
+            "description": "Set true to search the memories of all known projects instead of only this one. Results then include project_name and project_root showing which project each memory belongs to.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project_root",
+          "query"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "project_update",
+      "description": "Correct, refine, or soft-delete a project memory record. Use when a stored memory is inaccurate, incomplete, or outdated: the repo always wins over memory. Prefer updating over forgetting when the core fact is still valid but needs correction. Raises MemoryQualityError if updated content contains secrets. Raises ValueError if memory not found.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "project_root": {
+            "description": "Absolute path to the project root. Used to scope memory to the correct project.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Numeric id of the memory record.",
+            "type": "integer"
+          },
+          "content": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The durable memory content: one self-contained fact that names its subject, gives the rule and the reason, and includes the exact identifiers (file paths, function names, error messages, commands) and the plain words a future search would use. At least 40 characters or 7 words, non-vague, and secret-free."
+          },
+          "archive": {
+            "default": false,
+            "description": "Set true to soft-delete this memory.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project_root",
+          "id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "project_forget",
+      "description": "Soft-delete a project memory so it no longer appears in search results. Default is archive (reversible); set hard_delete: true only when the user explicitly requests permanent removal. A project-scoped audit event is always kept. Raises ValueError if memory not found.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "project_root": {
+            "description": "Absolute path to the project root. Used to scope memory to the correct project.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Numeric id of the memory record.",
+            "type": "integer"
+          },
+          "hard_delete": {
+            "default": false,
+            "description": "Set true to permanently delete the record. An audit event is always kept. Default is soft-delete (archive).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project_root",
+          "id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "project_purge",
+      "description": "Hard-delete archived project memories older than 'days' to prevent unbounded table growth. Safe to call during memory cleanup sessions. Audit events are always preserved. Returns count of records permanently removed.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "project_root": {
+            "description": "Absolute path to the project root. Used to scope memory to the correct project.",
+            "type": "string"
+          },
+          "days": {
+            "default": 90,
+            "description": "Permanently delete archived memories older than this many days.",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_root"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "user_remember",
+      "description": "Store a durable, cross-project fact about the user: their preferences, recurring behaviors, background context, global conventions, tool choices, or communication style. Applied across all projects and sessions. Search for the fact first and use user_update if a memory already covers it: the duplicate check only rejects identical text. Rejected if content is too short, vague, a duplicate, or contains secrets.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "description": "The durable memory content: one self-contained fact that names its subject, gives the rule and the reason, and includes the exact identifiers (file paths, function names, error messages, commands) and the plain words a future search would use. At least 40 characters or 7 words, non-vague, and secret-free.",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Where this was observed, e.g. 'agent' or 'user'."
+          },
+          "source_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional contextual reference."
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "user_search",
+      "description": "Search global user memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Use at session start with task-specific terms to load relevant context. An empty list means no stored memory is relevant; before concluding that, retry once with different specific terms. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Search terms relevant to the current task or domain, e.g. 'typescript', 'git workflow'.",
+            "type": "string"
+          },
+          "k": {
+            "default": 8,
+            "description": "Maximum relevant results to return. Default 8, max 25.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip for pagination. Default 0.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "include_archived": {
+            "default": false,
+            "description": "Include soft-deleted memories in results.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "user_update",
+      "description": "Correct, refine, or soft-delete a user memory record. Use when observed behavior contradicts a stored memory: update rather than ignore stale entries. Secret-containing updates are rejected.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Numeric id of the memory record.",
+            "type": "integer"
+          },
+          "content": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The durable memory content: one self-contained fact that names its subject, gives the rule and the reason, and includes the exact identifiers (file paths, function names, error messages, commands) and the plain words a future search would use. At least 40 characters or 7 words, non-vague, and secret-free."
+          },
+          "archive": {
+            "default": false,
+            "description": "Set true to soft-delete this memory.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "user_forget",
+      "description": "Soft-delete a user memory so it no longer appears in search results. Default is archive (reversible); set hard_delete: true only when the user explicitly requests permanent removal.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Numeric id of the memory record.",
+            "type": "integer"
+          },
+          "hard_delete": {
+            "default": false,
+            "description": "Set true to permanently delete the record. An audit event is always kept. Default is soft-delete (archive).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "user_purge",
+      "description": "Hard-delete archived user memories older than 'days' to prevent unbounded growth. Audit events are always preserved. Returns count of records permanently removed.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "default": 90,
+            "description": "Permanently delete archived user memories older than this many days.",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      }
+    }
+  ]
+}

@@ -11,7 +11,9 @@ logger = logging.getLogger(__name__)
 
 _PROJECT_ROOT_DESC = "Absolute path to the project root. Used to scope memory to the correct project."
 _CONTENT_DESC = (
-    "The durable memory content. Must be specific, at least 40 characters or 7 words, non-vague, and secret-free."
+    "The durable memory content: one self-contained fact that names its subject, gives the rule and the reason,"
+    " and includes the exact identifiers (file paths, function names, error messages, commands) and the plain words"
+    " a future search would use. At least 40 characters or 7 words, non-vague, and secret-free."
 )
 _INCLUDE_ARCHIVED_DESC = "Include soft-deleted memories in results."
 _HARD_DELETE_DESC = (
@@ -37,7 +39,7 @@ def _register_project_tools(mcp: FastMCP, project_service: ProjectMemoryService)
             str | None, Field(description="Optional reference such as a file path, PR number, or test command.")
         ] = None,
     ) -> dict:
-        """Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate."""
+        """Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. Search for the fact first and use project_update if a memory already covers it: the duplicate check only rejects identical text. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate."""
         _log_tool("project_remember", project=project_root)
         mem = await project_service.remember(
             project_root=project_root,
@@ -53,7 +55,7 @@ def _register_project_tools(mcp: FastMCP, project_service: ProjectMemoryService)
         query: Annotated[
             str, Field(description="Specific search terms: file names, function names, concepts, or error messages.")
         ],
-        k: Annotated[int, Field(description="Maximum results to return. Default 8, max 25.", ge=1, le=25)] = 8,
+        k: Annotated[int, Field(description="Maximum relevant results to return. Default 8, max 25.", ge=1, le=25)] = 8,
         offset: Annotated[
             int, Field(description="Number of results to skip for pagination. Default 0.", ge=0, le=100)
         ] = 0,
@@ -66,7 +68,7 @@ def _register_project_tools(mcp: FastMCP, project_service: ProjectMemoryService)
             ),
         ] = False,
     ) -> list:
-        """Vector search across project memory. Call this at task start with specific terms: file names, function names, domain concepts, error messages. Do not use generic questions as queries. Set all_projects: true only when looking for knowledge from other repositories, such as a similar problem solved elsewhere or a convention shared across projects; memories from other projects may not apply to the current one, so check the project_name/project_root provenance on each result. Returns up to k results ordered by semantic relevance, starting at offset for pagination. Raises RuntimeError if embedding fails."""
+        """Search project memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Call this at task start with specific terms: file names, function names, domain concepts, error messages. Do not use generic questions as queries. An empty list means no stored memory is relevant; before concluding that, retry once with different specific terms. Set all_projects: true only when looking for knowledge from other repositories, such as a similar problem solved elsewhere or a convention shared across projects; memories from other projects may not apply to the current one, so check the project_name/project_root provenance on each result. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails."""
         _log_tool("project_search", project=project_root, query=query, k=k, offset=offset, all_projects=all_projects)
         results = await project_service.search(
             project_root=project_root,
@@ -125,7 +127,7 @@ def _register_user_tools(mcp: FastMCP, user_service: UserMemoryService) -> None:
         source: Annotated[str | None, Field(description="Where this was observed, e.g. 'agent' or 'user'.")] = None,
         source_ref: Annotated[str | None, Field(description="Optional contextual reference.")] = None,
     ) -> dict:
-        """Store a durable, cross-project fact about the user: their preferences, recurring behaviors, background context, global conventions, tool choices, or communication style. Applied across all projects and sessions. Rejected if content is too short, vague, a duplicate, or contains secrets."""
+        """Store a durable, cross-project fact about the user: their preferences, recurring behaviors, background context, global conventions, tool choices, or communication style. Applied across all projects and sessions. Search for the fact first and use user_update if a memory already covers it: the duplicate check only rejects identical text. Rejected if content is too short, vague, a duplicate, or contains secrets."""
         _log_tool("user_remember")
         mem = await user_service.remember(
             content=content,
@@ -142,13 +144,13 @@ def _register_user_tools(mcp: FastMCP, user_service: UserMemoryService) -> None:
                 description="Search terms relevant to the current task or domain, e.g. 'typescript', 'git workflow'."
             ),
         ],
-        k: Annotated[int, Field(description="Maximum results to return. Default 8, max 25.", ge=1, le=25)] = 8,
+        k: Annotated[int, Field(description="Maximum relevant results to return. Default 8, max 25.", ge=1, le=25)] = 8,
         offset: Annotated[
             int, Field(description="Number of results to skip for pagination. Default 0.", ge=0, le=100)
         ] = 0,
         include_archived: Annotated[bool, Field(description=_INCLUDE_ARCHIVED_DESC)] = False,
     ) -> list:
-        """Vector search across global user memory. Use at session start with task-specific terms to load relevant context. Returns up to k results ordered by semantic relevance, starting at offset for pagination. Raises RuntimeError if embedding fails."""
+        """Search global user memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Use at session start with task-specific terms to load relevant context. An empty list means no stored memory is relevant; before concluding that, retry once with different specific terms. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails."""
         _log_tool("user_search", query=query, k=k, offset=offset)
         results = await user_service.search(
             query=query,

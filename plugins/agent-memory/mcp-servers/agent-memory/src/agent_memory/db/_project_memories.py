@@ -41,7 +41,7 @@ class ProjectMemoriesMixin:
             if not memory:
                 raise RuntimeError("Failed to create project memory.")
             logger.info("project memory created id=%s project_id=%s", memory.id, project_id)
-            self._write_embedding("project_memory_vec", memory.id, vector)
+            self._write_embedding("project_memory_vec", memory.id, vector, project_id=project_id, archived=False)
         return memory
 
     def update_project_memory(
@@ -70,7 +70,15 @@ class ProjectMemoriesMixin:
                 raise RuntimeError(f"Project memory not found after update: {memory_id}")
             logger.debug("project memory updated id=%s", memory_id)
             if vector is not None:
-                self._write_embedding("project_memory_vec", memory_id, vector)
+                self._write_embedding(
+                    "project_memory_vec",
+                    memory_id,
+                    vector,
+                    project_id=memory.project_id,
+                    archived=memory.archived_at is not None,
+                )
+            elif archived_at is not None:
+                self._archive_embedding("project_memory_vec", memory_id)
         return memory
 
     def archive_project_memory(self, memory_id: int) -> ProjectMemoryRecord:
@@ -83,6 +91,7 @@ class ProjectMemoriesMixin:
             memory = self.get_project_memory(memory_id)
             if not memory:
                 raise RuntimeError(f"Project memory not found after archive: {memory_id}")
+            self._archive_embedding("project_memory_vec", memory_id)
             logger.info("project memory archived id=%s", memory_id)
         return memory
 
@@ -94,56 +103,26 @@ class ProjectMemoriesMixin:
 
     def search_project_memories(
         self,
-        project_id: int,
         query_vector: bytes,
+        query: str,
         limit: int,
-        offset: int = 0,
+        project_id: int | None = None,
         include_archived: bool = False,
     ) -> list[ProjectMemoryRecord]:
-        archived_where = "" if include_archived else "AND project_memories.archived_at IS NULL"
-        rows = self._conn.execute(
-            f"""WITH knn AS (
-                    SELECT memory_id, distance
-                    FROM project_memory_vec
-                    WHERE embedding MATCH ?
-                      AND k = ?
-                )
-                SELECT project_memories.*
-                FROM knn
-                JOIN project_memories ON project_memories.id = knn.memory_id
-                WHERE project_memories.project_id = ?
-                  {archived_where}
-                ORDER BY knn.distance
-                LIMIT ? OFFSET ?""",
-            (query_vector, limit + offset, project_id, limit, offset),
-        ).fetchall()
-        return [map_project_memory(r) for r in rows]
+        """Search candidates: the nearest memories by embedding plus the best keyword matches, unordered.
 
-    def search_all_project_memories(
-        self,
-        query_vector: bytes,
-        limit: int,
-        offset: int = 0,
-        include_archived: bool = False,
-    ) -> list[ProjectMemoryRecord]:
-        archived_where = "" if include_archived else "WHERE project_memories.archived_at IS NULL"
+        With `project_id` set, only that project is searched. Without it, every project is
+        searched and each record carries its project's name and root.
+        """
+        ids = self._candidate_ids("project", query_vector, query, limit, include_archived, project_id)
+        if not ids:
+            return []
+        provenance = ", projects.name AS project_name, projects.root_path AS project_root" if project_id is None else ""
         rows = self._conn.execute(
-            f"""WITH knn AS (
-                    SELECT memory_id, distance
-                    FROM project_memory_vec
-                    WHERE embedding MATCH ?
-                      AND k = ?
-                )
-                SELECT project_memories.*,
-                       projects.name AS project_name,
-                       projects.root_path AS project_root
-                FROM knn
-                JOIN project_memories ON project_memories.id = knn.memory_id
-                JOIN projects ON projects.id = project_memories.project_id
-                {archived_where}
-                ORDER BY knn.distance
-                LIMIT ? OFFSET ?""",
-            (query_vector, limit + offset, limit, offset),
+            f"SELECT project_memories.*{provenance} FROM project_memories"
+            " JOIN projects ON projects.id = project_memories.project_id"
+            f" WHERE project_memories.id IN ({', '.join('?' * len(ids))})",
+            tuple(ids),
         ).fetchall()
         return [map_project_memory(r) for r in rows]
 

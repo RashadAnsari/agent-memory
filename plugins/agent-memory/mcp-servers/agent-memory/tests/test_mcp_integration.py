@@ -48,7 +48,7 @@ async def test_stores_and_retrieves_memory_through_mcp(mcp_server, tmp_dir):
             "project_search",
             {
                 "project_root": str(tmp_dir),
-                "query": "protocol coverage",
+                "query": "MCP integration tests",
                 "k": 5,
             },
         )

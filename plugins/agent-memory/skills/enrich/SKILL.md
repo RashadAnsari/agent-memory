@@ -27,16 +27,7 @@ gh repo view --json nameWithOwner --jq '.nameWithOwner'
 
 Store `PROJECT_ROOT` (from `git rev-parse`) and `REPO` (e.g. `owner/repo`). If `gh` is not authenticated, tell the user to run `gh auth login` and stop.
 
-## Step 2: Load Existing Memory
-
-Call `project_search` with these two queries in parallel to understand what is already captured:
-
-- `"architecture decision convention pattern"`
-- `"gotcha bug workflow dependency"`
-
-Combine results into `EXISTING_MEMORY_SUMMARY`: a compact list of summaries already stored. Extractor agents will use this to avoid rediscovering what is already known.
-
-## Step 3: Fetch Merged PR List
+## Step 2: Fetch Merged PR List
 
 ```bash
 gh pr list --repo {REPO} --state merged --limit 100 \
@@ -48,14 +39,13 @@ Store as `PR_LIST`. Sort puts high-discussion PRs first to maximize signal in th
 
 Extract just the `number` field from each element so you have a flat array `PR_NUMBERS` like `[101, 99, 88, ...]`.
 
-## Step 4: Split Into Batches and Spawn Extractor Agents
+## Step 3: Split Into Batches and Spawn Extractor Agents
 
 Divide `PR_NUMBERS` into batches of 10 (up to 10 batches total). Spawn all batches simultaneously. Do not wait for one to finish before starting the next.
 
 Each extractor agent receives:
 - `REPO`: the owner/repo string
 - `BATCH`: a list of 10 PR numbers
-- `EXISTING_MEMORY_SUMMARY`: the summary from Step 2
 
 Use this prompt for every extractor agent (substituting values):
 
@@ -68,7 +58,6 @@ You are a memory extractor agent. Mine GitHub PR data and return structured memo
 
 REPO: {REPO}
 BATCH: {list of PR numbers}
-EXISTING_MEMORY_SUMMARY: {EXISTING_MEMORY_SUMMARY}
 
 ## Fetch PR Data
 
@@ -108,7 +97,6 @@ INCLUDE:
 - Patterns explicitly adopted or rejected in this PR
 
 EXCLUDE:
-- Facts already covered in EXISTING_MEMORY_SUMMARY
 - Implementation details obvious from reading the code
 - Temporary state or WIP markers ("TODO: fix this later", "needs follow-up")
 - Opinion without a stated reason or outcome
@@ -126,29 +114,36 @@ Each element:
   "source_ref": "PR #<number>"
 }
 
+Write each content so a later search finds it, since search matches the words in a memory:
+- One fact per element. Split a learning that holds two facts.
+- Self-contained: name the subject; no "this PR", "it", or "the change above".
+- Include the exact identifiers a future search will use: file paths, function names, error messages, commands, config keys.
+- Add the plain words for the topic next to any opaque identifier.
+- State the rule and the reason: what to do or avoid, and why.
+
 If a PR has no durable learnings, skip it. If the entire batch has nothing worth storing, return [].
 ```
 
 ---
 
-## Step 5: Collect All Candidates
+## Step 4: Collect All Candidates
 
 Wait for all extractor agents to complete. Parse and merge all returned JSON arrays into a single flat list `ALL_CANDIDATES`.
 
 If parsing an agent's output fails (not valid JSON), log a warning and continue with the others. If all agents returned empty arrays or failed, tell the user "No durable learnings found in the analyzed PRs." and stop.
 
-## Step 6: Deduplicate Within Candidates
+## Step 5: Deduplicate
 
 Within `ALL_CANDIDATES`, merge candidates that describe the same fact. When two candidates overlap:
 
 - Prefer the `content` that is more specific.
 - Set `source_ref` to the earliest PR number that established the rule (e.g. `"PR #42"` if the fact first appeared there).
 
-Also remove any candidate whose content closely matches something already in `EXISTING_MEMORY_SUMMARY`. Use semantic judgment, not exact string matching.
+Then check each remaining candidate against stored memory: call `project_search` with the candidate's key terms (its identifiers and main topic words, not the whole sentence), in parallel across candidates. Drop the candidate if any result already states the same fact.
 
 Store the deduplicated result as `FINAL_CANDIDATES`.
 
-## Step 7: Write to Project Memory
+## Step 6: Write to Project Memory
 
 For each candidate in `FINAL_CANDIDATES`, call `project_remember` with:
 
@@ -161,7 +156,7 @@ Call all writes in parallel. If a call returns `MemoryQualityError` with reason 
 
 Count how many writes succeeded (`WRITTEN_COUNT`) and how many were skipped as duplicates (`SKIPPED_COUNT`).
 
-## Step 8: Report Results
+## Step 7: Report Results
 
 Print a summary:
 

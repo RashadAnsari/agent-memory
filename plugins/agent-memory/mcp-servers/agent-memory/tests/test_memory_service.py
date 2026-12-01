@@ -35,14 +35,13 @@ async def test_subdirectory_path_shares_project_with_git_root(service: ProjectMe
 
     assert mem_root.project_id == mem_sub.project_id
 
-    results_from_root = await service.search(project_root=str(tmp_dir), query="unit test convention module decision")
-    results_from_sub = await service.search(project_root=str(subdir), query="unit test convention module decision")
-
-    root_ids = {m.id for m in results_from_root}
-    sub_ids = {m.id for m in results_from_sub}
-    assert mem_root.id in root_ids
-    assert mem_sub.id in root_ids
-    assert root_ids == sub_ids
+    for query, expected in (
+        ("unit tests for public functions", mem_root),
+        ("module layer imports from API handlers", mem_sub),
+    ):
+        from_root = await service.search(project_root=str(tmp_dir), query=query)
+        from_sub = await service.search(project_root=str(subdir), query=query)
+        assert [m.id for m in from_root] == [m.id for m in from_sub] == [expected.id]
 
 
 async def test_stores_and_searches_durable_memory(service: ProjectMemoryService, tmp_dir):
