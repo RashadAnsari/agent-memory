@@ -83,6 +83,17 @@ This validates the plugin and marketplace, formats, lints, and tests the MCP ser
 
 ---
 
+## Evals Rule
+
+Two eval suites guard behavior that unit tests cannot. They take minutes or model credits, so they are not part of `make local` or CI; run them by hand when a change touches what they measure.
+
+- `make eval-retrieval` measures search quality on `plugins/agent-memory/mcp-servers/agent-memory/evals/retrieval/dataset.json`. Run it, and again with `ARGS="--noise 3000"`, after any change to search, embedding, keyword matching, or reranking. Record a new baseline with `ARGS="--save-baseline"` only when the change is meant to move the numbers, and give the before and after numbers in the pull request.
+- `make eval-agents` runs the agent behavior cases in `plugins/agent-memory/evals/` with `claude plugin eval`. Run it after changing a skill, hook, rule, or tool description. After changing a tool's description or parameters, first regenerate the mocks' tool list with `uv run python evals/export_tools.py` in the server folder.
+
+Cases and dataset entries come from real-world sources, not invented scenarios: a public repository's agent instructions or contributing guide, official documentation, or a real error message. Each dataset memory links its source, and each case names its source in `description`.
+
+---
+
 ## General Rules
 
 - Read this file before doing anything in this repository.

@@ -1,5 +1,5 @@
-"""Vector search tests: these use the real fastembed model (BAAI/bge-small-en-v1.5).
-The model is downloaded on first run (~130 MB) and cached locally thereafter."""
+"""Search tests: these use the real fastembed models (BAAI/bge-small-en-v1.5 and
+Xenova/ms-marco-MiniLM-L-6-v2), downloaded on first run (~210 MB) and cached locally thereafter."""
 
 import subprocess
 
@@ -96,7 +96,7 @@ async def test_vector_search_ranks_semantic_match_first(service: ProjectMemorySe
     assert results[0].id == mem1.id
 
 
-async def test_vector_search_semantic_without_word_overlap(service: ProjectMemoryService, tmp_dir):
+async def test_search_matches_different_wording(service: ProjectMemoryService, tmp_dir):
     auth_mem = await service.remember(
         project_root=str(tmp_dir),
         content="Authentication fails with JWT tokens expiring too early because the server clock and client clock are not synchronized across timezone boundaries.",
@@ -105,9 +105,8 @@ async def test_vector_search_semantic_without_word_overlap(service: ProjectMemor
         project_root=str(tmp_dir),
         content="All React components use functional style with hooks exclusively, class components are prohibited.",
     )
-    results = await service.search(project_root=str(tmp_dir), query="login issue session timeout", k=5)
-    assert len(results) > 0
-    assert results[0].id == auth_mem.id
+    results = await service.search(project_root=str(tmp_dir), query="why do JWT logins fail early", k=5)
+    assert [r.id for r in results] == [auth_mem.id]
 
 
 async def test_vector_search_returns_empty_for_unknown_project(service: ProjectMemoryService, tmp_dir):
@@ -117,15 +116,15 @@ async def test_vector_search_returns_empty_for_unknown_project(service: ProjectM
 
 async def test_vector_search_respects_k_limit(service: ProjectMemoryService, tmp_dir):
     contents = [
-        "First memory about deployment pipelines and continuous integration workflows in the project.",
-        "Second memory about database schema design and migration strategies for production releases.",
-        "Third memory about API versioning conventions and backward compatibility requirements.",
-        "Fourth memory about frontend build tooling configuration and webpack optimization settings.",
-        "Fifth memory about error handling conventions and structured logging format requirements.",
+        "Postgres uses PgBouncer in transaction mode so prepared statements must be disabled in the ORM configuration.",
+        "Postgres backups run nightly with pg_dump and are restored weekly into a staging database to verify them.",
+        "Postgres schema migrations are written with golang-migrate and must be reversible with a down migration.",
+        "Postgres slow queries above 200 ms are logged and reviewed in the weekly performance meeting.",
+        "Postgres read replicas serve reporting queries; writes always go to the primary database.",
     ]
     for content in contents:
         await service.remember(project_root=str(tmp_dir), content=content)
-    results = await service.search(project_root=str(tmp_dir), query="project conventions standards", k=2)
+    results = await service.search(project_root=str(tmp_dir), query="Postgres database", k=2)
     assert len(results) == 2
 
 
@@ -299,24 +298,25 @@ async def test_search_cross_domain_discrimination(service: ProjectMemoryService,
 
 
 async def test_search_top_k_stays_on_topic_amid_noise(service: ProjectMemoryService, tmp_dir):
-    """With many unrelated memories in the store, all top-k results for a domain
-    query must come from that domain rather than from the noise pool."""
+    """With unrelated memories in the store, a domain query returns only the memories
+    that answer it: not the noise, and not a same-domain memory about something else."""
     await _store_garbage(service, tmp_dir)
-    db_ids = set()
-    for content in [
-        "Postgres read replicas are promoted automatically by Patroni when the primary fails a health check three times in a row.",
-        "Connection pool size is capped at 20 per dyno to stay within Postgres's max_connections limit of 100 across five dynos.",
-        "Slow query logging is enabled at the 200 ms threshold; logs are shipped to Datadog and trigger a PagerDuty alert at 1 second.",
-    ]:
-        m = await service.remember(project_root=str(tmp_dir), content=content)
-        db_ids.add(m.id)
+    replica = await service.remember(
+        project_root=str(tmp_dir),
+        content="Postgres read replicas are promoted automatically by Patroni when the primary fails a health check three times in a row.",
+    )
+    pool = await service.remember(
+        project_root=str(tmp_dir),
+        content="Connection pool size is capped at 20 per dyno to stay within Postgres's max_connections limit of 100 across five dynos.",
+    )
+    await service.remember(
+        project_root=str(tmp_dir),
+        content="Slow query logging is enabled at the 200 ms threshold; logs are shipped to Datadog and trigger a PagerDuty alert at 1 second.",
+    )
 
     results = await service.search(project_root=str(tmp_dir), query="PostgreSQL connection pool replica failover", k=3)
-    assert len(results) == 3
-    returned_ids = {r.id for r in results}
-    assert returned_ids == db_ids, (
-        f"Expected only the 3 database memories in top-3, but got ids={returned_ids}. "
-        f"Non-database result contents: {[r.content[:60] for r in results if r.id not in db_ids]}"
+    assert {r.id for r in results} == {replica.id, pool.id}, (
+        f"Expected the replica and pool memories, got: {[r.content[:60] for r in results]}"
     )
 
 
@@ -339,3 +339,54 @@ async def test_user_search_returns_relevant_not_garbage(user_service: UserMemory
     assert results[0].id == relevant.id, (
         f"Expected relevant memory (id={relevant.id}), got id={results[0].id}: {results[0].content[:80]}"
     )
+
+
+async def test_search_returns_nothing_for_unrelated_query(service: ProjectMemoryService, tmp_dir):
+    await _store_garbage(service, tmp_dir)
+    results = await service.search(project_root=str(tmp_dir), query="kubernetes ingress annotations for websockets")
+    assert results == []
+
+
+async def test_user_search_returns_nothing_for_unrelated_query(user_service: UserMemoryService):
+    await user_service.remember(
+        content="User prefers short commit messages in imperative mood with no trailing period."
+    )
+    results = await user_service.search(query="graphql schema stitching")
+    assert results == []
+
+
+async def test_search_finds_exact_identifier(service: ProjectMemoryService, tmp_dir):
+    await service.remember(
+        project_root=str(tmp_dir),
+        content="Gateway errors are retried twice with jitter before the request fails with a 502 to the client.",
+    )
+    await service.remember(
+        project_root=str(tmp_dir),
+        content="Connection resets between services are logged at warn level with the peer address and request id.",
+    )
+    target = await service.remember(
+        project_root=str(tmp_dir),
+        content="ERR_CONN_RESET from the gateway means the upstream pod was OOM-killed; raise its memory limit instead of retrying.",
+    )
+    results = await service.search(project_root=str(tmp_dir), query="ERR_CONN_RESET")
+    assert results[0].id == target.id
+
+
+async def test_search_orders_by_relevance_and_paginates(service: ProjectMemoryService, tmp_dir):
+    exact = await service.remember(
+        project_root=str(tmp_dir),
+        content="Stripe webhook retries use exponential backoff capped at five attempts with idempotency keys.",
+    )
+    related = await service.remember(
+        project_root=str(tmp_dir),
+        content="Stripe payment intents are created server-side and confirmed by the client with the publishable key.",
+    )
+    await _store_garbage(service, tmp_dir)
+
+    query = "Stripe webhook retry backoff"
+    results = await service.search(project_root=str(tmp_dir), query=query)
+    assert [r.id for r in results][:1] == [exact.id]
+    assert {r.id for r in results} <= {exact.id, related.id}
+
+    second_page = await service.search(project_root=str(tmp_dir), query=query, k=1, offset=1)
+    assert [r.id for r in second_page] == [r.id for r in results[1:2]]

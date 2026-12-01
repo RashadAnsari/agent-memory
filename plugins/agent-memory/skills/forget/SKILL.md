@@ -41,7 +41,9 @@ Run both at the same time:
 1. `project_search` (agent-memory MCP server) with `project_root: PROJECT_ROOT`, `query: $ARGUMENTS`, `k: 10`
 2. `user_search` (agent-memory MCP server) with `query: $ARGUMENTS`, `k: 10`
 
-After results arrive, filter each list: keep only entries whose `content` is meaningfully related to `$ARGUMENTS`. Discard unrelated results that surfaced only because of distant semantic similarity.
+Search returns only memories it judges relevant to the query, but relevant is not the same as what the user asked to forget. Keep only entries whose `content` is about `$ARGUMENTS`; drop entries that are merely on the same topic.
+
+If both searches return nothing, search once more with the specific terms such a memory would contain (file names, tool names, the words the user likely used when it was saved) before concluding nothing matches.
 
 Store the filtered results as `PROJECT_MATCHES` and `USER_MATCHES`.
 

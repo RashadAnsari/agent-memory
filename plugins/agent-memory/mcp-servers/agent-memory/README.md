@@ -9,7 +9,7 @@ Both are local-first:
 
 - Runs over MCP stdio.
 - Stores memory in SQLite at `~/.agent-memory/memory.sqlite`.
-- Uses neural vector search (KNN via `sqlite-vec`) for semantic retrieval.
+- Searches by meaning (`sqlite-vec`) and by keyword (SQLite FTS5), then reranks and keeps only relevant results.
 - Rejects noisy, vague, duplicate, and secret-looking memories.
 - Exposes tools through MCP.
 
@@ -82,7 +82,7 @@ Bad project memory:
 ### Project Memory Tools
 
 - `project_remember`: Store durable project memory after quality and secret checks. Idempotent by content: a duplicate raises an error rather than creating a second record.
-- `project_search`: Vector search project memory. Supports `offset` for pagination. Set `all_projects: true` to search the memories of all known projects instead of only the current one; results then include `project_name` and `project_root` showing which project each memory belongs to.
+- `project_search`: Search project memory, returning only relevant memories, most relevant first. Supports `offset` for pagination. Set `all_projects: true` to search the memories of all known projects instead of only the current one; results then include `project_name` and `project_root` showing which project each memory belongs to.
 - `project_update`: Correct, refine, or archive an existing memory.
 - `project_forget`: Archive by default or hard-delete when requested.
 - `project_purge`: Hard-delete archived project memories older than N days to prevent unbounded growth. Audit events are always preserved.
@@ -112,26 +112,41 @@ Bad user memory:
 ### User Memory Tools
 
 - `user_remember`: Store durable user memory after quality and secret checks. Idempotent by content.
-- `user_search`: Vector search user memory. Supports `offset` for pagination.
+- `user_search`: Search user memory, returning only relevant memories, most relevant first. Supports `offset` for pagination.
 - `user_update`: Correct, refine, or archive an existing user memory.
 - `user_forget`: Archive by default or hard-delete when requested.
 - `user_purge`: Hard-delete archived user memories older than N days to prevent unbounded growth. Audit events are always preserved.
 
 ## Search
 
-Memory search uses vector KNN exclusively. The query and all memories are embedded using `BAAI/bge-small-en-v1.5` (a 384-dimension sentence transformer via `fastembed`). Embeddings are stored in `sqlite-vec` virtual tables (`project_memory_vec`, `user_memory_vec`). At query time the nearest neighbours are retrieved by cosine distance using sqlite-vec's `MATCH` operator.
+A search runs in three steps:
 
-**Why vector search?**
+1. **Meaning.** The query is embedded with `BAAI/bge-small-en-v1.5` (384 dimensions, via `fastembed`) and the nearest memories are read from the `sqlite-vec` tables `project_memory_vec` and `user_memory_vec`. The project and the archived state are columns of those tables (a partition key and a metadata column), so the nearest-neighbour query itself skips other projects and archived memories instead of filtering them out afterwards.
+2. **Keyword.** The query's words are matched against the FTS5 tables `project_memory_fts` and `user_memory_fts` with BM25 ranking and Porter stemming. This finds exact identifiers such as `ERR_CONN_RESET` or `resolve_tenant_id` that embeddings rank poorly. Triggers keep these tables in sync with every insert, update, and delete.
+3. **Rerank.** Each candidate from both steps (at least 20 from each) is scored against the query by the cross-encoder `Xenova/ms-marco-MiniLM-L-6-v2`. Candidates scoring below `RELEVANCE_CUTOFF` in `rerank.py` are dropped, and the rest are returned best first, up to `k`.
 
-Vector search finds memories by meaning, not word overlap. A query for "login issue" will surface a memory about "authentication problem with tokens" even though the two share no words, because the embedding model places them near each other in the 384-dimensional vector space.
+An unrelated query therefore returns an empty list. The reranker depends on the words a query shares with a memory: short synonym-only queries such as "authentication failures" miss a memory that says "users cannot sign in". The `agent-memory` skill teaches agents to search with the terms a memory would contain and to write memories that include them.
+
+`evals/retrieval/` holds a labeled set of real-world memories and queries and the script that measures search quality on it, with and without thousands of unrelated memories mixed in.
 
 **Atomicity**
 
-`remember()` computes the embedding before writing anything to the database. If embedding fails, the database is never touched and no cleanup is needed. The row insert and vector insert are committed in a single transaction, so there are no half-written records.
+`remember()` computes the embedding before writing anything to the database. If embedding fails, the database is never touched and no cleanup is needed. The row insert, vector insert, and keyword index update are committed in a single transaction, so there are no half-written records.
 
-**Model and caching**
+**Schema at startup**
 
-The embedding model (~130 MB ONNX) is downloaded once on first use and cached locally by `fastembed` at the default HuggingFace cache path (`~/.cache/huggingface/hub`). Subsequent starts load from cache with no network access required.
+On startup the server applies pending migrations, which create the keyword tables and their triggers, then compares each vector table's stored definition with the one in `agent_store.py`. A table whose definition differs is rebuilt from its stored embeddings, taking each memory's project and archived state from the memory tables. Nothing is re-embedded.
+
+**Models and caching**
+
+The embedding model (about 130 MB) and the reranker (about 80 MB) download once on first use. `fastembed` caches them in `fastembed_cache` under the system temp directory; set `FASTEMBED_CACHE_PATH` to keep them elsewhere. Starts that find them in the cache need no network access.
+
+## Evals
+
+Neither suite runs in CI or `make local`.
+
+- `uv run python evals/retrieval/run.py` measures search precision and recall on `evals/retrieval/dataset.json`, a set of real conventions and gotchas from public sources with queries labeled by the memories that answer them. It exits 1 when F1 drops more than 0.03 below `evals/retrieval/baseline.json` or an unrelated query returns anything. `--noise N` adds N docstring sentences from the installed packages as unrelated memories; `--save-baseline` records the current result.
+- `uv run python evals/export_tools.py` writes this server's tool list to the plugin's agent evals (`../../evals/mocks/agent-memory/_tools.json`), so mocked tools show agents the real descriptions. Run it after changing a tool's description or parameters.
 
 ## Development
 
@@ -147,8 +162,8 @@ From this directory:
 
 ```bash
 uv sync
-uv run ruff format src tests
-uv run ruff check src tests
+uv run ruff format src tests evals
+uv run ruff check src tests evals
 uv run pytest
 ```
 

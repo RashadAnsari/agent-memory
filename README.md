@@ -48,7 +48,7 @@ On a team plan, an admin can instead import `https://github.com/RashadAnsari/age
 
 ### Requirements
 
-The MCP server runs with [uv](https://docs.astral.sh/uv/). If `uv` is not on `PATH`, the plugin installs it on first start with the official installer. The embedding model (about 130 MB) downloads once on first use.
+The MCP server runs with [uv](https://docs.astral.sh/uv/). If `uv` is not on `PATH`, the plugin installs it on first start with the official installer. The embedding model (about 130 MB) and the reranker model (about 80 MB) download once on first use.
 
 ---
 
@@ -56,7 +56,7 @@ The MCP server runs with [uv](https://docs.astral.sh/uv/). If `uv` is not on `PA
 
 ### MCP server
 
-`agent-memory` stores two kinds of memory with semantic search, and rejects vague, duplicate, and secret-containing entries:
+`agent-memory` stores two kinds of memory and rejects vague, duplicate, and secret-containing entries. Search finds memories by meaning and by keyword, then a reranker keeps only the ones relevant to the query, most relevant first, so an unrelated query returns nothing:
 
 - **Project memory** is tied to the repository's `origin` remote, so it follows the repo across clones and machines. Repositories without a remote fall back to their local path. `project_search` with `all_projects: true` searches every project at once, and each result says which repository it came from.
 - **User memory** holds your preferences and applies to every project.
@@ -67,8 +67,8 @@ Tools: `project_remember`, `project_search`, `project_update`, `project_forget`,
 
 | Skill | What it does |
 |-------|--------------|
-| `agent-memory` | Search memory before non-trivial work, and save durable learnings after it, telling you each one in the chat |
-| `/remember <what>` | Saves something to project or user memory, or this session's learnings when given nothing |
+| `agent-memory` | Search memory before non-trivial work, and save durable learnings after it, telling you each one in the chat. Teaches agents how to search with terms that find memories and how to write memories that later searches find |
+| `/remember <what>` | Saves something to project or user memory, or this session's learnings when given nothing, updating an existing memory instead of saving a reworded copy |
 | `/forget <what>` | Finds and removes matching entries from project and user memory |
 | `/enrich` | Mines the 100 most recently merged pull requests for decisions, conventions, and gotchas, and saves them to project memory |
 
@@ -95,6 +95,13 @@ Memory lives in one SQLite database at `~/.agent-memory/memory.sqlite`, outside 
 ## Contributing
 
 Repository rules for contributors and agents are in [`AGENTS.md`](AGENTS.md). Run `make local` before opening a pull request.
+
+### Evals
+
+Two eval suites check that behavior holds across changes. Neither runs in CI or in `make local`.
+
+- `make eval-retrieval` measures search precision and recall on a dataset built from real sources: conventions from public repositories' agent instructions and contributing guides, and documented gotchas with the error messages people search for. It exits 1 when F1 falls below the recorded baseline or an unrelated query returns anything. `ARGS="--noise 3000"` adds 3000 real docstring sentences as unrelated memories, and `ARGS="--save-baseline"` records a new baseline.
+- `make eval-agents` runs [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals): real Claude Code sessions with the plugin loaded and the memory server mocked, checking that agents search before acting, search with specific terms, retry with other words, save one self-contained fact per memory in the right scope, update instead of duplicating, never store secrets, and trust the repository over stale memory. It uses model credits. `ARGS="--ablation none"` scores every check in one arm; the default also runs without the plugin and reports the difference. After changing a tool's description or parameters, run `uv run python evals/export_tools.py` in the server folder so the mocks carry the new text.
 
 ---
 
