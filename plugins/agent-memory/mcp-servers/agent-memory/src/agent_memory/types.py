@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -23,9 +23,13 @@ class ProjectMemoryRecord:
     created_at: str
     updated_at: str
     archived_at: str | None
+    # Glob patterns, relative to the project root, of the files this memory is a rule for.
+    paths: list[str] = field(default_factory=list)
     # Provenance, populated only by cross-project search (all_projects=true).
     project_name: str | None = None
     project_root: str | None = None
+    # Set by search on a result returned below the relevance cutoff.
+    weak_match: bool = False
 
 
 @dataclass
@@ -37,3 +41,5 @@ class UserMemoryRecord:
     created_at: str
     updated_at: str
     archived_at: str | None
+    # Set by search on a result returned below the relevance cutoff.
+    weak_match: bool = False

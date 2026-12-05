@@ -393,9 +393,10 @@ async def test_search_orders_by_relevance_and_paginates(service: ProjectMemorySe
 
 
 def _records(*contents):
-    from types import SimpleNamespace
+    """User memory records in candidate order: the first is the one nearest the query by embedding."""
+    from agent_memory.types import UserMemoryRecord
 
-    return [SimpleNamespace(content=c) for c in contents]
+    return [UserMemoryRecord(i, c, None, None, "", "", None) for i, c in enumerate(contents)]
 
 
 async def test_relevance_keeps_best_match_scored_between_cutoffs(monkeypatch):
@@ -411,14 +412,47 @@ async def test_relevance_keeps_best_match_scored_between_cutoffs(monkeypatch):
     assert [r.content for r in results] == ["best"]
 
 
+async def test_relevance_returns_weak_match_when_both_models_agree(monkeypatch):
+    """Below the cutoff, the best match comes back marked weak when it is also the nearest by embedding."""
+    from agent_memory import memory_service, rerank
+
+    async def fake_score(query, documents):
+        return [rerank.TOP_CUTOFF - 3, -11.0]
+
+    monkeypatch.setattr(rerank, "score", fake_score)
+    results = await memory_service._relevant("q", _records("weak", "noise"), limit=8, offset=0)
+    assert [(r.content, r.weak_match) for r in results] == [("weak", True)]
+
+
 async def test_relevance_returns_nothing_when_best_match_is_too_weak(monkeypatch):
     from agent_memory import memory_service, rerank
 
     async def fake_score(query, documents):
-        return [rerank.TOP_CUTOFF - 0.5, -11.0]
+        return [rerank.WEAK_CUTOFF - 0.5, -11.0]
 
     monkeypatch.setattr(rerank, "score", fake_score)
     assert await memory_service._relevant("q", _records("weak", "noise"), limit=8, offset=0) == []
+
+
+async def test_relevance_returns_nothing_when_models_disagree(monkeypatch):
+    """The reranker's best match is not the memory nearest by embedding: nothing is returned."""
+    from agent_memory import memory_service, rerank
+
+    async def fake_score(query, documents):
+        return [-9.0, -6.0]
+
+    monkeypatch.setattr(rerank, "score", fake_score)
+    assert await memory_service._relevant("q", _records("nearest", "reranked"), limit=8, offset=0) == []
+
+
+async def test_relevance_returns_no_weak_match_past_the_first_page(monkeypatch):
+    from agent_memory import memory_service, rerank
+
+    async def fake_score(query, documents):
+        return [-6.0]
+
+    monkeypatch.setattr(rerank, "score", fake_score)
+    assert await memory_service._relevant("q", _records("weak"), limit=8, offset=1) == []
 
 
 async def test_relevance_returns_every_strong_match(monkeypatch):
@@ -430,3 +464,14 @@ async def test_relevance_returns_every_strong_match(monkeypatch):
     monkeypatch.setattr(rerank, "score", fake_score)
     results = await memory_service._relevant("q", _records("a", "b", "c"), limit=8, offset=0)
     assert [r.content for r in results] == ["a", "b"]
+
+
+async def test_keyword_query_finds_its_memory_as_a_weak_match(service: ProjectMemoryService, tmp_dir):
+    """A short keyword query scores the right memory below the cutoff (about -8.6 here); the
+    memory still comes back, marked weak, because it is also the nearest by embedding."""
+    memory = await service.remember(
+        project_root=str(tmp_dir), content="Run the web-app test suite with npm test from the repository root."
+    )
+    results = await service.search(project_root=str(tmp_dir), query="unit test command")
+    assert [(r.id, r.weak_match) for r in results] == [(memory.id, True)]
+    assert await service.search(project_root=str(tmp_dir), query="What is the capital of France?") == []

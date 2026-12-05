@@ -1,6 +1,6 @@
 {
   "name": "agent-memory",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Durable project and user memory with semantic search for Cursor.",
   "author": {
     "name": "Rashad Ansari",
@@ -14,17 +14,7 @@
           "command": "PLATFORM=cursor bash \"${CURSOR_PLUGIN_ROOT}/hooks/session-start.sh\""
         }
       ],
-      "afterFileEdit": [
-        {
-          "command": "PLATFORM=cursor bash \"${CURSOR_PLUGIN_ROOT}/hooks/post-tool-use.sh\""
-        }
-      ],
-      "afterShellExecution": [
-        {
-          "command": "PLATFORM=cursor bash \"${CURSOR_PLUGIN_ROOT}/hooks/post-tool-use.sh\""
-        }
-      ],
-      "afterMCPExecution": [
+      "postToolUse": [
         {
           "command": "PLATFORM=cursor bash \"${CURSOR_PLUGIN_ROOT}/hooks/post-tool-use.sh\""
         }

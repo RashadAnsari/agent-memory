@@ -38,6 +38,7 @@ class ProjectsMixin:
                             "UPDATE projects SET known_paths_json = ?, updated_at = ? WHERE id = ?",
                             (json.dumps(sorted({*project.known_paths, root_path})), now, project.id),
                         )
+                    self.write_path_rules()
                     row = self._conn.execute("SELECT * FROM projects WHERE id = ?", (project.id,)).fetchone()
                 return map_project(row)
 
@@ -53,6 +54,7 @@ class ProjectsMixin:
                         "UPDATE projects SET git_remote = ?, remote_fingerprint = ?, known_paths_json = ?, updated_at = ? WHERE id = ?",
                         (git_remote, remote_fingerprint, json.dumps(sorted(set(paths))), now, legacy["id"]),
                     )
+                self.write_path_rules()
                 row = self._conn.execute("SELECT * FROM projects WHERE id = ?", (legacy["id"],)).fetchone()
                 return map_project(row)
         else:

@@ -20,11 +20,54 @@ _HARD_DELETE_DESC = (
     "Set true to permanently delete the record. An audit event is always kept. Default is soft-delete (archive)."
 )
 _ID_DESC = "Numeric id of the memory record."
+_PATHS_DESC = (
+    "Glob patterns, relative to the project root, of the files this memory is a rule for, such as"
+    " ['packages/**/*.ts'] or ['migrations/*.sql']. A pattern without a '/' matches the file name in any folder."
+    " The memory is then shown to the agent whenever it reads or edits a matching file, even when nobody searches"
+    " for it. Set this for a convention or gotcha that applies to certain files or file types; leave it out for"
+    " project-wide facts."
+)
+_QUERY_DESC = (
+    "A short question in plain words that a stored memory would answer, with the exact names from the task:"
+    " 'How do I run the tests?', 'Why does sync_orders fail with database is locked?'. One topic per search."
+)
+_WEAK_MATCH_NOTE = (
+    " A result with weak_match: true scored below the relevance cutoff; it is returned only because nothing scored"
+    " higher and it is also the memory closest in meaning, so check that it applies before using it."
+)
+_STALE_NOTE = (
+    " Memory can be out of date: when a result names a command, file, or setting that the repository contradicts,"
+    " follow the repository and correct the memory with {scope}_update."
+)
+
+_PROJECT_SEARCH_DESC = (
+    "Search project memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Call this at task start, one topic per search. Write each query as a short question in plain words that a stored memory would answer, with the exact names from the task (file names, function names, commands, error messages), not as a bare list of keywords or a generic question such as 'what are the conventions'. An empty list does not yet mean nothing is stored: before concluding that, always search once more with other words, such as the underlying concept, a synonym, or the error text."
+    + _WEAK_MATCH_NOTE
+    + _STALE_NOTE.format(scope="project")
+    + " Set all_projects: true only when looking for knowledge from other repositories, such as a similar problem solved elsewhere or a convention shared across projects; memories from other projects may not apply to the current one, so check the project_name/project_root provenance on each result. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails."
+)
+
+_USER_SEARCH_DESC = (
+    "Search global user memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Use at session start, one topic per search, with a short question in plain words about the user's preferences for the task at hand. An empty list does not yet mean nothing is stored: before concluding that, always search once more with other words, such as the underlying concept, a synonym, or the error text."
+    + _WEAK_MATCH_NOTE
+    + _STALE_NOTE.format(scope="user")
+    + " Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails."
+)
+
+
+def _record(memory: object) -> dict:
+    """A memory as a tool returns it, without the fields that are empty or false."""
+    result = dataclasses.asdict(memory)
+    if not result.get("weak_match"):
+        result.pop("weak_match", None)
+    if "paths" in result and not result["paths"]:
+        del result["paths"]
+    return result
 
 
 def _with_similar(memory: object, similar: list, scope: str) -> dict:
     """The saved memory, plus any existing memories that may state the same fact."""
-    result = dataclasses.asdict(memory)
+    result = _record(memory)
     if similar:
         result["similar_memories"] = [{"id": m.id, "content": m.content, "similarity": round(s, 2)} for m, s in similar]
         result["note"] = (
@@ -51,23 +94,23 @@ def _register_project_tools(mcp: FastMCP, project_service: ProjectMemoryService)
         source_ref: Annotated[
             str | None, Field(description="Optional reference such as a file path, PR number, or test command.")
         ] = None,
+        paths: Annotated[list[str] | None, Field(description=_PATHS_DESC)] = None,
     ) -> dict:
-        """Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. Search for the fact first and use project_update if a memory already covers it: the duplicate check only rejects identical text, and a save that reads much like an existing memory is stored and returned with similar_memories, to merge if they state the same fact. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate."""
+        """Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. When the fact is a rule for certain files, set paths so it reaches the agent that edits them. Search for the fact first and use project_update if a memory already covers it: the duplicate check only rejects identical text, and a save that reads much like an existing memory is stored and returned with similar_memories, to merge if they state the same fact. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate."""
         _log_tool("project_remember", project=project_root)
         mem = await project_service.remember(
             project_root=project_root,
             content=content,
             source=source,
             source_ref=source_ref,
+            paths=paths,
         )
         return _with_similar(mem, project_service.similar(mem), "project")
 
-    @mcp.tool(name="project_search")
+    @mcp.tool(name="project_search", description=_PROJECT_SEARCH_DESC)
     async def project_search(
         project_root: Annotated[str, Field(description=_PROJECT_ROOT_DESC)],
-        query: Annotated[
-            str, Field(description="Specific search terms: file names, function names, concepts, or error messages.")
-        ],
+        query: Annotated[str, Field(description=_QUERY_DESC)],
         k: Annotated[int, Field(description="Maximum relevant results to return. Default 8, max 25.", ge=1, le=25)] = 8,
         offset: Annotated[
             int, Field(description="Number of results to skip for pagination. Default 0.", ge=0, le=100)
@@ -81,7 +124,6 @@ def _register_project_tools(mcp: FastMCP, project_service: ProjectMemoryService)
             ),
         ] = False,
     ) -> list:
-        """Search project memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Call this at task start with specific terms: file names, function names, domain concepts, error messages. Do not use generic questions as queries. An empty list means no stored memory is relevant; before concluding that, retry once with different specific terms. Set all_projects: true only when looking for knowledge from other repositories, such as a similar problem solved elsewhere or a convention shared across projects; memories from other projects may not apply to the current one, so check the project_name/project_root provenance on each result. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails."""
         _log_tool("project_search", project=project_root, query=query, k=k, offset=offset, all_projects=all_projects)
         results = await project_service.search(
             project_root=project_root,
@@ -91,7 +133,7 @@ def _register_project_tools(mcp: FastMCP, project_service: ProjectMemoryService)
             include_archived=include_archived,
             all_projects=all_projects,
         )
-        return [dataclasses.asdict(m) for m in results]
+        return [_record(m) for m in results]
 
     @mcp.tool(name="project_update")
     async def project_update(
@@ -99,16 +141,23 @@ def _register_project_tools(mcp: FastMCP, project_service: ProjectMemoryService)
         id: Annotated[int, Field(description=_ID_DESC)],
         content: Annotated[str | None, Field(description=_CONTENT_DESC)] = None,
         archive: Annotated[bool, Field(description="Set true to soft-delete this memory.")] = False,
+        paths: Annotated[
+            list[str] | None,
+            Field(
+                description=_PATHS_DESC + " Replaces the memory's patterns; [] removes them; leave out to keep them."
+            ),
+        ] = None,
     ) -> dict:
-        """Correct, refine, or soft-delete a project memory record. Use when a stored memory is inaccurate, incomplete, or outdated: the repo always wins over memory. Prefer updating over forgetting when the core fact is still valid but needs correction. Raises MemoryQualityError if updated content contains secrets. Raises ValueError if memory not found."""
+        """Correct, refine, or soft-delete a project memory record, or change the files it is a rule for. Use when a stored memory is inaccurate, incomplete, or outdated: the repo always wins over memory. Prefer updating over forgetting when the core fact is still valid but needs correction. Raises MemoryQualityError if updated content contains secrets or a path pattern is invalid. Raises ValueError if memory not found."""
         _log_tool("project_update", project=project_root, id=id)
         updated = await project_service.update(
             project_root=project_root,
             memory_id=id,
             content=content,
             archive=archive,
+            paths=paths,
         )
-        return dataclasses.asdict(updated)
+        return _record(updated)
 
     @mcp.tool(name="project_forget")
     def project_forget(
@@ -149,12 +198,13 @@ def _register_user_tools(mcp: FastMCP, user_service: UserMemoryService) -> None:
         )
         return _with_similar(mem, user_service.similar(mem), "user")
 
-    @mcp.tool(name="user_search")
+    @mcp.tool(name="user_search", description=_USER_SEARCH_DESC)
     async def user_search(
         query: Annotated[
             str,
             Field(
-                description="Search terms relevant to the current task or domain, e.g. 'typescript', 'git workflow'."
+                description="A short question in plain words that a stored memory about the user would answer, e.g."
+                " 'How does the user want answers formatted?', 'Which package manager does the user prefer?'."
             ),
         ],
         k: Annotated[int, Field(description="Maximum relevant results to return. Default 8, max 25.", ge=1, le=25)] = 8,
@@ -163,7 +213,6 @@ def _register_user_tools(mcp: FastMCP, user_service: UserMemoryService) -> None:
         ] = 0,
         include_archived: Annotated[bool, Field(description=_INCLUDE_ARCHIVED_DESC)] = False,
     ) -> list:
-        """Search global user memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Use at session start with task-specific terms to load relevant context. An empty list means no stored memory is relevant; before concluding that, retry once with different specific terms. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails."""
         _log_tool("user_search", query=query, k=k, offset=offset)
         results = await user_service.search(
             query=query,
@@ -171,7 +220,7 @@ def _register_user_tools(mcp: FastMCP, user_service: UserMemoryService) -> None:
             offset=offset,
             include_archived=include_archived,
         )
-        return [dataclasses.asdict(m) for m in results]
+        return [_record(m) for m in results]
 
     @mcp.tool(name="user_update")
     async def user_update(
@@ -186,7 +235,7 @@ def _register_user_tools(mcp: FastMCP, user_service: UserMemoryService) -> None:
             content=content,
             archive=archive,
         )
-        return dataclasses.asdict(updated)
+        return _record(updated)
 
     @mcp.tool(name="user_forget")
     def user_forget(
