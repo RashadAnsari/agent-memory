@@ -1,6 +1,7 @@
 """Minimal stdio MCP client used to drive each memory server through its real MCP interface."""
 
 import json
+import re
 import os
 import subprocess
 import threading
@@ -56,8 +57,21 @@ class McpClient:
             raise TimeoutError(method)
 
     def call(self, tool: str, args: dict, timeout: float = 300) -> tuple[dict, float]:
+        """Call a tool. gbrain answers a write that outlives its 5 s window with code "unavailable" and the
+        request_id to resend it with; this follows that advice, as an agent would, and counts the resends."""
         started = time.monotonic()
         result = self.request("tools/call", {"name": tool, "arguments": args}, timeout=timeout)
+        resends = 0
+        while resends < 12:
+            m = re.search(r'awaiting completion.*?request_id ([0-9a-f-]{36})', self.text(result), re.S)
+            if not m:
+                break
+            resends += 1
+            time.sleep(10)
+            result = self.request("tools/call", {"name": tool, "arguments": {**args, "request_id": m.group(1)}},
+                                  timeout=timeout)
+        if resends:
+            result["_resends"] = resends
         return result, time.monotonic() - started
 
     @staticmethod
