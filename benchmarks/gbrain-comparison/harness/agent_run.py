@@ -244,6 +244,8 @@ def run_session(arm, repo, prompt, log_path):
                     tool_results.append(str(c.get("content"))[:3000])
         elif m.get("type") == "result":
             cost, turns = m.get("total_cost_usd") or 0.0, m.get("num_turns") or 0
+            if re.search(r"hit your .{0,20}limit", str(m.get("result", ""))):
+                sys.exit(f"usage limit reached; this run is not valid: {m.get('result')}")
     degraded = sum(1 for t in tool_results if "degraded" in t and "embed" in t)
     return {"texts": texts, "memory_calls": calls, "cost": cost, "turns": turns, "degraded_results": degraded,
             "seconds": round(time.monotonic() - started, 1)}
