@@ -87,11 +87,11 @@ def noise_sentences(count: int) -> list[str]:
     return json.loads(out.stdout)
 
 
-def start(system: str, run_dir: Path):
+def start(system: str, run_dir: Path, reuse: bool = False):
     home = run_dir / "home"
-    if home.exists():
+    if home.exists() and not reuse:
         shutil.rmtree(home)
-    home.mkdir(parents=True)
+    home.mkdir(parents=True, exist_ok=True)
     env = {"HOME": str(home)}
     if system == "agent-memory":
         env["AGENT_MEMORY_DIR"] = str(home / ".agent-memory")
@@ -100,9 +100,10 @@ def start(system: str, run_dir: Path):
     else:
         env["VOYAGE_API_KEY"] = "proxy-injected"
         init = ["--no-embedding"] if system == "gbrain-keyless" else ["--embedding-model", "voyage:voyage-4"]
-        subprocess.run([GBRAIN, "init", "--pglite", *init], env={**os.environ, **env},
-                       capture_output=True, check=True, timeout=900)
-        if system == "gbrain-voyage":
+        if not reuse:
+            subprocess.run([GBRAIN, "init", "--pglite", *init], env={**os.environ, **env},
+                           capture_output=True, check=True, timeout=900)
+        if system == "gbrain-voyage" and not reuse:
             subprocess.run([GBRAIN, "config", "set", "voyage_api_key", "proxy-injected"],
                            env={**os.environ, **env}, capture_output=True, check=True)
         cmd = [GBRAIN, "serve", "--surface", "starter"]
@@ -128,7 +129,10 @@ def main():
     suffix = "-pages" if args.noise and args.noise_kind == "pages" and args.system != "agent-memory" else ""
     run_dir = SCRATCH / "ret" / "runs" / f"{args.system}-{Path(args.dataset).stem}-n{args.noise}{suffix}"
     run_dir.mkdir(parents=True, exist_ok=True)
-    client, _ = start(args.system, run_dir)
+    # A checkpoint is written after the ingest and after every query, so a killed run resumes where it stopped.
+    partial = run_dir / "partial.json"
+    resumed = json.loads(partial.read_text()) if partial.exists() else None
+    client, _ = start(args.system, run_dir, reuse=bool(resumed))
     pacer = Pacer(VOYAGE_MIN_GAP if args.system == "gbrain-voyage" else 0)
     roots = {p: fixture_repo(p, url) for p, url in projects.items()}
     by_text = {norm(m["content"]): m for m in memories}
@@ -150,10 +154,10 @@ def main():
         return ok
 
     started = time.monotonic()
-    for m in memories:
+    for m in ([] if resumed else memories):
         store(m["content"], m["project"], m["id"])
     noise_project = next(iter(projects))
-    if noise:
+    if noise and not resumed:
         if args.system == "agent-memory":
             for i, s in enumerate(noise):
                 store(s, noise_project, f"noise-{i}")
@@ -185,6 +189,10 @@ def main():
                                "VOYAGE_API_KEY": "proxy-injected"}, cwd=str(run_dir),
                                stderr_path=str(run_dir / "server.stderr"))
     report["ingest_seconds"] = round(time.monotonic() - started, 1)
+    if resumed:
+        report = resumed
+        report["resumed"] = report.get("resumed", 0) + 1
+    partial.write_text(json.dumps(report, indent=1))
 
     def identify(text: str) -> str:
         n = norm(text)
@@ -240,13 +248,18 @@ def main():
         }
 
     modes = ["scoped"] if args.system == "agent-memory" else ["question", "entity"]
+    done = {(q["query"], q["mode"]) for q in report["queries"]}
     for q in queries:
         for mode in modes:
+            if (q["query"], mode) in done:
+                continue
             report["queries"].append(run_query(q, mode))
             print(args.system, mode, q["kind"], q["query"][:50], "->", report["queries"][-1]["ranked"][:3],
                   flush=True)
+            partial.write_text(json.dumps(report, indent=1))
     client.close()
     Path(args.out).write_text(json.dumps(report, indent=1))
+    partial.unlink()
 
 
 if __name__ == "__main__":
