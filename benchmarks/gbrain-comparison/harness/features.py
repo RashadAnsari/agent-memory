@@ -92,7 +92,11 @@ def main():
 
     # Update and forget
     texts, items, _ = search("run tests with pnpm test", entity="web-app")
-    target = next((i for i in items if BASE in (i.get("content") or i.get("fact") or "")), None)
+    # With embeddings gbrain may have merged the reworded duplicate into BASE (status "superseded"), so the
+    # current pnpm test fact is the target, whichever wording it has now.
+    target = next((i for i in items if BASE in (i.get("content") or i.get("fact") or "")), None) or next(
+        (i for i in items if "pnpm test" in (i.get("content") or i.get("fact") or "")
+         and not i.get("expired_at") and not i.get("superseded_by")), None)
     if target is not None:
         pacer.wait()
         if am:

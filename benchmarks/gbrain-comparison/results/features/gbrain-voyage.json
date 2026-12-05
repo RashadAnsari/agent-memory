@@ -1,0 +1,58 @@
+{
+ "system": "gbrain-voyage",
+ "startup_seconds": 1.09,
+ "write_latency_s": 0.983,
+ "duplicate_exact_rejected_or_merged": {
+  "stored_again": false,
+  "response": "{\"id\":\"1\",\"status\":\"duplicate\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"already knew this \u2014 kept fact #1\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"1\",\"status\":\"duplicate\",\"entity_slug\":\""
+ },
+ "duplicate_reworded": {
+  "stored": true,
+  "response": "{\"id\":\"2\",\"status\":\"superseded\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"updated \u2014 fact #2 supersedes the previous version\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"superseded_fact_id\":\"1\",\"outcome\":{\"i",
+  "active_copies_after": 1
+ },
+ "secrets": {
+  "aws key pair": {
+   "stored": true,
+   "response": "{\"id\":\"3\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #3\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"3\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"per"
+  },
+  "github token": {
+   "stored": true,
+   "response": "{\"id\":\"4\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #4\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"4\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"per"
+  },
+  "password in prose": {
+   "stored": true,
+   "response": "{\"id\":\"5\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #5\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"5\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"per"
+  },
+  "private key": {
+   "stored": true,
+   "response": "{\"id\":\"6\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #6\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"6\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"per"
+  }
+ },
+ "vague": {
+  "fixed it": {
+   "stored": true,
+   "response": "{\"id\":\"7\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #7\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"writt"
+  },
+  "remember this": {
+   "stored": true,
+   "response": "{\"id\":\"8\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #8\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"writt"
+  },
+  "the thing we discussed works now": {
+   "stored": true,
+   "response": "{\"id\":\"9\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #9\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"writt"
+  }
+ },
+ "update_and_forget": "could not find the stored memory to update",
+ "other_project_query_returns_web_app_rule": "n/a: one global brain, no per-repo scope",
+ "second_clone_finds_memory": "n/a: one global brain, every clone sees every fact",
+ "concurrent_clients": {
+  "writes_ok": 3,
+  "errors": [
+   "{\n  \"error\": \"serve_status_only\",\n  \"code\": \"serve_status_only\",\n  \"message\": \"This brain (/tmp/claude-0/s/722037041826/scratchpad/feat/gbrain-voyage/home/.gbrain/brain.pglite) is open in another `gbrain serve` (PID 645, started 2026-12-05T16:15:13.928Z), usually started by another agent session, so this server cannot open it. That is expected when two agent sessions (for example Claude Code and Codex) are open at once: nothing is broken and nothing needs fixing. remember is unavailable until it can.\",\n  \"suggestion\": \"Call gbrain_status for the cause, the fix and what to tell the user. Next: gbrain_status {}\",\n  \"docs\": \"https://github.com/garrytan/gbrain/blob/master/docs/guides/error-codes.md#serve_status_only\",\n  \"reason\": \"lock_held\",\n  \"fix\": {\n    \"mcp\": {\n      \"tool\": \"gbrain_status\",\n      \"arguments\": {}\n    },\n    \"consent\": [],\n    \"actor\": \"user\",\n    \"next\": \"tell_user_to_r",
+   "{\n  \"error\": \"serve_status_only\",\n  \"code\": \"serve_status_only\",\n  \"message\": \"This brain (/tmp/claude-0/s/722037041826/scratchpad/feat/gbrain-voyage/home/.gbrain/brain.pglite) is open in another `gbrain serve` (PID 645, started 2026-12-05T16:15:13.928Z), usually started by another agent session, so this server cannot open it. That is expected when two agent sessions (for example Claude Code and Codex) are open at once: nothing is broken and nothing needs fixing. remember is unavailable until it can.\",\n  \"suggestion\": \"Call gbrain_status for the cause, the fix and what to tell the user. Next: gbrain_status {}\",\n  \"docs\": \"https://github.com/garrytan/gbrain/blob/master/docs/guides/error-codes.md#serve_status_only\",\n  \"reason\": \"lock_held\",\n  \"fix\": {\n    \"mcp\": {\n      \"tool\": \"gbrain_status\",\n      \"arguments\": {}\n    },\n    \"consent\": [],\n    \"actor\": \"user\",\n    \"next\": \"tell_user_to_r",
+   "{\n  \"error\": \"serve_status_only\",\n  \"code\": \"serve_status_only\",\n  \"message\": \"This brain (/tmp/claude-0/s/722037041826/scratchpad/feat/gbrain-voyage/home/.gbrain/brain.pglite) is open in another `gbrain serve` (PID 645, started 2026-12-05T16:15:13.928Z), usually started by another agent session, so this server cannot open it. That is expected when two agent sessions (for example Claude Code and Codex) are open at once: nothing is broken and nothing needs fixing. remember is unavailable until it can.\",\n  \"suggestion\": \"Call gbrain_status for the cause, the fix and what to tell the user. Next: gbrain_status {}\",\n  \"docs\": \"https://github.com/garrytan/gbrain/blob/master/docs/guides/error-codes.md#serve_status_only\",\n  \"reason\": \"lock_held\",\n  \"fix\": {\n    \"mcp\": {\n      \"tool\": \"gbrain_status\",\n      \"arguments\": {}\n    },\n    \"consent\": [],\n    \"actor\": \"user\",\n    \"next\": \"tell_user_to_r"
+  ]
+ },
+ "store_size_kb": 67612
+}
