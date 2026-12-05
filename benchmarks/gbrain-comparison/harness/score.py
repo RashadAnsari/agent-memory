@@ -45,10 +45,14 @@ def main():
             by_mode[q["mode"]].append(q)
         for mode, qs in by_mode.items():
             label = r["system"] if mode == "scoped" else f"{r['system']} ({mode})"
+            if r.get("noise_kind") == "pages":
+                label += " [noise as pages]"
             key = f"{r['dataset']} noise={r['noise']}"
             s = summarize(qs)
             s["ingest ok"] = f"{sum(i['ok'] for i in r['ingest'])}/{len(r['ingest'])}"
             s["ingest seconds"] = r["ingest_seconds"]
+            s["degraded calls"] = f"{s['degraded calls']} ({r['system']} is keyword-only by design)" \
+                if r["system"] == "gbrain-keyless" and s.get("degraded calls") else s.get("degraded calls")
             rows[key][label] = s
             per_kind = defaultdict(list)
             for q in qs:

@@ -115,6 +115,8 @@ def main():
     ap.add_argument("dataset")
     ap.add_argument("out")
     ap.add_argument("--noise", type=int, default=0)
+    ap.add_argument("--noise-kind", choices=["facts", "pages"], default="facts",
+                    help="gbrain only: store noise as facts (like agent-memory memories) or import it as pages")
     args = ap.parse_args()
 
     data = json.loads(Path(args.dataset).read_text())
@@ -123,13 +125,15 @@ def main():
     queries = [{**q, "project": q.get("project", "default")} for q in data["queries"]]
     noise = noise_sentences(args.noise)
 
-    run_dir = SCRATCH / "ret" / "runs" / f"{args.system}-{Path(args.dataset).stem}-n{args.noise}"
+    suffix = "-pages" if args.noise and args.noise_kind == "pages" and args.system != "agent-memory" else ""
+    run_dir = SCRATCH / "ret" / "runs" / f"{args.system}-{Path(args.dataset).stem}-n{args.noise}{suffix}"
     run_dir.mkdir(parents=True, exist_ok=True)
     client, _ = start(args.system, run_dir)
     pacer = Pacer(VOYAGE_MIN_GAP if args.system == "gbrain-voyage" else 0)
     roots = {p: fixture_repo(p, url) for p, url in projects.items()}
     by_text = {norm(m["content"]): m for m in memories}
     report = {"system": args.system, "dataset": Path(args.dataset).name, "noise": args.noise,
+              "noise_kind": None if not args.noise else ("memories" if args.system == "agent-memory" else args.noise_kind),
               "startup_seconds": client.startup_seconds, "ingest": [], "queries": []}
 
     def store(content: str, project: str, mem_id: str):
@@ -153,6 +157,17 @@ def main():
         if args.system == "agent-memory":
             for i, s in enumerate(noise):
                 store(s, noise_project, f"noise-{i}")
+        elif args.noise_kind == "facts":
+            # The same sentences as facts, through remember's batch form (10 per call), in the same project.
+            t0 = time.monotonic()
+            for i in range(0, len(noise), 10):
+                pacer.wait()
+                chunk = noise[i:i + 10]
+                r, _ = client.call("remember", {"items": [{"fact": s, "entity": noise_project,
+                                                           "provenance": "benchmark noise"} for s in chunk]})
+                report.setdefault("noise_batches", []).append({"ok": not (r.get("isError") or "error" in r),
+                                                               "response": McpClient.text(r)[:200]})
+            report["noise_import"] = {"seconds": round(time.monotonic() - t0, 1)}
         else:
             # gbrain's bulk path for many notes: import a folder of markdown pages (embeddings are batched).
             folder = run_dir / "noise-pages"
