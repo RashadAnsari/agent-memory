@@ -13,6 +13,14 @@ logger = logging.getLogger(__name__)
 # candidates; the reranker then scores all of them.
 _MIN_CANDIDATES = 20
 
+# A saved memory whose embedding is at least this close to an existing one is reported back,
+# so the agent can merge a reworded copy instead of keeping both. On the retrieval dataset's
+# distinct real memories the closest pair scores 0.82, and a reworded copy of a fact scores
+# about 0.92. Embeddings alone also score some different facts above 0.9 (two lexers that
+# differ only in the language), so a match is reported, never rejected.
+SIMILAR_THRESHOLD = 0.85
+_SIMILAR_LIMIT = 3
+
 
 class MemoryQualityError(ValueError):
     def __init__(self, reasons: list[str]) -> None:
@@ -35,7 +43,11 @@ async def _relevant[M: (ProjectMemoryRecord, UserMemoryRecord)](
     """The candidates the reranker scores as relevant to the query, best first, paginated."""
     scores = await rerank.score(query, [c.content for c in candidates])
     ranked = sorted(zip(scores, candidates, strict=True), key=lambda pair: pair[0], reverse=True)
-    relevant = [memory for s, memory in ranked if s >= rerank.RELEVANCE_CUTOFF]
+    relevant = [
+        memory
+        for i, (s, memory) in enumerate(ranked)
+        if s >= rerank.EXTRA_CUTOFF or (i == 0 and s >= rerank.TOP_CUTOFF)
+    ]
     return relevant[offset : offset + limit]
 
 
@@ -68,6 +80,11 @@ class ProjectMemoryService:
             source_ref=_clean_optional(source_ref),
             vector=vector,
         )
+
+    def similar(self, memory: ProjectMemoryRecord) -> list[tuple[ProjectMemoryRecord, float]]:
+        """Other active memories of the project that may state the same fact as `memory`."""
+        found = self._store.similar_project_memories(memory, _SIMILAR_LIMIT)
+        return [(m, s) for m, s in found if s >= SIMILAR_THRESHOLD]
 
     async def search(
         self,
@@ -178,6 +195,11 @@ class UserMemoryService:
             source_ref=_clean_optional(source_ref),
             vector=vector,
         )
+
+    def similar(self, memory: UserMemoryRecord) -> list[tuple[UserMemoryRecord, float]]:
+        """Other active user memories that may state the same fact as `memory`."""
+        found = self._store.similar_user_memories(memory, _SIMILAR_LIMIT)
+        return [(m, s) for m, s in found if s >= SIMILAR_THRESHOLD]
 
     async def search(
         self,

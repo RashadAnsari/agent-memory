@@ -108,6 +108,23 @@ class AgentMemoryStore(ProjectsMixin, ProjectMemoriesMixin, UserMemoriesMixin):
             ids.update(r[0] for r in rows)
         return ids
 
+    def _nearest_to(self, kind: str, memory_id: int, k: int, project_id: int | None = None) -> list[tuple[int, float]]:
+        """The `k` active memories nearest to a stored one by embedding, as (id, cosine similarity), nearest first.
+
+        Embeddings are unit length, so the cosine similarity is 1 - d^2 / 2 for the L2 distance d.
+        """
+        table = f"{kind}_memory_vec"
+        row = self._conn.execute(f"SELECT embedding FROM {table} WHERE memory_id = ?", (memory_id,)).fetchone()
+        if not row:
+            return []
+        scope = " AND project_id = ?" if project_id is not None else ""
+        rows = self._conn.execute(
+            f"SELECT memory_id, distance FROM {table} WHERE embedding MATCH ? AND k = ? AND archived = 0{scope}"
+            " ORDER BY distance",
+            (row[0], k + 1, *([project_id] if project_id is not None else [])),
+        ).fetchall()
+        return [(r[0], 1 - r[1] ** 2 / 2) for r in rows if r[0] != memory_id][:k]
+
     def _apply_migrations(self, db_path: str) -> None:
         uri = f"sqlite:///{db_path}"
         backend = yoyo.get_backend(uri)

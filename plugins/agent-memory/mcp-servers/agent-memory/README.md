@@ -81,7 +81,7 @@ Bad project memory:
 
 ### Project Memory Tools
 
-- `project_remember`: Store durable project memory after quality and secret checks. Idempotent by content: a duplicate raises an error rather than creating a second record.
+- `project_remember`: Store durable project memory after quality and secret checks. Idempotent by content: a duplicate raises an error rather than creating a second record. When an active memory of the project is at least `SIMILAR_THRESHOLD` (0.85 cosine similarity of the embeddings, in `memory_service.py`) close to the new one, the result adds `similar_memories` and a `note` asking the agent to merge them if they state the same fact. Embeddings alone cannot tell a reworded copy from a closely related fact, so the save is never rejected for this.
 - `project_search`: Search project memory, returning only relevant memories, most relevant first. Supports `offset` for pagination. Set `all_projects: true` to search the memories of all known projects instead of only the current one; results then include `project_name` and `project_root` showing which project each memory belongs to.
 - `project_update`: Correct, refine, or archive an existing memory.
 - `project_forget`: Archive by default or hard-delete when requested.
@@ -111,7 +111,7 @@ Bad user memory:
 
 ### User Memory Tools
 
-- `user_remember`: Store durable user memory after quality and secret checks. Idempotent by content.
+- `user_remember`: Store durable user memory after quality and secret checks. Idempotent by content. Reports close user memories in `similar_memories`, as `project_remember` does.
 - `user_search`: Search user memory, returning only relevant memories, most relevant first. Supports `offset` for pagination.
 - `user_update`: Correct, refine, or archive an existing user memory.
 - `user_forget`: Archive by default or hard-delete when requested.
@@ -123,7 +123,7 @@ A search runs in three steps:
 
 1. **Meaning.** The query is embedded with `BAAI/bge-small-en-v1.5` (384 dimensions, via `fastembed`) and the nearest memories are read from the `sqlite-vec` tables `project_memory_vec` and `user_memory_vec`. The project and the archived state are columns of those tables (a partition key and a metadata column), so the nearest-neighbour query itself skips other projects and archived memories instead of filtering them out afterwards.
 2. **Keyword.** The query's words are matched against the FTS5 tables `project_memory_fts` and `user_memory_fts` with BM25 ranking and Porter stemming. This finds exact identifiers such as `ERR_CONN_RESET` or `resolve_tenant_id` that embeddings rank poorly. Triggers keep these tables in sync with every insert, update, and delete.
-3. **Rerank.** Each candidate from both steps (at least 20 from each) is scored against the query by the cross-encoder `Xenova/ms-marco-MiniLM-L-6-v2`. Candidates scoring below `RELEVANCE_CUTOFF` in `rerank.py` are dropped, and the rest are returned best first, up to `k`.
+3. **Rerank.** Each candidate from both steps (at least 20 from each) is scored against the query by the cross-encoder `Xenova/ms-marco-MiniLM-L-6-v2`. The best candidate is kept when it scores at least `TOP_CUTOFF` in `rerank.py`, and each other candidate when it scores at least `EXTRA_CUTOFF`; they are returned best first, up to `k`. The lower bar for the best match keeps a relevant memory worded differently from the query, and the higher bar for the rest keeps loosely related memories out.
 
 An unrelated query therefore returns an empty list. The reranker depends on the words a query shares with a memory: short synonym-only queries such as "authentication failures" miss a memory that says "users cannot sign in". The `agent-memory` skill teaches agents to search with the terms a memory would contain and to write memories that include them.
 

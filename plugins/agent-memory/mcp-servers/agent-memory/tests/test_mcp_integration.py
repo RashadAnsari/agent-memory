@@ -244,3 +244,35 @@ async def test_project_forget_archives(mcp_server, tmp_dir):
 
     assert forgotten["archived"] is True
     assert forgotten["deleted"] is False
+
+
+async def test_remember_reports_a_similar_memory_through_mcp(mcp_server, tmp_dir):
+    base = "Run the web-app test suite with pnpm test from the repository root; npm is not used in this repo."
+    async with Client(mcp_server) as client:
+        first = json.loads(
+            _text(await client.call_tool("project_remember", {"project_root": str(tmp_dir), "content": base}))
+        )
+        copy = json.loads(
+            _text(
+                await client.call_tool(
+                    "project_remember",
+                    {
+                        "project_root": str(tmp_dir),
+                        "content": "In web-app, tests are run from the repo root with pnpm test (npm is not used here).",
+                    },
+                )
+            )
+        )
+        user = json.loads(
+            _text(
+                await client.call_tool(
+                    "user_remember", {"content": "The user prefers short answers that lead with the result."}
+                )
+            )
+        )
+
+    assert "similar_memories" not in first
+    assert [m["id"] for m in copy["similar_memories"]] == [first["id"]]
+    assert copy["similar_memories"][0]["content"] == base
+    assert "project_update" in copy["note"] and "project_forget" in copy["note"]
+    assert "similar_memories" not in user

@@ -390,3 +390,43 @@ async def test_search_orders_by_relevance_and_paginates(service: ProjectMemorySe
 
     second_page = await service.search(project_root=str(tmp_dir), query=query, k=1, offset=1)
     assert [r.id for r in second_page] == [r.id for r in results[1:2]]
+
+
+def _records(*contents):
+    from types import SimpleNamespace
+
+    return [SimpleNamespace(content=c) for c in contents]
+
+
+async def test_relevance_keeps_best_match_scored_between_cutoffs(monkeypatch):
+    """A memory worded differently from the query can rank first with a modest score: it is
+    returned on its own, while a second memory with the same modest score is not."""
+    from agent_memory import memory_service, rerank
+
+    async def fake_score(query, documents):
+        return [-4.0, -4.5, -12.0][: len(documents)]
+
+    monkeypatch.setattr(rerank, "score", fake_score)
+    results = await memory_service._relevant("q", _records("best", "second", "noise"), limit=8, offset=0)
+    assert [r.content for r in results] == ["best"]
+
+
+async def test_relevance_returns_nothing_when_best_match_is_too_weak(monkeypatch):
+    from agent_memory import memory_service, rerank
+
+    async def fake_score(query, documents):
+        return [rerank.TOP_CUTOFF - 0.5, -11.0]
+
+    monkeypatch.setattr(rerank, "score", fake_score)
+    assert await memory_service._relevant("q", _records("weak", "noise"), limit=8, offset=0) == []
+
+
+async def test_relevance_returns_every_strong_match(monkeypatch):
+    from agent_memory import memory_service, rerank
+
+    async def fake_score(query, documents):
+        return [3.0, rerank.EXTRA_CUTOFF + 0.5, rerank.EXTRA_CUTOFF - 0.5]
+
+    monkeypatch.setattr(rerank, "score", fake_score)
+    results = await memory_service._relevant("q", _records("a", "b", "c"), limit=8, offset=0)
+    assert [r.content for r in results] == ["a", "b"]

@@ -126,6 +126,14 @@ class ProjectMemoriesMixin:
         ).fetchall()
         return [map_project_memory(r) for r in rows]
 
+    def similar_project_memories(self, memory: ProjectMemoryRecord, k: int) -> list[tuple[ProjectMemoryRecord, float]]:
+        """The active memories of the same project nearest to `memory`, with their cosine similarity."""
+        found = []
+        for memory_id, similarity in self._nearest_to("project", memory.id, k, memory.project_id):
+            if other := self.get_project_memory(memory_id):
+                found.append((other, similarity))
+        return found
+
     def purge_archived_project_memories(self, project_id: int, before_iso: str) -> int:
         rows = self._conn.execute(
             "SELECT id FROM project_memories WHERE project_id = ? AND archived_at IS NOT NULL AND archived_at < ?",

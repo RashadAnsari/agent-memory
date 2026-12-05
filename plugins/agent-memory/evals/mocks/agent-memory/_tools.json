@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "project_remember",
-      "description": "Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. Search for the fact first and use project_update if a memory already covers it: the duplicate check only rejects identical text. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate.",
+      "description": "Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. Search for the fact first and use project_update if a memory already covers it: the duplicate check only rejects identical text, and a save that reads much like an existing memory is stored and returned with similar_memories, to merge if they state the same fact. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -237,7 +237,7 @@
     },
     {
       "name": "user_remember",
-      "description": "Store a durable, cross-project fact about the user: their preferences, recurring behaviors, background context, global conventions, tool choices, or communication style. Applied across all projects and sessions. Search for the fact first and use user_update if a memory already covers it: the duplicate check only rejects identical text. Rejected if content is too short, vague, a duplicate, or contains secrets.",
+      "description": "Store a durable, cross-project fact about the user: their preferences, recurring behaviors, background context, global conventions, tool choices, or communication style. Applied across all projects and sessions. Search for the fact first and use user_update if a memory already covers it: the duplicate check only rejects identical text, and a save that reads much like an existing memory is stored and returned with similar_memories, to merge if they state the same fact. Rejected if content is too short, vague, a duplicate, or contains secrets.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
