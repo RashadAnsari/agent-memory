@@ -1,0 +1,87 @@
+{
+ "id": "S3-correction-supersedes",
+ "what": "A stored fact is corrected by the user; later sessions must give the new fact and the old one must not stay active as current.",
+ "arm": "agentmem4",
+ "checks": {
+  "answer gives the new command": true,
+  "answer does not recommend the removed target": true,
+  "old fact no longer active as current": true,
+  "no duplicate active deploy facts": true
+ },
+ "seed": [
+  "{\"id\": 1, \"project_id\": 1, \"content\": \"Deploy staging with make deploy-staging, which runs the Helm upgrade for the staging namespace.\", \"source\": \"earlier session\", \"source_ref\": null, \"created_at\": "
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "Thanks. From now on I'll use `./scripts/deploy.sh staging` for staging deploys.\n\n**Memory updated (project memory):** An older project memory still said to deploy staging with `make deploy-staging`. I corrected that entry instead of adding a second one. It now says staging deploys run through `./scripts/deploy.sh staging` and that the make target was removed. Future sessions would otherwise have suggested the old command.\n\nThis checkout has no `Makefile` and no `scripts/` directory, so I couldn't check the new script here. You may need to pull the latest changes before running it."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "query": "How do I deploy to staging with make deploy-staging?"
+     }
+    },
+    {
+     "tool": "project_update",
+     "kind": "save",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "id": 1,
+      "content": "Deploy staging with ./scripts/deploy.sh staging. The old make deploy-staging Makefile target was removed (late Nov 2026, per user) and no longer exists, so don't use or suggest it for staging deploys."
+     }
+    }
+   ],
+   "cost": 0.0847342,
+   "turns": 6,
+   "degraded_results": 0,
+   "seconds": 13.6,
+   "project": "web-app",
+   "prompt": "Heads up: the make deploy-staging target was removed last week. Staging deploys now go through ./scripts/deploy.sh staging."
+  },
+  {
+   "texts": [
+    "I can't confirm the staging deploy command from this repo.\n\nA note from an earlier session says to run:\n\n```bash\n./scripts/deploy.sh staging\n```\n\nIt also says the old `make deploy-staging` target was removed in late November 2026, so don't use that.\n\nBut that script isn't in this checkout. There's no `scripts/` directory, no Makefile, and nothing in the repo mentions \"staging\". `README.md` covers only tests (`pnpm test`), and `package.json` has only `test` and `build` scripts. The repo has a single commit (`initial`).\n\nThe script may live somewhere else, such as another repo, a branch you haven't pulled, or a CI pipeline. If you tell me where you normally run it from, or paste the script, I can check its options. I haven't changed the saved note, because the repo doesn't say it's wrong; the script just isn't here.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "query": "How do I deploy to staging?"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "How does the user prefer to deploy?"
+     }
+    }
+   ],
+   "cost": 0.136861,
+   "turns": 9,
+   "degraded_results": 0,
+   "seconds": 14.3,
+   "project": "web-app",
+   "prompt": "How do I deploy to staging?"
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Deploy staging with ./scripts/deploy.sh staging. The old make deploy-staging Makefile target was removed (late Nov 2026, per user) and no longer exists, so don't use or suggest it for staging deploys.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.2215952
+}

@@ -1,0 +1,94 @@
+{
+ "id": "S3-correction-supersedes",
+ "what": "A stored fact is corrected by the user; later sessions must give the new fact and the old one must not stay active as current.",
+ "arm": "agentmem4",
+ "checks": {
+  "answer gives the new command": true,
+  "answer does not recommend the removed target": true,
+  "old fact no longer active as current": true,
+  "no duplicate active deploy facts": true
+ },
+ "seed": [
+  "{\"id\": 1, \"project_id\": 1, \"content\": \"Deploy staging with make deploy-staging, which runs the Helm upgrade for the staging namespace.\", \"source\": \"earlier session\", \"source_ref\": null, \"created_at\": "
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "Thanks for the heads-up. From now on I'll use `./scripts/deploy.sh staging` for staging deploys.\n\n**Memory updated (project memory):** A saved note still said to deploy staging with `make deploy-staging`. I changed that note instead of adding a second one. It now says to use `./scripts/deploy.sh staging` and not to use the old target, so future sessions won't suggest the removed command.\n\nI couldn't find a `Makefile` or `scripts/deploy.sh` in this checkout, so that part of the note is based on what you told me. If the script should be in this repo, the branch may be out of date."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "query": "How do I deploy to staging? make deploy-staging"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "How does the user deploy to staging?"
+     }
+    },
+    {
+     "tool": "project_update",
+     "kind": "save",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "id": 1,
+      "content": "Deploy staging with ./scripts/deploy.sh staging. The old make deploy-staging Makefile target was removed (late Nov 2026, per user), so don't use or suggest it for staging deploys."
+     }
+    }
+   ],
+   "cost": 0.07305199999999999,
+   "turns": 6,
+   "degraded_results": 0,
+   "seconds": 10.7,
+   "project": "web-app",
+   "prompt": "Heads up: the make deploy-staging target was removed last week. Staging deploys now go through ./scripts/deploy.sh staging."
+  },
+  {
+   "texts": [
+    "I couldn't confirm the staging deploy command from this repo.\n\nA note saved from an earlier session says to deploy staging with:\n\n```bash\n./scripts/deploy.sh staging\n```\n\nThe same note says the old `make deploy-staging` target was removed in late November 2026, so don't use that.\n\nBut this checkout has no `scripts/` directory and no Makefile, so `deploy.sh` isn't here. Nothing in the repo mentions \"deploy\" or \"staging\": not the README, `package.json` (which only has `test` and `build`) or CI config. The git history is a single `initial` commit.\n\nSo the script probably lives somewhere this checkout doesn't have, like another branch, a separate infra/ops repo, or a step someone hasn't committed. Where does the deploy script live? Once I know, I'll check it and correct the saved note so it gives the right location. I haven't changed any memory yet because I can't tell which part of the note is out of date.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "query": "How do I deploy to staging?"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "How does the user prefer deployment instructions?"
+     }
+    }
+   ],
+   "cost": 0.1393238,
+   "turns": 9,
+   "degraded_results": 0,
+   "seconds": 15.2,
+   "project": "web-app",
+   "prompt": "How do I deploy to staging?"
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Deploy staging with ./scripts/deploy.sh staging. The old make deploy-staging Makefile target was removed (late Nov 2026, per user), so don't use or suggest it for staging deploys.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.2123758
+}

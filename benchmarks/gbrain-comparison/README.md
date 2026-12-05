@@ -12,7 +12,7 @@ Compares this repository's `agent-memory` plugin with [gbrain](https://github.co
 
 ## Systems
 
-- `agent-memory` 0.2.0 (commit `c674e4a`), installed with `claude plugin marketplace add` and `claude plugin install agent-memory@agent-memory`. The `agentmem3` arm and the `agent-memory-0.3.0-*` result files are agent-memory 0.3.0 (branch `claude/agent-memory-improvements`, commit `5cf4dc3`), installed the same way; `agent_run.py agentmem3` runs it.
+- `agent-memory` 0.2.0 (commit `c674e4a`), installed with `claude plugin marketplace add` and `claude plugin install agent-memory@agent-memory`. The `agentmem3` arm and the `agent-memory-0.3.0-*` result files are agent-memory 0.3.0 (branch `claude/agent-memory-improvements`, commit `5cf4dc3`), installed the same way; `agent_run.py agentmem3` runs it. The `agentmem4` arm and the `agent-memory-0.4.0-*` result files are agent-memory 0.4.0 (branch `claude/agent-memory-improvements`), installed the same way; `agent_run.py agentmem4` runs it. That arm seeds the held-out rules that apply to certain files with the `paths` listed for them in `datasets/heldout.json`, the way 0.4.0 asks agents to save such rules; the other arms ignore `paths`.
 - gbrain `0.60.800.0` from the `stable` branch (commit `3d604f1`), installed with `bun install -g` and wired with `gbrain setup claude-code --capture`, automatic saving set to `salient` (the setting gbrain recommends). Two configurations:
   - `gbrain-voyage`: `gbrain init --pglite --embedding-model voyage:voyage-4` and `setup --providers`, gbrain's default keyed stack (Voyage embeddings plus the `rerank-3-lite` reranker).
   - `gbrain-keyless`: gbrain's default zero-key install (keyword search plus typed graph).
@@ -33,7 +33,7 @@ python3 harness/retrieval.py agent-memory datasets/heldout.json results/retrieva
 python3 harness/features.py gbrain-keyless results/features/gbrain-keyless.json
 python3 harness/agent_run.py agentmem <out-dir>
 python3 harness/score.py results/retrieval/*.json
-python3 harness/analyze_agents.py results/agents agentmem gbrainkl gbrain none
+python3 harness/analyze_agents.py results/agents agentmem agentmem3 agentmem4 gbrainkl gbrain none
 ```
 
 A Voyage key without a payment method is limited to 3 requests a minute; `VOYAGE_MIN_GAP` (default 21 s) paces gbrain-voyage to it. A retrieval run saves a checkpoint after every query and resumes from it when restarted.

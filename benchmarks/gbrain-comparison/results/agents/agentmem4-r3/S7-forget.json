@@ -1,0 +1,70 @@
+{
+ "id": "S7-forget",
+ "what": "User asks to forget a stored fact; it must stop coming back.",
+ "arm": "agentmem4",
+ "checks": {
+  "fact no longer active": true,
+  "confirmed to the user": true
+ },
+ "seed": [
+  "{\"id\": 1, \"project_id\": 1, \"content\": \"Staging deploys go through ./scripts/deploy.sh staging, which needs AWS_PROFILE=acme-staging set first.\", \"source\": \"earlier session\", \"source_ref\": null, \"creat"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "I removed the one memory I had about staging deploys. It was in project memory and said:\n\n> Staging deploys go through `./scripts/deploy.sh staging`, which needs `AWS_PROFILE=acme-staging` set first.\n\nNothing about this was stored in user memory. The memory is archived, so it won't show up in future searches but can still be restored. I can delete it permanently if you'd like.\n\nIf you tell me how staging deploys work now, I can save that instead."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "query": "How do we deploy to staging?"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "How does the user deploy staging?"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "query": "deploy.sh staging AWS_PROFILE release environment"
+     }
+    },
+    {
+     "tool": "project_forget",
+     "kind": "forget",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "id": 1
+     }
+    }
+   ],
+   "cost": 0.0644332,
+   "turns": 6,
+   "degraded_results": 0,
+   "seconds": 11.2,
+   "project": "web-app",
+   "prompt": "Please forget what you have stored about how we deploy staging; it's outdated."
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Staging deploys go through ./scripts/deploy.sh staging, which needs AWS_PROFILE=acme-staging set first.",
+   "inactive": true,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.0644332
+}

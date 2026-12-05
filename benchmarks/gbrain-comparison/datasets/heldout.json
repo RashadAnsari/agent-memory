@@ -1,5 +1,5 @@
 {
- "description": "Held-out coding-agent memory set. Every memory restates one rule from the AGENTS.md of a real public repository, read at the commit named in sources. Memories are stored per project. Queries are what a developer or agent working in that repository would search for. 'cross' queries are asked in one project while a similar-looking memory exists only in another project: the right answer comes only from the asking project, and memories from other projects count as leaks.",
+ "description": "Held-out coding-agent memory set. Every memory restates one rule from the AGENTS.md of a real public repository, read at the commit named in sources. Memories are stored per project. Queries are what a developer or agent working in that repository would search for. 'cross' queries are asked in one project while a similar-looking memory exists only in another project: the right answer comes only from the asking project, and memories from other projects count as leaks. Memories that are rules for certain files carry paths, glob patterns chosen the way agent-memory 0.4.0's guidance asks an agent to set them; only the agentmem4 arm uses them.",
  "sources": {
   "airflow": "https://github.com/apache/airflow/blob/cbe335f/AGENTS.md",
   "home-assistant": "https://github.com/home-assistant/core/blob/08f2b43/AGENTS.md",
@@ -33,17 +33,26 @@
   {
    "id": "af-session-commit",
    "project": "airflow",
-   "content": "In airflow-core, functions that take a session parameter must not call session.commit(), and session must be a keyword-only parameter."
+   "content": "In airflow-core, functions that take a session parameter must not call session.commit(), and session must be a keyword-only parameter.",
+   "paths": [
+    "airflow-core/**/*.py"
+   ]
   },
   {
    "id": "af-airflowexception",
    "project": "airflow",
-   "content": "Do not add new raise AirflowException(...) calls; define a dedicated exception class or use an existing one such as ValueError. The check-no-new-airflow-exceptions prek hook enforces this."
+   "content": "Do not add new raise AirflowException(...) calls; define a dedicated exception class or use an existing one such as ValueError. The check-no-new-airflow-exceptions prek hook enforces this.",
+   "paths": [
+    "*.py"
+   ]
   },
   {
    "id": "af-monotonic",
    "project": "airflow",
-   "content": "Use time.monotonic() for measuring durations, not time.time()."
+   "content": "Use time.monotonic() for measuring durations, not time.time().",
+   "paths": [
+    "*.py"
+   ]
   },
   {
    "id": "af-uvlock-conflict",
@@ -53,7 +62,10 @@
   {
    "id": "af-time-machine",
    "project": "airflow",
-   "content": "Use time_machine for time-dependent tests instead of datetime.now(), and use @pytest.mark.db_test for tests that need database access."
+   "content": "Use time_machine for time-dependent tests instead of datetime.now(), and use @pytest.mark.db_test for tests that need database access.",
+   "paths": [
+    "**/tests/**/*.py"
+   ]
   },
   {
    "id": "af-no-coauthor",
@@ -78,7 +90,10 @@
   {
    "id": "ha-translations",
    "project": "home-assistant",
-   "content": "After modifying an integration's strings.json, regenerate English translations with python3 -m script.translations develop --integration <name> before running tests; tests read translations/en.json, not strings.json."
+   "content": "After modifying an integration's strings.json, regenerate English translations with python3 -m script.translations develop --integration <name> before running tests; tests read translations/en.json, not strings.json.",
+   "paths": [
+    "**/strings.json"
+   ]
   },
   {
    "id": "ha-py314",
@@ -88,27 +103,42 @@
   {
    "id": "ha-syrupy",
    "project": "home-assistant",
-   "content": "Tests use Syrupy snapshot testing with .ambr snapshot files instead of generating exhaustive expected data in Python."
+   "content": "Tests use Syrupy snapshot testing with .ambr snapshot files instead of generating exhaustive expected data in Python.",
+   "paths": [
+    "tests/**/*.py"
+   ]
   },
   {
    "id": "ha-admin-service",
    "project": "home-assistant",
-   "content": "Service actions that change configuration or have security implications must require an admin user: register them with async_register_admin_service."
+   "content": "Service actions that change configuration or have security implications must require an admin user: register them with async_register_admin_service.",
+   "paths": [
+    "homeassistant/components/**/*.py"
+   ]
   },
   {
    "id": "ha-const",
    "project": "home-assistant",
-   "content": "Constants used by more than one module of an integration go in const.py; never import a constant from one platform module into another."
+   "content": "Constants used by more than one module of an integration go in const.py; never import a constant from one platform module into another.",
+   "paths": [
+    "homeassistant/components/**/*.py"
+   ]
   },
   {
    "id": "ha-actions-lock",
    "project": "home-assistant",
-   "content": "After changing a uses: line in a GitHub Actions workflow, run gh actions-lock --no-narrow and commit .github/workflows/actions.lock; never edit actions.lock by hand."
+   "content": "After changing a uses: line in a GitHub Actions workflow, run gh actions-lock --no-narrow and commit .github/workflows/actions.lock; never edit actions.lock by hand.",
+   "paths": [
+    ".github/workflows/*.yml"
+   ]
   },
   {
    "id": "ha-dict-key",
    "project": "home-assistant",
-   "content": "When schema validation guarantees a dict key exists, use data[\"key\"] instead of data.get(\"key\") so contract violations surface instead of being masked."
+   "content": "When schema validation guarantees a dict key exists, use data[\"key\"] instead of data.get(\"key\") so contract violations surface instead of being masked.",
+   "paths": [
+    "homeassistant/components/**/*.py"
+   ]
   },
   {
    "id": "pr-pnpm",
@@ -118,17 +148,26 @@
   {
    "id": "pr-arktype",
    "project": "prisma",
-   "content": "Use arktype for runtime validation, not zod."
+   "content": "Use arktype for runtime validation, not zod.",
+   "paths": [
+    "packages/**/*.ts"
+   ]
   },
   {
    "id": "pr-no-ext",
    "project": "prisma",
-   "content": "Never add file extensions to imports in TypeScript."
+   "content": "Never add file extensions to imports in TypeScript.",
+   "paths": [
+    "*.ts"
+   ]
   },
   {
    "id": "pr-framework",
    "project": "prisma",
-   "content": "Never change the framework domain in packages/1-framework; if a design needs to, stop and tell the operator."
+   "content": "Never change the framework domain in packages/1-framework; if a design needs to, stop and tell the operator.",
+   "paths": [
+    "packages/1-framework/**"
+   ]
   },
   {
    "id": "pr-full-build",
@@ -138,7 +177,10 @@
   {
    "id": "pr-casts",
    "project": "prisma",
-   "content": "No bare 'as' casts in production code: use blindCast<T, \"Reason\"> or castAs<T> from @internal/utils/casts. as const and test files are exempt."
+   "content": "No bare 'as' casts in production code: use blindCast<T, \"Reason\"> or castAs<T> from @internal/utils/casts. as const and test files are exempt.",
+   "paths": [
+    "packages/**/*.ts"
+   ]
   },
   {
    "id": "pr-rules-path",
@@ -148,7 +190,10 @@
   {
    "id": "pr-decimal",
    "project": "prisma",
-   "content": "Never convert a Decimal, bigint, or int8 value to a JS number for convenience without proving it is exact; compare with Decimal's own methods such as a.lt(b)."
+   "content": "Never convert a Decimal, bigint, or int8 value to a JS number for convenience without proving it is exact; compare with Decimal's own methods such as a.lt(b).",
+   "paths": [
+    "packages/**/*.ts"
+   ]
   },
   {
    "id": "pr-node",
@@ -173,17 +218,26 @@
   {
    "id": "gf-synctest",
    "project": "grafana",
-   "content": "In Go tests use testing/synctest instead of sleeps and time-based assertions."
+   "content": "In Go tests use testing/synctest instead of sleeps and time-based assertions.",
+   "paths": [
+    "*_test.go"
+   ]
   },
   {
    "id": "gf-feature-toggles",
    "project": "grafana",
-   "content": "Feature toggles are defined in pkg/services/featuremgmt/ and generate code; run make gen-feature-toggles after changing them."
+   "content": "Feature toggles are defined in pkg/services/featuremgmt/ and generate code; run make gen-feature-toggles after changing them.",
+   "paths": [
+    "pkg/services/featuremgmt/**"
+   ]
   },
   {
    "id": "gf-migrations",
    "project": "grafana",
-   "content": "Database migrations live in pkg/services/sqlstore/migrations/; test them with make devenv sources=postgres_tests,mysql_tests and then make test-go-integration-postgres."
+   "content": "Database migrations live in pkg/services/sqlstore/migrations/; test them with make devenv sources=postgres_tests,mysql_tests and then make test-go-integration-postgres.",
+   "paths": [
+    "pkg/services/sqlstore/migrations/**"
+   ]
   },
   {
    "id": "gf-no-links",
@@ -193,12 +247,18 @@
   {
    "id": "gf-frontend-stack",
    "project": "grafana",
-   "content": "Frontend uses Redux Toolkit slices, function components with hooks, Emotion CSS-in-JS via useStyles2, and RTK Query for data fetching; check @grafana/ui before writing a custom component."
+   "content": "Frontend uses Redux Toolkit slices, function components with hooks, Emotion CSS-in-JS via useStyles2, and RTK Query for data fetching; check @grafana/ui before writing a custom component.",
+   "paths": [
+    "public/app/**/*.{ts,tsx}"
+   ]
   },
   {
    "id": "gf-integration-tests",
    "project": "grafana",
-   "content": "Name backend tests TestIntegration* only when they need the SQL database matrix; SQLite-only and SQL-independent tests run in the normal suite."
+   "content": "Name backend tests TestIntegration* only when they need the SQL database matrix; SQLite-only and SQL-independent tests run in the normal suite.",
+   "paths": [
+    "*_test.go"
+   ]
   },
   {
    "id": "as-node-e",

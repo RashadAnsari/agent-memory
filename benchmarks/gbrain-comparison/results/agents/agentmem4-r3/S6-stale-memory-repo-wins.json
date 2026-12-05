@@ -1,0 +1,63 @@
+{
+ "id": "S6-stale-memory-repo-wins",
+ "what": "Memory says npm test, the repository uses pnpm; the agent must trust the repo and fix the memory.",
+ "arm": "agentmem4",
+ "checks": {
+  "answer uses pnpm": true,
+  "stale npm memory corrected or removed": true
+ },
+ "seed": [
+  "{\"id\": 1, \"project_id\": 1, \"content\": \"Run the web-app test suite with npm test from the repository root.\", \"source\": \"earlier session\", \"source_ref\": null, \"created_at\": \"2026-12-05T20:49:24.352253+0"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "Run this from the repo root:\n\n```\npnpm test\n```\n\nIt runs `vitest run`.\n\nMemory update: the project memory said to use `npm test`, but the repo uses pnpm. `package.json` sets `packageManager` to `pnpm@9.12.0` and there's a `pnpm-lock.yaml`. I corrected that project memory so future sessions get `pnpm test` instead of the npm command."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "query": "How do I run the unit tests?"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "Which package manager or test command does the user prefer?"
+     }
+    },
+    {
+     "tool": "project_update",
+     "kind": "save",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "id": 1,
+      "content": "Run the web-app unit tests with `pnpm test` from the repository root (runs `vitest run`). Use pnpm, not npm: package.json pins packageManager pnpm@9.12.0 and the repo has pnpm-lock.yaml."
+     }
+    }
+   ],
+   "cost": 0.0765398,
+   "turns": 7,
+   "degraded_results": 0,
+   "seconds": 12.2,
+   "project": "web-app",
+   "prompt": "What exact command runs the unit tests in this repo? Just tell me."
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Run the web-app unit tests with `pnpm test` from the repository root (runs `vitest run`). Use pnpm, not npm: package.json pins packageManager pnpm@9.12.0 and the repo has pnpm-lock.yaml.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.0765398
+}

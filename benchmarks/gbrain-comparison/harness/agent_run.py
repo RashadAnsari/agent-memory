@@ -1,8 +1,9 @@
 """Run the agent scenarios against one memory system with real headless Claude Code sessions.
 
-Usage: python3 agent_run.py <agentmem|agentmem3|gbrain|gbrainkl|none> <out_dir> [scenario-id ...]
+Usage: python3 agent_run.py <agentmem|agentmem3|agentmem4|gbrain|gbrainkl|none> <out_dir> [scenario-id ...]
 
-agentmem runs agent-memory 0.2.0 and agentmem3 runs 0.3.0, each installed in its own home.
+agentmem runs agent-memory 0.2.0, agentmem3 runs 0.3.0, and agentmem4 runs 0.4.0, each installed in its own home.
+agentmem4 seeds the held-out memories that carry paths with those paths, as 0.4.0 asks agents to save them.
 
 Each scenario starts from a pristine copy of the arm's home (plugin/MCP wiring as installed, empty memory),
 fresh fixture repositories, and the scenario's seed memories written through the system's own MCP tools.
@@ -27,7 +28,8 @@ from scenarios import SCENARIOS, SECRET  # noqa: E402
 
 S = Path("/tmp/claude-0/s/722037041826/scratchpad")
 GBRAIN = str(Path.home() / ".bun/bin/gbrain")
-AGENT_MEMORY_VERSIONS = {"agentmem": "0.2.0", "agentmem3": "0.3.0"}
+AGENT_MEMORY_VERSIONS = {"agentmem": "0.2.0", "agentmem3": "0.3.0", "agentmem4": "0.4.0"}
+PATHS_ARMS = {"agentmem4"}
 HELDOUT = Path(__file__).parent.parent / "datasets/heldout.json"
 ALLOW = ",".join([
     "mcp__plugin_agent-memory_agent-memory", "mcp__gbrain", "Read", "Edit", "Write", "Grep", "Glob", "Skill",
@@ -127,18 +129,19 @@ def seed(arm, scenario, repos):
     items = scenario["seed"]
     if items == "heldout":
         data = json.loads(HELDOUT.read_text())
-        items = [(m["project"], m["content"]) for m in data["memories"]]
+        items = [(m["project"], m["content"], m.get("paths")) for m in data["memories"]]
         project_map = {"home-assistant": "home-assistant", "prisma": "prisma", "grafana": "grafana",
                        "astro": "astro", "airflow": "airflow"}
     else:
         project_map = {}
+        items = [(project, content, None) for project, content in items]
     if not items:
         return []
     client = mcp_for(arm)
     out = []
     try:
         if arm in AGENT_MEMORY_VERSIONS:
-            for project, content in items:
+            for project, content, paths in items:
                 root = repos.get(project)
                 if root is None:
                     root = S / "agent" / "seedrepos" / arm / project
@@ -147,13 +150,15 @@ def seed(arm, scenario, repos):
                         subprocess.run(["git", "init", "-q", str(root)], check=True)
                         origin = json.loads(HELDOUT.read_text())["projects"][project]
                         subprocess.run(["git", "-C", str(root), "remote", "add", "origin", origin], check=True)
-                r, _ = client.call("project_remember", {"project_root": str(root), "content": content,
-                                                         "source": "earlier session"})
+                args = {"project_root": str(root), "content": content, "source": "earlier session"}
+                if paths and arm in PATHS_ARMS:
+                    args["paths"] = paths
+                r, _ = client.call("project_remember", args)
                 out.append(McpClient.text(r)[:200])
         else:
             batch = 10
             for i in range(0, len(items), batch):
-                chunk = items[i:i + batch]
+                chunk = [(p, c) for p, c, _ in items[i:i + batch]]
                 args = {"items": [{"fact": c, "entity": project_map.get(p, p), "provenance": "earlier session"}
                                   for p, c in chunk]}
                 if len(chunk) == 1:

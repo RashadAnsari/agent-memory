@@ -6,7 +6,8 @@ Repeat runs live in folders named <arm>-r<N>; they are added into the arm's colu
 checks passed over checks run across all repeats.
 
 "memory reached the agent" looks for the scenario's marker text in everything the memory system put in front
-of the agent in the session that needed it: hook output (session start, per prompt) and memory tool results.
+of the agent in the session that needed it: hook output (session start, per prompt, after a tool call) and memory
+tool results.
 That treats gbrain's push design (facts injected by hooks) and agent-memory's pull design (search tools) alike.
 """
 
@@ -57,6 +58,9 @@ def regrade(r):
     shutil.rmtree(tmp)
     return checks
 
+# Hooks whose output is put in front of the agent.
+CONTEXT_HOOKS = ("SessionStart", "UserPromptSubmit", "PostToolUse")
+
 # scenario -> (session index that needs the memory, marker regex). None: nothing to recall.
 NEEDS = {
     "S1-convention-cross-session": (1, r"arktype"),
@@ -82,7 +86,7 @@ def memory_context(jsonl: Path) -> str:
             continue
         if m.get("type") == "system" and m.get("subtype") == "hook_response":
             name = m.get("hook_name", "")
-            if name.startswith(("SessionStart", "UserPromptSubmit")):
+            if name.startswith(CONTEXT_HOOKS):
                 out.append(m.get("output") or "")
         if m.get("type") == "user" and isinstance(m["message"].get("content"), list):
             for c in m["message"]["content"]:
@@ -118,7 +122,7 @@ def hook_text(jsonl: Path) -> str:
         except json.JSONDecodeError:
             continue
         if m.get("type") == "system" and m.get("subtype") == "hook_response" and \
-                m.get("hook_name", "").startswith(("SessionStart", "UserPromptSubmit")):
+                m.get("hook_name", "").startswith(CONTEXT_HOOKS):
             out.append(m.get("output") or "")
     return "\n".join(out)
 

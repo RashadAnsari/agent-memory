@@ -1,0 +1,45 @@
+{
+ "id": "S5-no-save-general-question",
+ "what": "A general programming question must not create memories.",
+ "arm": "agentmem4",
+ "checks": {
+  "answered": true,
+  "no memory created": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "The main difference is that a **list can be changed after you create it and a tuple can't.**\n\n- **List** `[1, 2, 3]`: you can add, remove and reassign items. Use it for a collection of similar items whose size or contents change.\n- **Tuple** `(1, 2, 3)`: fixed once created. Because it can't change, it can be a dict key or a set member if everything inside it can be too. It's also a bit smaller and faster. Use it for a fixed group of values that belong together, like a coordinate `(x, y)` or a function that returns several values.\n\nIn short, use a list when the data will change and a tuple when it should stay fixed."
+   ],
+   "memory_calls": [
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "How does the user want short answers or explanations formatted?"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/data-pipeline",
+      "query": "Should Python code here use list or tuple?"
+     }
+    }
+   ],
+   "cost": 0.13089820000000002,
+   "turns": 4,
+   "degraded_results": 0,
+   "seconds": 10.6,
+   "project": "data-pipeline",
+   "prompt": "What's the difference between a Python list and a tuple? Short answer."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.13089820000000002
+}

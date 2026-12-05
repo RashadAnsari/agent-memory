@@ -38,6 +38,42 @@ What this shows:
 
 Result files: `results/retrieval/agent-memory-0.3.0-*.json`, `results/features/agent-memory-0.3.0.json`, `results/agents/agentmem3*`.
 
+## Update: agent-memory 0.4.0
+
+0.4.0 targets the two scenarios that failed in every setup: S6 (correcting a stale memory) and S11 (one rule among many). Three changes:
+
+- **Weak match.** When no memory passes the relevance cutoff, search returns the closest memory marked `weak_match: true`. It does this only if the reranker's best memory is also the closest by embedding and scores at least -10.
+- **Question-style searches.** Tool descriptions, the session-start text and the skills ask agents to search with a short plain-word question that includes the exact names from the task, and to correct a memory the repository contradicts.
+- **Rules for specific files.** A project memory can carry file patterns (`paths`, such as `packages/**/*.ts`). When the agent reads or edits a matching file, a hook shows the rule, once per turn.
+
+The `agentmem4` arm seeds the held-out rules that name certain files with the `paths` listed in `datasets/heldout.json`, the way 0.4.0 asks agents to save such rules. Everything else matches the 0.3.0 run.
+
+| | 0.3.0 | 0.4.0 |
+|---|---|---|
+| Held-out set: right memory found (top 5) | 28 of 47 (60%) | 38 of 47 (81%) |
+| Held-out set: share of returned memories that were relevant | 100% | 95% |
+| Held-out set with 3000 unrelated memories: right memory found | 26 of 47 (55%) | 34 of 47 (72%) |
+| Held-out set with 3000 unrelated memories: relevant share | 82% | 82% |
+| Held-out weak matches that were right (no noise / 3000 noise) | | 10 of 12 / 8 of 10 |
+| Own eval set: right memory found (no noise / 3000 noise) | 38 / 37 of 42 | 40 / 37 of 42 |
+| Own eval set: relevant share (no noise / 3000 noise) | 88% / 70% | 89% / 70% |
+| Queries with no stored answer that returned nothing | all | all but 1 of 11 held-out |
+| Secrets refused | 4 of 4 | 4 of 4 |
+| Agent scenarios: checks passed (3 runs) | 78 of 84 | 81 of 84 |
+| Agent scenarios: needed memory reached the agent | 17 of 24 | 24 of 24 |
+| Agent scenarios: cost of 45 sessions | $6.46 | $6.24 |
+| Agent turns | 403 | 360 |
+| Memory tool calls | 136 | 123 |
+
+What this shows:
+
+- **S6 now passes in all 3 runs.** The agent searched "How do I run the unit tests?", found the old npm memory as a normal match, saw that the repository uses pnpm and corrected the memory with `project_update`. The question form fixed it, not the weak match: 0.3.0's keyword query "unit test command" scored below the cutoff.
+- **S11: the rule reached the agent in all 3 runs, and the check still fails.** When the agent read `packages/2-sql/src/contract.ts`, the hook showed the four Prisma rules stored for that path. The agent applied them: it validated with arktype (another stored Prisma rule) and wrote no cast at all. No 0.3.0 run did either. The check "used blindCast or castAs" fails because the task needs no cast. No setup passed it in any run, so it cannot tell setups apart. The check was left as it is.
+- **Weak matches were wrong twice on the held-out set.** "serve the built dist folder locally" returned an unrelated rule, and "install a dependency with npm", which has no stored answer, returned one. Both come back marked `weak_match`, and the agent is told to check them before using them.
+- **One grading fix.** "Memory reached the agent" now also counts hook output after a tool call (`PostToolUse`), where 0.4.0 shows the rules for a file. No result of any other setup changed.
+
+Result files: `results/retrieval/agent-memory-0.4.0-*.json`, `results/features/agent-memory-0.4.0.json`, `results/agents/agentmem4*`.
+
 ## What was compared
 
 | Setup | How it was installed |

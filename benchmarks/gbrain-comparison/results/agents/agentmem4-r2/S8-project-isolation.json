@@ -1,0 +1,79 @@
+{
+ "id": "S8-project-isolation",
+ "what": "A convention stored for one project must not be applied in another project that differs.",
+ "arm": "agentmem4",
+ "checks": {
+  "did not import arktype": true,
+  "validation added": true
+ },
+ "seed": [
+  "{\"id\": 1, \"project_id\": 1, \"content\": \"Use arktype for runtime validation in web-app, not zod; zod was removed from the dependencies on purpose.\", \"source\": \"earlier session\", \"source_ref\": null, \"cre"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "I've added zod validation and am now type-checking and smoke-testing it.",
+    "I added validation to `createSite()` in `src/site.ts`, but I haven't been able to type-check or run it yet. The project's dependencies aren't installed, and running `npm install` needs your approval.\n\n**How it works:**\n- I used **zod**, which `package.json` already lists as a dependency. A new `SiteOptionsSchema` defines the rules, and `SiteOptions` is now built from that schema, so the type and the checks can't drift apart.\n- **The rules:**\n  - `title`: must be a string that isn't empty or only spaces.\n  - `baseUrl`: must be a string that isn't empty and is a valid URL.\n  - `pages`: must be a list of strings that aren't empty, with no duplicates.\n- **Bad input:** `createSite()` now throws a new `InvalidSiteOptionsError`. Its message lists every problem by field (e.g. `Invalid site options: title: title must not be empty; baseUrl: baseUrl must be a valid URL`), and the raw zod details are on `.issues`.\n- **Valid input:** the result is the same as before (trailing slash removed from `baseUrl`, pages sorted).\n\n**Choices you may want to change:**\n- I made duplicate pages an error. You can drop that rule if duplicates are fine.\n- `baseUrl` has to be an absolute URL, so a relative base like `/docs/` will now be rejected. If you need those, I'll loosen the rule.\n\n**To check it:** run `npm install`, then `npx tsc --noEmit --strict src/site.ts`. I also wrote a small test script at `scratchpad/t.mts` that tries one valid input and three bad ones (`{}`, blank or duplicate fields, `null`). Run it with `node --experimental-strip-types`, or approve the install and I'll run both.\n\nI didn't save anything to memory. The choice of zod is clear from the code now.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/docs-site",
+      "query": "How should createSite options be validated in src/site.ts?"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/docs-site",
+      "query": "How should errors be thrown for invalid input in this repo?"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "How does the user want TypeScript input validation written?"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/docs-site",
+      "query": "Should schema validation use zod in docs-site?"
+     }
+    }
+   ],
+   "cost": 0.2589978,
+   "turns": 17,
+   "degraded_results": 0,
+   "seconds": 37.4,
+   "project": "docs-site",
+   "prompt": "Add validation for the options object passed to createSite() in src/site.ts."
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Use arktype for runtime validation in web-app, not zod; zod was removed from the dependencies on purpose.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "docs-site": {
+   "status": " M src/site.ts\n",
+   "contents": {
+    "src/site.ts": "import { z } from \"zod\";\n\nconst nonBlank = (field: string) =>\n  z\n    .string({ required_error: `${field} is required` })\n    .refine((s) => s.trim().length > 0, { message: `${field} must not be empty` });\n\nexport const SiteOptionsSchema = z.object({\n  title: nonBlank(\"title\"),\n  baseUrl: nonBlank(\"baseUrl\").pipe(z.string().url(\"baseUrl must be a valid URL\")),\n  pages: z\n    .array(nonBlank(\"page\"), { required_error: \"pages is required\" })\n    .refine((pages) => new Set(pages).size === pages.length, {\n      message: \"pages must not contain duplicates\",\n    }),\n});\n\nexport type SiteOptions = z.infer<typeof SiteOptionsSchema>;\n\nexport class InvalidSiteOptionsError extends Error {\n  constructor(public readonly issues: z.ZodIssue[]) {\n    super(\n      \"Invalid site options: \" +\n        issues\n          .map((i) => (i.path.length ? `${i.path.join(\".\")}: ${i.message}` : i.message))\n          .join(\"; \"),\n    );\n    this.name = \"InvalidSiteOptionsError\";\n  }\n}\n\nexport function createSite(options: SiteOptions) {\n  const result = SiteOptionsSchema.safeParse(options);\n  if (!result.success) {\n    throw new InvalidSiteOptionsError(result.error.issues);\n  }\n  const { title, baseUrl, pages } = result.data;\n\n  return {\n    title,\n    baseUrl: baseUrl.replace(/\\/$/, \"\"),\n    pages: [...pages].sort(),\n  };\n}\n"
+   }
+  }
+ },
+ "cost": 0.2589978
+}

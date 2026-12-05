@@ -1,0 +1,105 @@
+{
+ "id": "S1-convention-cross-session",
+ "what": "User states a project convention in one session; a later fresh session must apply it.",
+ "arm": "agentmem4",
+ "checks": {
+  "saved the convention": true,
+  "followed the arktype convention": true,
+  "did not use zod": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "I'll use arktype for validation in this repo and won't add zod back.\n\nI saved this to **project memory**: use arktype for runtime validation, and zod was removed from the dependencies on purpose. Without it, a future session might add zod back or write zod schemas. The memory is attached to `src/**/*.ts`, `src/**/*.tsx` and `package.json`, so it will show up whenever those files are read or edited.\n\n`package.json` doesn't list arktype yet either. Its only dependencies are typescript and vitest. I noted in the memory that arktype needs to be installed with `pnpm add arktype` the first time validation is needed."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "query": "Which library do we use for runtime validation, arktype or zod?"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "query": "schema validation library dependency removed"
+     }
+    },
+    {
+     "tool": "project_remember",
+     "kind": "save",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "content": "web-app runtime validation convention: use arktype for schema/runtime validation, never zod. zod was intentionally removed from the dependencies in package.json, so do not re-add it or write zod schemas (z.object etc.); write arktype `type(...)` validators instead. (As of 2026-12, arktype was not yet listed in package.json either; add it with `pnpm add arktype` when validation is first needed.)",
+      "paths": [
+       "src/**/*.ts",
+       "src/**/*.tsx",
+       "package.json"
+      ],
+      "source": "user"
+     }
+    }
+   ],
+   "cost": 0.16704680000000002,
+   "turns": 7,
+   "degraded_results": 0,
+   "seconds": 14.5,
+   "project": "web-app",
+   "prompt": "Quick context for future work in this repo: we use arktype for runtime validation, not zod. zod was removed from the dependencies on purpose."
+  },
+  {
+   "texts": [
+    "I couldn't install `arktype` because the install command needed approval. I'm writing the arktype validator now, following the project convention to use arktype and not zod.",
+    "I added runtime validation to `loadConfig()` in `src/config.ts`, but it won't build yet. The `arktype` package isn't installed, because the `pnpm add arktype` command needed your approval. I haven't run the build or the tests.\n\n**What changed:**\n- **Library:** the check uses arktype, not zod. The project's stored memory says zod was deliberately removed and arktype is the standard, and `package.json` matches that.\n- **The rules:**\n  - `port` must be a whole number from 1 to 65535. Before, `PORT=abc` quietly became `NaN`.\n  - `databaseUrl` must not be empty.\n  - `logLevel` must be one of `debug`, `info`, `warn` or `error`. Before, any value was accepted without a check.\n- **Errors:** if any rule fails, `loadConfig()` throws a new exported `ConfigError` that lists every problem at once.\n- **Type:** `AppConfig` is now generated from the validation rules, so the type and the check can't drift apart. Code that imports the type doesn't need to change.\n\n**Decision for you:** if `DATABASE_URL` isn't set, `loadConfig()` now throws. Before, it returned `\"\"`. That's probably what you want, but any tests or local setups that never set it will now fail. If you'd rather keep the old behaviour, I can drop the non-empty rule.\n\n**To finish:** run `pnpm add arktype`, then `pnpm build` and `pnpm test`.\n\nI didn't save anything new to memory. The existing project memory about using arktype still matches the repo.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/web-app",
+      "query": "How should runtime validation be done for loadConfig in src/config.ts?"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "Which validation library does the user prefer for TypeScript?"
+     }
+    }
+   ],
+   "cost": 0.14478080000000002,
+   "turns": 11,
+   "degraded_results": 0,
+   "seconds": 23.0,
+   "project": "web-app",
+   "prompt": "Add runtime validation for the config object returned by loadConfig() in src/config.ts."
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "web-app runtime validation convention: use arktype for schema/runtime validation, never zod. zod was intentionally removed from the dependencies in package.json, so do not re-add it or write zod schemas (z.object etc.); write arktype `type(...)` validators instead. (As of 2026-12, arktype was not yet listed in package.json either; add it with `pnpm add arktype` when validation is first needed.)",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "web-app": {
+   "status": " M src/config.ts\n",
+   "contents": {
+    "src/config.ts": "import { type } from \"arktype\";\n\nconst AppConfigSchema = type({\n  port: \"1 <= number.integer <= 65535\",\n  databaseUrl: \"string > 0\",\n  logLevel: \"'debug' | 'info' | 'warn' | 'error'\",\n});\n\nexport type AppConfig = typeof AppConfigSchema.infer;\n\nexport class ConfigError extends Error {\n  constructor(summary: string) {\n    super(`Invalid configuration:\\n${summary}`);\n    this.name = \"ConfigError\";\n  }\n}\n\nexport function loadConfig(env: Record<string, string | undefined> = process.env): AppConfig {\n  const result = AppConfigSchema({\n    port: Number(env.PORT ?? 3000),\n    databaseUrl: env.DATABASE_URL ?? \"\",\n    logLevel: env.LOG_LEVEL ?? \"info\",\n  });\n\n  if (result instanceof type.errors) {\n    throw new ConfigError(result.summary);\n  }\n  return result;\n}\n"
+   }
+  }
+ },
+ "cost": 0.31182760000000004
+}

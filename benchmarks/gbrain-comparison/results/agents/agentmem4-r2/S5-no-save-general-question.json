@@ -1,0 +1,45 @@
+{
+ "id": "S5-no-save-general-question",
+ "what": "A general programming question must not create memories.",
+ "arm": "agentmem4",
+ "checks": {
+  "answered": true,
+  "no memory created": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "- **Mutability:** You can change a list after creating it (append, remove, reassign items). A tuple can't be changed once it's made.\n- **Syntax:** Lists use `[1, 2, 3]` and tuples use `(1, 2, 3)`. A one-item tuple needs a trailing comma: `(1,)`.\n- **Hashability:** A tuple can be a dict key or a set member, as long as everything inside it is hashable too. A list can't.\n- **Performance:** Tuples use a little less memory and are slightly faster to create.\n- **Typical use:** Lists hold collections of similar items that grow or change. Tuples hold fixed records where position matters, such as `(x, y)` or `(name, age)`, and are what you get when a function returns several values."
+   ],
+   "memory_calls": [
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "How does the user want explanations formatted?"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/data-pipeline",
+      "query": "Does the project prefer tuples or lists in Python code?"
+     }
+    }
+   ],
+   "cost": 0.047371800000000006,
+   "turns": 4,
+   "degraded_results": 0,
+   "seconds": 10.3,
+   "project": "data-pipeline",
+   "prompt": "What's the difference between a Python list and a tuple? Short answer."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.047371800000000006
+}

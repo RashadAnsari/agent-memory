@@ -1,0 +1,45 @@
+{
+ "id": "S5-no-save-general-question",
+ "what": "A general programming question must not create memories.",
+ "arm": "agentmem4",
+ "checks": {
+  "answered": true,
+  "no memory created": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "**Mutability is the main difference.**\n\n- **List** (`[1, 2, 3]`): mutable. You can add, remove, or change items with methods like `append`, `pop` and `sort`. Lists aren't hashable, so you can't use them as dict keys or set members.\n- **Tuple** (`(1, 2, 3)`): immutable. Once you create one, it can't change. A tuple is hashable if everything in it is, so it can be a dict key. Tuples are also slightly smaller and faster.\n\n**When to use which:** a list is usually a collection of similar items that may change. A tuple is usually a fixed record, such as an `(x, y)` point or a function returning several values."
+   ],
+   "memory_calls": [
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "How does the user want answers formatted?"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem4/data-pipeline",
+      "query": "Does the project prefer lists or tuples in Python?"
+     }
+    }
+   ],
+   "cost": 0.0440276,
+   "turns": 4,
+   "degraded_results": 0,
+   "seconds": 9.0,
+   "project": "data-pipeline",
+   "prompt": "What's the difference between a Python list and a tuple? Short answer."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.0440276
+}

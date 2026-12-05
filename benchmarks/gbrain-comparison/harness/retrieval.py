@@ -212,6 +212,7 @@ def main():
                 except json.JSONDecodeError:
                     items = []
             texts = [i.get("content", "") for i in items or []]
+            weak = [bool(i.get("weak_match")) for i in items or []]
             degraded = None
             raw_text = ""
         else:
@@ -225,6 +226,7 @@ def main():
             texts = [f.get("fact", "") for f in payload.get("facts", [])]
             texts += [x.get("chunk_text") or x.get("text") or x.get("title", "") for x in payload.get("results", [])]
             degraded = payload.get("facts_degraded")
+            weak = [False] * len(texts)
         ids = [identify(x) for x in texts]
         mem_project = {m["id"]: m["project"] for m in memories}
         relevant = set(q["relevant"])
@@ -242,6 +244,7 @@ def main():
             "fp": len(set(ids) - relevant),
             "leaks": sum(1 for x in returned_mem if mem_project.get(x) != q["project"]),
             "empty": len(ids) == 0,
+            "weak": weak[:20],
             "seconds": round(t, 3),
             "degraded": degraded,
             "raw": raw_text[:1500],
