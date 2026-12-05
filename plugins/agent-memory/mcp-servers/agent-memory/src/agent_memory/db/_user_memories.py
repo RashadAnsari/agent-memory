@@ -111,6 +111,14 @@ class UserMemoriesMixin:
         ).fetchall()
         return [map_user_memory(r) for r in rows]
 
+    def similar_user_memories(self, memory: UserMemoryRecord, k: int) -> list[tuple[UserMemoryRecord, float]]:
+        """The active user memories nearest to `memory`, with their cosine similarity."""
+        found = []
+        for memory_id, similarity in self._nearest_to("user", memory.id, k):
+            if other := self.get_user_memory(memory_id):
+                found.append((other, similarity))
+        return found
+
     def purge_archived_user_memories(self, before_iso: str) -> int:
         rows = self._conn.execute(
             "SELECT id FROM user_memories WHERE archived_at IS NOT NULL AND archived_at < ?",

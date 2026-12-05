@@ -7,10 +7,14 @@ from fastembed.rerank.cross_encoder import TextCrossEncoder
 # adds about 100 MB of RAM to the server.
 _MODEL_ID = "Xenova/ms-marco-MiniLM-L-6-v2"
 
-# Memories scoring below this are not relevant to the query. Unrelated memories score
-# around -10 and clearly relevant ones above 0. Lowering the cutoff returns more loosely
-# related memories; raising it drops relevant ones worded differently from the query.
-RELEVANCE_CUTOFF = -2.5
+# Unrelated memories score around -10 and clearly relevant ones above 0, but a relevant
+# memory worded differently from the query often scores between -5 and -8 while still
+# ranking first. So the best match is returned when it reaches TOP_CUTOFF, and further
+# matches only when they reach EXTRA_CUTOFF. Lowering TOP_CUTOFF below about -5 lets
+# queries with no answer return something; lowering EXTRA_CUTOFF adds loosely related
+# memories behind the best one. Measured with evals/retrieval/run.py, with and without --noise.
+TOP_CUTOFF = -5.0
+EXTRA_CUTOFF = -1.0
 
 _model: TextCrossEncoder | None = None
 

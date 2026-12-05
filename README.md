@@ -56,7 +56,7 @@ The MCP server runs with [uv](https://docs.astral.sh/uv/). If `uv` is not on `PA
 
 ### MCP server
 
-`agent-memory` stores two kinds of memory and rejects vague, duplicate, and secret-containing entries. Search finds memories by meaning and by keyword, then a reranker keeps only the ones relevant to the query, most relevant first, so an unrelated query returns nothing:
+`agent-memory` stores two kinds of memory and rejects vague, duplicate, and secret-containing entries, including passwords and keys written into a sentence. A save that reads much like an existing memory is stored and returned with that memory, so the agent can merge the two instead of keeping a reworded copy. Search finds memories by meaning and by keyword, then a reranker keeps only the ones relevant to the query, most relevant first: the best match even when it is worded differently from the query, and further matches only when they are clearly relevant, so an unrelated query returns nothing:
 
 - **Project memory** is tied to the repository's `origin` remote, so it follows the repo across clones and machines. Repositories without a remote fall back to their local path. `project_search` with `all_projects: true` searches every project at once, and each result says which repository it came from.
 - **User memory** holds your preferences and applies to every project.
@@ -78,9 +78,10 @@ Tools: `project_remember`, `project_search`, `project_update`, `project_forget`,
 
 | Hook | Runs | What it does |
 |------|------|--------------|
-| `session-start` | Start of every session | Tells the agent to search memory and load the `agent-memory` skill before its first answer |
+| `session-start` | Start of every session | Tells the agent to search memory and load the `agent-memory` skill before its first answer. |
 | `user-prompt-submit` | Every prompt | Repeats a one-line memory reminder, since session-start context fades in long conversations |
-| `stop` | End of every turn | Asks the agent whether it learned anything durable and, if so, to save it and tell you what it saved and why |
+| `post-tool-use` | After a file edit, a shell command, or a memory write | Records what the turn did, for the `stop` hook. In Cursor it runs on `afterFileEdit`, `afterShellExecution`, and `afterMCPExecution` |
+| `stop` | End of a turn that edited files or ran commands and saved nothing | Asks the agent whether it learned anything durable and, if so, to save it and tell you what it saved and why. Turns that only answered, or already saved, finish without the extra check |
 
 Cursor drops the context a session-start hook returns and has no per-prompt hook, so the plugin also ships `rules/agent-memory.mdc`, an always-on rule with the same text.
 

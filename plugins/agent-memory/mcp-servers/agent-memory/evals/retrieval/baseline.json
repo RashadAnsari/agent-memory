@@ -1,9 +1,9 @@
 {
   "0": {
     "overall": {
-      "precision": 0.78,
+      "precision": 0.886,
       "recall": 0.867,
-      "f1": 0.821
+      "f1": 0.876
     },
     "by_kind": {
       "error": {
@@ -15,14 +15,14 @@
       "paraphrase": {
         "queries": 10,
         "precision": 1.0,
-        "recall": 0.8,
-        "f1": 0.889
+        "recall": 0.9,
+        "f1": 0.947
       },
       "task": {
         "queries": 25,
-        "precision": 0.694,
-        "recall": 0.893,
-        "f1": 0.781
+        "precision": 0.828,
+        "recall": 0.857,
+        "f1": 0.842
       },
       "unrelated": {
         "queries": 8,
@@ -34,28 +34,28 @@
   },
   "3000": {
     "overall": {
-      "precision": 0.494,
-      "recall": 0.867,
-      "f1": 0.629
+      "precision": 0.633,
+      "recall": 0.844,
+      "f1": 0.724
     },
     "by_kind": {
       "error": {
         "queries": 7,
-        "precision": 0.5,
+        "precision": 0.545,
         "recall": 0.857,
-        "f1": 0.632
+        "f1": 0.667
       },
       "paraphrase": {
         "queries": 10,
-        "precision": 0.8,
-        "recall": 0.8,
-        "f1": 0.8
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9
       },
       "task": {
         "queries": 25,
-        "precision": 0.439,
-        "recall": 0.893,
-        "f1": 0.588
+        "precision": 0.59,
+        "recall": 0.821,
+        "f1": 0.687
       },
       "unrelated": {
         "queries": 8,

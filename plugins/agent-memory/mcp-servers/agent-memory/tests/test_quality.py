@@ -65,6 +65,34 @@ class TestLooksLikeSecret:
         assert not looks_like_secret("")
 
 
+class TestCredentialInProse:
+    @pytest.mark.parametrize(
+        "content",
+        [
+            "The staging Postgres password is Xk9#vP2mQ7rL4tWz and the host is staging-db.internal:5432.",
+            "The admin password for Grafana is hunter2024!",
+            "Log in as deploy, password: `S3cure-Pass`.",
+            "The API key for the weather service is a8f5f167f44f4964e6c998dee827110c.",
+        ],
+    )
+    def test_rejects_credential_given_in_a_sentence(self, content):
+        assert looks_like_secret(content)
+
+    @pytest.mark.parametrize(
+        "content",
+        [
+            "The password is stored in Vault under secret/staging/db and rotated monthly.",
+            "The token is refreshed every hour by the auth middleware in src/auth/refresh.ts.",
+            "API keys are read from the WEATHER_API_KEY environment variable, never hard-coded.",
+            "The password is required for every login; there is no passwordless flow.",
+            "The credential is passed via AWS_PROFILE=acme-staging before running the deploy script.",
+            "Create a Bearer Token generator with :class:`authlib.oauth2.rfc6750.BearerToken`.",
+        ],
+    )
+    def test_keeps_sentences_that_only_mention_credentials(self, content):
+        assert not looks_like_secret(content)
+
+
 class TestEvaluateMemoryQualityBoundaries:
     def test_passes_at_minimum_length(self):
         content = "Use postgres for the main data storage now"

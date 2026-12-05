@@ -1,6 +1,6 @@
 {
   "name": "agent-memory",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Durable project and user memory with semantic search for Claude Code.",
   "author": {
     "name": "Rashad Ansari",
@@ -25,6 +25,18 @@
             "type": "command",
             "command": "PLATFORM=claude-code bash \"${CLAUDE_PLUGIN_ROOT}/hooks/user-prompt-submit.sh\"",
             "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|NotebookEdit|Bash|mcp__.*_(project|user)_(remember|update|forget)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLATFORM=claude-code bash \"${CLAUDE_PLUGIN_ROOT}/hooks/post-tool-use.sh\"",
+            "timeout": 10
           }
         ]
       }
