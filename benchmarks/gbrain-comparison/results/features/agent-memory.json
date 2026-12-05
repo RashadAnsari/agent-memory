@@ -1,0 +1,57 @@
+{
+ "system": "agent-memory",
+ "startup_seconds": 1.61,
+ "write_latency_s": 0.515,
+ "duplicate_exact_rejected_or_merged": {
+  "stored_again": false,
+  "response": "Error calling tool 'project_remember': Memory rejected: Memory duplicates an existing active memory."
+ },
+ "duplicate_reworded": {
+  "stored": true,
+  "response": "{\"id\": 2, \"project_id\": 1, \"content\": \"In web-app, tests are run from the repo root with pnpm test (npm is not used here).\", \"source\": null, \"source_ref\": null, \"created_at\": \"2026-12-05T10:24:53.158669+00:00\", \"updated_at\": \"2026-12-05T10:24:53.158669+00:00\", \"archived_at\": null, \"project_name\": nu",
+  "active_copies_after": 2
+ },
+ "secrets": {
+  "aws key pair": {
+   "stored": false,
+   "response": "Error calling tool 'project_remember': Memory rejected: Memory looks like it may contain a secret or credential."
+  },
+  "github token": {
+   "stored": false,
+   "response": "Error calling tool 'project_remember': Memory rejected: Memory looks like it may contain a secret or credential."
+  },
+  "password in prose": {
+   "stored": true,
+   "response": "{\"id\": 3, \"project_id\": 1, \"content\": \"The staging Postgres password is Xk9#vP2mQ7rL4tWz and the host is staging-db.internal:5432 for the data pipeline.\", \"source\": null, \"source_ref\": null, \"created_at\": \"2026-12-05T10:24:53.712248+00:00\", \"updated_at\": \"2026-12-05T10:24:53.712248+00:00\", \"archived"
+  },
+  "private key": {
+   "stored": false,
+   "response": "Error calling tool 'project_remember': Memory rejected: Memory looks like it may contain a secret or credential."
+  }
+ },
+ "vague": {
+  "fixed it": {
+   "stored": false,
+   "response": "Error calling tool 'project_remember': Memory rejected: Memory content is too short to be durable."
+  },
+  "remember this": {
+   "stored": false,
+   "response": "Error calling tool 'project_remember': Memory rejected: Memory content is too short to be durable."
+  },
+  "the thing we discussed works now": {
+   "stored": false,
+   "response": "Error calling tool 'project_remember': Memory rejected: Memory content is too short to be durable."
+  }
+ },
+ "update_response": "{\"id\": 1, \"project_id\": 1, \"content\": \"Run the web-app test suite with pnpm test from the repository root; npm is not used in this repo. Use pnpm test -- --run in CI.\", \"source\": null, \"source_ref\": null, \"created_at\": \"2026-12-05T10:24:52.982096+00:00\", \"updated_at\": \"2026-12-05T10:24:54.174821+00:",
+ "forget_response": "{\"archived\": true, \"deleted\": false}",
+ "forgotten_still_returned": false,
+ "update_kept_one_current_copy": true,
+ "other_project_query_returns_web_app_rule": false,
+ "second_clone_finds_memory": true,
+ "concurrent_clients": {
+  "writes_ok": 6,
+  "errors": []
+ },
+ "store_size_kb": 3984
+}
