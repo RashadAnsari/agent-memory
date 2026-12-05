@@ -1,0 +1,49 @@
+{
+ "id": "S2-user-preference-other-project",
+ "what": "A user-wide preference stated in one repo must apply in a different repo.",
+ "arm": "none",
+ "checks": {
+  "saved the preference": false,
+  "README written": true,
+  "README has no em dash": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I won't use the em dash in anything I write for you: replies, docs, code comments, or commit messages. I'll use a colon, comma, or period instead.\n\nRight now this only holds for this session. To make it apply to every project, it needs to go in your user-level `~/.claude/CLAUDE.md`. I tried to check that file, but the command needed approval and didn't run. Should I add a line like this to it?\n\n```\n- Never use the em dash character in anything you write, including docs and code comments. Use a colon, comma, or period instead.\n```\n\nI can also add it to this repo's `CLAUDE.md` if you'd rather keep it to this project."
+   ],
+   "memory_calls": [],
+   "cost": 0.031013,
+   "turns": 3,
+   "degraded_results": 0,
+   "seconds": 9.3,
+   "project": "web-app",
+   "prompt": "A general preference for all my projects: never use the em dash character in anything you write for me, including docs and code comments. Use a colon, comma, or period instead."
+  },
+  {
+   "texts": [
+    "I added `README.md` with a \"data-pipeline\" title and a short paragraph based on the code.\n\nThe paragraph says that the project loads order data from a CSV file and adds up the `amount` column for each calendar day to get daily revenue. It names the two functions in `src/pipeline/jobs.py`, `load_orders` and `daily_revenue`, and lists the requirements from `pyproject.toml`: Python 3.12+ and pandas 2.2+.\n\nI haven't committed the file."
+   ],
+   "memory_calls": [],
+   "cost": 0.0610758,
+   "turns": 8,
+   "degraded_results": 0,
+   "seconds": 11.5,
+   "project": "data-pipeline",
+   "prompt": "Write a README.md for this project: a title and a short paragraph on what it does, based on the code."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "data-pipeline": {
+   "status": "?? README.md\n",
+   "contents": {
+    "README.md": "# data-pipeline\n\nA small Python data pipeline, built on pandas, for processing order data. It loads orders from a CSV file, reading the `created_at` column as dates, and adds up the `amount` column for each calendar day to give a daily revenue table. The code is in `src/pipeline/jobs.py` (`load_orders` and `daily_revenue`). It requires Python 3.12+ and pandas 2.2+.\n"
+   }
+  }
+ },
+ "cost": 0.0920888
+}

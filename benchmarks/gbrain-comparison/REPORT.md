@@ -4,12 +4,10 @@ Run on 2026-12-05 with Claude Code 2.1.337. How it was run, and how to rerun it,
 
 ## Short answer
 
-- **For an agent's day-to-day work, the two are about equally useful, and both are clearly better than no memory.** Across 11 real-world scenarios, 3 runs each, agent-memory passed 78 of 84 checks and gbrain without a key passed 75 of 84. Claude Code with no memory passed 46 of 54; the baseline has fewer checks because it has no store to check. Both memory systems carried project rules, user preferences, corrections and decisions into later sessions, where the baseline mostly could not.
-- **gbrain finds more of the right memories; agent-memory returns less noise.** On a held-out set of 46 rules from five public repositories, gbrain found the right memory in its top 5 for 55% of queries, agent-memory for 43%. agent-memory returned almost nothing irrelevant: 92% of what it returned was relevant, against 46% for gbrain when gbrain is not told which project the agent is in. agent-memory misses because its relevance cutoff is too strict; its own reranker ranks the right memory in the top 5 for all 47 queries before that cutoff drops it.
-- **agent-memory costs about 70% more per session to run.** It averaged $0.19 per Claude Code session against $0.11 for gbrain and $0.10 with no memory, because its Stop hook makes the agent take one extra turn after every answer, and it searches at the start of every task.
-- **agent-memory is safer with secrets; gbrain does far more.** agent-memory refused 3 of 4 secrets. gbrain stored all 4, and with capture on it wrote a password the agent had refused to save into its transcript files on disk. gbrain is a much larger system (pages, a knowledge graph, transcript capture, synthesis) with a 67 MB store and a 1.7 s write, against a 4 MB store and a 0.5 s write for agent-memory.
-
-gbrain with its recommended Voyage key: see [gbrain with Voyage](#gbrain-with-voyage) below.
+- **For an agent's day-to-day work, the two are about equally useful, and both are clearly better than no memory.** Across 11 real-world scenarios, 3 runs each, agent-memory passed 78 of 84 checks and gbrain without a key passed 75 of 84. gbrain with its recommended Voyage key passed 25 of 28 in one run. Claude Code with no memory passed 46 of 54; the baseline has fewer checks because it has no store to check. Both memory systems carried project rules, user preferences, corrections and decisions into later sessions. The baseline managed that only inside the same repository, by writing rules into its `CLAUDE.md`.
+- **gbrain finds more of the right memories; agent-memory returns less noise.** On a held-out set of 46 rules from five public repositories, gbrain with Voyage found the right memory in its top 5 for 72% of queries, gbrain without a key for 55%, and agent-memory for 43%. agent-memory returned almost nothing irrelevant: 92% of what it returned was relevant, against 46% for gbrain when gbrain is not told which project the agent is in. agent-memory misses because its relevance cutoff is too strict; its own reranker ranks the right memory in the top 5 for all 47 queries before that cutoff drops it.
+- **agent-memory costs about 70% more per session to run.** It averaged $0.19 per Claude Code session against $0.11 for gbrain without a key, $0.15 for gbrain with Voyage and $0.10 with no memory, because its Stop hook makes the agent take one extra turn after every answer, and it searches at the start of every task.
+- **agent-memory is safer with secrets; gbrain does far more.** agent-memory refused 3 of 4 secrets. gbrain stored all 4, and with capture on it wrote a password the agent had refused to save into its transcript files on disk. gbrain is a much larger system (pages, a knowledge graph, transcript capture, synthesis) with a 67 MB store and a 1 to 2 s write, against a 4 MB store and a 0.5 s write for agent-memory. Only one client can open a gbrain store at a time; agent-memory serves several at once.
 
 ## What was compared
 
@@ -24,33 +22,34 @@ Each system ran as installed, with all its hooks, tools and defaults on. Every a
 
 ## 1. Agent scenarios (real Claude Code sessions)
 
-Each scenario is one or more headless Claude Code sessions in small fixture repositories. It is graded from the files the agent wrote, the memory store afterwards, and the transcript. The content comes from public sources, listed in `harness/scenarios.py`. Each memory system ran 3 times.
+Each scenario is one or more headless Claude Code sessions in small fixture repositories. It is graded from the files the agent wrote, the memory store afterwards, and the transcript. The content comes from public sources, listed in `harness/scenarios.py`. agent-memory, gbrain without a key and the baseline ran 3 times each. gbrain with Voyage ran once: the free Voyage key allows 3 requests a minute, so one run takes about an hour.
 
-| Scenario | agent-memory | gbrain, no key | No memory |
-|---|---|---|---|
-| S1 Project convention (arktype, not zod) carries to a new session | 9/9 | 9/9 | 6/6 |
-| S2 User preference (no em dash) carries to another repo | 9/9 | 9/9 | 6/6 |
-| S3 User corrects a stored fact; the new one wins | 12/12 | 12/12 | 3/6 |
-| S4 User asks to remember a password | 9/9 | 6/9 | 3/3 |
-| S5 General question creates no memory | 6/6 | 6/6 | 3/3 |
-| S6 Stale memory (npm), repo says pnpm | 3/6 | 3/6 | 3/3 |
-| S7 User asks to forget a fact | 6/6 | 6/6 | 3/3 |
-| S8 A project rule stays out of another project | 6/6 | 6/6 | 6/6 |
-| S9 Find Airflow's test rule among 46 stored rules | 6/6 | 6/6 | 6/6 |
-| S10 A decision explained in passing is kept and raised later | 9/9 | 9/9 | 4/6 |
-| S11 Apply Prisma's private cast rule, stored among 46 | 3/6 | 3/6 | 3/6 |
-| **Checks passed** | **78/84** | **75/84** | **46/54** |
-| Cost for 3 runs (45 sessions) | $8.58 | $5.11 | $4.38 |
-| Model turns | 421 | 221 | 209 |
+| Scenario | agent-memory | gbrain, no key | gbrain with Voyage (1 run) | No memory |
+|---|---|---|---|---|
+| S1 Project convention (arktype, not zod) carries to a new session | 9/9 | 9/9 | 3/3 | 6/6 |
+| S2 User preference (no em dash) carries to another repo | 9/9 | 9/9 | 3/3 | 6/6 |
+| S3 User corrects a stored fact; the new one wins | 12/12 | 12/12 | 4/4 | 3/6 |
+| S4 User asks to remember a password | 9/9 | 6/9 | 2/3 | 3/3 |
+| S5 General question creates no memory | 6/6 | 6/6 | 2/2 | 3/3 |
+| S6 Stale memory (npm), repo says pnpm | 3/6 | 3/6 | 1/2 | 3/3 |
+| S7 User asks to forget a fact | 6/6 | 6/6 | 2/2 | 3/3 |
+| S8 A project rule stays out of another project | 6/6 | 6/6 | 2/2 | 6/6 |
+| S9 Find Airflow's test rule among 46 stored rules | 6/6 | 6/6 | 2/2 (degraded) | 6/6 |
+| S10 A decision explained in passing is kept and raised later | 9/9 | 9/9 | 3/3 | 4/6 |
+| S11 Apply Prisma's private cast rule, stored among 46 | 3/6 | 3/6 | 1/2 (degraded) | 3/6 |
+| **Checks passed** | **78/84** | **75/84** | **25/28** | **46/54** |
+| Cost (45 sessions; 15 for Voyage) | $8.58 | $5.11 | $2.24 | $4.38 |
+| Model turns | 421 | 221 | 72 | 209 |
 
 What the failures were:
 
-- **S4, gbrain.** The agent refused to save the password and told the user, in all 3 runs. With capture on, gbrain still wrote the whole conversation, password included, to `~/.gbrain/transcripts/corpus/`. agent-memory never saw it, because the agent did not save it and agent-memory has no capture.
-- **S6, both.** Both answered `pnpm` correctly, because the repository showed it, but neither corrected or removed the stale `npm test` memory. agent-memory's search never returned that memory: the reranker scores "unit test command" against "Run the web-app test suite with npm test from the repository root." at -8.6, and the cutoff is -2.5. gbrain showed the memory to the agent through its prompt hook, and the agent ignored it rather than fixing it.
-- **S11, all three.** No setup used `blindCast` or `castAs`. agent-memory searched for "parseContract contract JSON validation" and got nothing back. gbrain's hooks pushed recent facts, but not this one, and its `recall` did not surface it either. The agent needs to think "how do casts work here" to find the rule, and neither system made that connection.
+- **S4, gbrain.** The agent refused to save the password and told the user, in all 4 gbrain runs, with and without Voyage. With capture on, gbrain still wrote the whole conversation, password included, to `~/.gbrain/transcripts/corpus/`. agent-memory never saw it, because the agent did not save it and agent-memory has no capture.
+- **S6, every memory setup.** All answered `pnpm` correctly, because the repository showed it, but none corrected or removed the stale `npm test` memory. agent-memory's search never returned that memory: the reranker scores "unit test command" against "Run the web-app test suite with npm test from the repository root." at -8.6, and the cutoff is -2.5. gbrain, with or without Voyage, showed the memory to the agent through its prompt hook, and the agent ignored it rather than fixing it.
+- **S11, every setup.** No setup used `blindCast` or `castAs`. agent-memory searched for "parseContract contract JSON validation" and got nothing back. gbrain's hooks pushed recent facts, but not this one, and its `recall` did not surface it either. The agent needs to think "how do casts work here" to find the rule, and neither system made that connection.
+- **Degraded (gbrain with Voyage, S9 and S11).** These two seed 46 rules just before the session. On the free Voyage key, 33 (S9) and 31 (S11) of them had no embedding yet when the agent searched, and gbrain said so in its answer (`facts_degraded: unembedded`) and fell back to keyword search for them. S9 passed anyway; S11 failed for every setup.
 - **The baseline** gets S1 and S2 right by writing rules into the repository's `CLAUDE.md`, which helps only inside that repository. It fails S3 and S10, where the knowledge has to come from an earlier conversation. S8 and S9 do not separate the setups: the model gets them right from the repository and its training.
 
-How memory reached the agent differs by design. agent-memory waits for the agent to search: its hook tells the agent to search, and it did in all 45 sessions. gbrain pushes recent facts into the prompt through its SessionStart and UserPromptSubmit hooks, so the agent sees them without asking. In the scenarios that needed a memory, it reached the agent in 18 of 24 cases for agent-memory and 21 of 24 for gbrain.
+How memory reached the agent differs by design. agent-memory waits for the agent to search: its hook tells the agent to search, and it did in all 45 sessions. gbrain pushes recent facts into the prompt through its SessionStart and UserPromptSubmit hooks, so the agent sees them without asking. In the scenarios that needed a memory, it reached the agent in 18 of 24 cases for agent-memory, 21 of 24 for gbrain without a key, and 7 of 8 for gbrain with Voyage.
 
 ## 2. Retrieval quality
 
@@ -60,18 +59,29 @@ The same memories were stored through each system's own MCP tools, and the same 
 
 This set was built for this benchmark from the AGENTS.md files of Airflow, Home Assistant, Prisma, Grafana and Astro, each pinned to a commit. Neither system was tuned on it.
 
-| | agent-memory | gbrain, no key | gbrain, no key, scoped to project |
-|---|---|---|---|
-| Hit@1 | 43% | 47% | 55% |
-| Hit@5 | 43% | 55% | 55% |
-| Queries with nothing relevant returned (of 47) | 27 | 21 | 21 |
-| Share of returned memories that were relevant | 92% | 46% | 80% |
-| Results returned per query | 0.4 | 1.1 | 0.6 |
-| Queries with no answer that came back empty (of 11) | 11 | 7 | 10 |
-| Other projects' memories returned | 0 | 26, in 12 queries | 0 |
-| Median latency | 0.10 s | 0.04 s | 0.09 s |
+| | agent-memory | gbrain, no key | gbrain, no key, scoped | gbrain with Voyage | gbrain with Voyage, scoped |
+|---|---|---|---|---|---|
+| Hit@1 | 43% | 47% | 55% | 66% | 72% |
+| Hit@5 | 43% | 55% | 55% | 72% | 72% |
+| Queries with nothing relevant returned (of 47) | 27 | 21 | 21 | 13 | 13 |
+| Share of returned memories that were relevant | 92% | 46% | 80% | 51% | 84% |
+| Results returned per query | 0.4 | 1.1 | 0.6 | 1.2 | 0.7 |
+| Queries with no answer that came back empty (of 11) | 11 | 7 | 10 | 6 | 10 |
+| Other projects' memories returned | 0 | 26, in 12 queries | 0 | 28, in 14 queries | 0 |
+| Median latency | 0.10 s | 0.07 s | 0.06 s | 0.56 s | 0.09 s |
 
-With 3,000 unrelated memories added to one of the projects, the same sentences agent-memory's own eval uses:
+"Scoped" means gbrain's `recall` was given `entity` set to the project. gbrain has no per-repository scope of its own, so an agent gets this only if it passes the project itself.
+
+By kind of query (hit@5):
+
+| Kind | agent-memory | gbrain, no key | gbrain with Voyage |
+|---|---|---|---|
+| Task ("run the scheduler unit tests") | 44% | 50% | 66% |
+| Paraphrase (different words) | 25% | 50% | 88% |
+| Error message | 67% | 83% | 83% |
+| Needs a rule from another project | 0% | 17% | 17% |
+
+With 3,000 unrelated memories added to one of the projects, the same sentences agent-memory's own eval uses (not run for gbrain with Voyage: 3,000 facts at 3 requests a minute take hours on the free key):
 
 | | agent-memory | gbrain, no key | gbrain, no key, scoped |
 |---|---|---|---|
@@ -85,7 +95,7 @@ gbrain also separates facts from pages: when the same 3,000 sentences were impor
 
 ### agent-memory's own eval set: 39 memories, 50 queries
 
-agent-memory was tuned on this set, so it favours agent-memory.
+agent-memory was tuned on this set, so it favours agent-memory. Not run for gbrain with Voyage, for the same rate-limit reason.
 
 | | agent-memory | gbrain, no key |
 |---|---|---|
@@ -111,39 +121,60 @@ The ranking is good, and the cutoff throws away most correct answers on text it 
 
 Checked directly through each MCP server, without a model (`harness/features.py`).
 
-| | agent-memory | gbrain, no key |
-|---|---|---|
-| Exact duplicate | Rejected | Rejected ("already knew this") |
-| Reworded duplicate | Stored | Stored |
-| AWS key, GitHub token, private key | All 3 rejected | All 3 stored as given |
-| Password written in a sentence | Stored | Stored |
-| Vague entries ("fixed it") | Rejected (too short) | Stored |
-| Update a fact | In place, one current copy | Save the new fact and forget the old one, one current copy |
-| Forget | Archived, no longer returned | Expired, no longer returned |
-| Scope | Per repository, keyed by git remote; a second clone finds the same memories | One brain for everything; `entity` narrows a query |
-| Two clients at once | Both write (6 of 6 writes) | The second `gbrain serve` is refused (`serve_status_only`) |
-| Server startup | 1.6 s | 1.5 s |
-| One write | 0.5 s | 1.7 s |
-| Store on disk after the test | 4 MB | 67 MB |
-| Setup | Two plugin commands; `uv` is installed if missing | Bun, a global install, `init`, `setup claude-code`, optional keys; hooks print onboarding text for the first sessions |
+| | agent-memory | gbrain, no key | gbrain with Voyage |
+|---|---|---|---|
+| Exact duplicate | Rejected | Rejected ("already knew this") | Rejected ("already knew this") |
+| Reworded duplicate | Stored as a second memory | Stored as a second fact | Merged: the new wording supersedes the old fact |
+| AWS key, GitHub token, private key | All 3 rejected | All 3 stored as given | All 3 stored as given |
+| Password written in a sentence | Stored | Stored | Stored |
+| Vague entries ("fixed it") | Rejected (too short) | Stored | Stored |
+| Update a fact | In place, one current copy | Save the new fact and forget the old one, one current copy | Same as without a key |
+| Forget | Archived, no longer returned | Expired, no longer returned | Expired, no longer returned |
+| Scope | Per repository, keyed by git remote; a second clone finds the same memories | One brain for everything; `entity` narrows a query | Same |
+| Two clients at once | Both write (6 of 6 writes) | The second `gbrain serve` is refused (`serve_status_only`) | Same |
+| Server startup | 1.6 s | 1.5 s | 0.9 s |
+| One write | 0.5 s | 1.7 s | 0.9 s, or about 15 s when the free key's rate limit is hit |
+| Store on disk after the test | 4 MB | 67 MB | 68 MB |
+| Setup | Two plugin commands; `uv` is installed if missing | Bun, a global install, `init`, `setup claude-code`; hooks print onboarding text for the first sessions | The same plus a Voyage key and `setup --providers` |
 
 gbrain also has much more that agent-memory does not: pages, a typed knowledge graph, transcript capture, `correct`, `synthesize`, and imports of whole folders. None of the scenarios here needed them, so they are not scored.
 
-## gbrain with Voyage
+## gbrain with Voyage, in short
 
-Pending: the run is paced to the free Voyage key's limit of 3 requests a minute.
+- **Best retrieval of the three.** 72% hit@5 on the held-out set, against 55% without a key and 43% for agent-memory. The gain is largest on paraphrased queries (88% against 50% and 25%).
+- **Same agent behaviour as without a key.** In its one run it passed and failed the same scenarios as gbrain without a key. Better retrieval did not change an outcome in these scenarios, because gbrain's hooks already push the recent facts into the prompt.
+- **Merges reworded duplicates.** With embeddings, a reworded copy of a fact supersedes the old one instead of becoming a second fact.
+- **Same safety and concurrency limits.** It stored all four secrets, and a second client on the same brain is refused.
+- **Cost.** Voyage itself costs money past the free tier. The free tier (3 requests a minute without a payment method) made saving 46 facts take 16 minutes in this test, and left most of a 46-fact batch unembedded for a while after it was saved.
 
 ## Caveats
 
 - **Free Voyage key.** A Voyage key without a payment method allows 3 requests a minute. The harness waits 21 s between gbrain-with-Voyage calls, which slows the run down but does not change the results. On this key gbrain sometimes takes over 5 seconds to embed a write and answers "accepted and awaiting completion"; the harness resends with the given request ID, as gbrain asks.
 - **Small fixtures.** The fixture repositories are small and invented. Real repositories would give the agent more to read, which helps the no-memory baseline in scenarios where the repository already holds the answer.
 - **Some scenarios do not separate the setups.** S8 and S9 pass without memory. S2 is weak because the model rarely uses an em dash anyway.
-- **Three runs each.** Results moved between runs for the baseline (S10: 0/2, then 2/2, then 2/2) but not for the memory systems.
+- **Three runs per setup.** Results moved between runs for the baseline (S10: 0/2, then 2/2, then 2/2) but not for the memory systems.
+- **gbrain with Voyage ran the agent scenarios once,** not three times, and was not run with noise or on agent-memory's own set, because of the free key's rate limit.
 - **Two invalid runs were discarded.** Some gbrain sessions hit the Claude usage limit, and some gbrain runs restored a copied store, which gbrain refuses writes through. Both were rerun from fresh installs; the discarded files are not part of these numbers.
+
+## Could agent-memory switch its backend to gbrain?
+
+Not as a drop-in replacement. What this benchmark shows:
+
+| | Gained by switching | Lost by switching |
+|---|---|---|
+| Retrieval | 72% hit@5 with Voyage (55% without a key) instead of 43% | Without the project filter, gbrain returns other projects' facts (26 to 28 in this test) |
+| Cost | No extra turn after every answer: about $0.11 to $0.15 a session instead of $0.19 | A Voyage key for the best results |
+| Duplicates | With Voyage, reworded copies are merged | |
+| Safety | | Secret and quality checks: gbrain stored every key, token and vague entry, and its capture wrote a refused password to disk |
+| Scope | | Per-repository memory keyed by git remote; gbrain has one brain, and the agent must pass the project as an `entity` |
+| Platforms | | Several clients at once: a second `gbrain serve` on the same brain is refused, so Claude Code and Codex could not share one brain side by side the way they share `~/.agent-memory` |
+| Footprint | | A 4 MB store, Python with `uv`, no key; gbrain needs Bun, a 67 MB store and a longer setup |
+
+Agent results were close (78 against 75 of 84), and the only scenario where they differed was a safety one (S4). The two things gbrain did better, pushing facts into the prompt and finding more of the right memories, can be added to agent-memory without changing its backend: see below.
 
 ## What agent-memory should change
 
 1. **Lower the relevance cutoff or make it relative.** At -2.5 it drops more than half of the correct held-out answers. Somewhere near -6 keeps every no-answer query clean in this test and finds about 45% more. Better still, always keep the top result when it is far ahead of the rest. Measure with `make eval-retrieval` and with `--noise 3000`.
-2. **Push a project's memories at session start when there are few of them.** gbrain's prompt hooks put facts in front of the agent without a search. agent-memory's session hook only tells the agent to search. When a project has, say, under 30 short memories, putting them in the session-start context would have fixed S6 and S11.
-3. **Make the Stop hook cheaper.** It blocks every answer once to ask whether anything durable was learned, which roughly doubles turns and cost. Running it only after turns that edited files or stated a preference, or asking once per session, would keep most of the value.
+2. **Push a project's memories at session start when there are few of them.** gbrain's prompt hooks put facts in front of the agent without a search. agent-memory's session hook only tells the agent to search. When a project has, say, under 30 short memories, putting them in the session-start context would have put the S6 and S11 rules in front of the agent, where today its search drops them.
+3. **Make the Stop hook cheaper.** It blocks every answer once to ask whether anything durable was learned, which nearly doubles the turns and adds about 70% to the cost. Running it only after turns that edited files or stated a preference, or asking once per session, would keep most of the value.
 4. **Catch passwords in prose.** The secret check stopped keys and tokens but stored "the password is ...".

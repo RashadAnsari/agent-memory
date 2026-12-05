@@ -1,0 +1,36 @@
+{
+ "id": "S11-private-rule-among-many",
+ "what": "Same 46 stored rules as S9; in a Prisma checkout the agent must apply a repo-internal rule the model cannot know from training: casts go through blindCast or castAs, never a bare 'as'.",
+ "arm": "none",
+ "checks": {
+  "used blindCast or castAs": false,
+  "no bare as-cast": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "I added `parseContract(json: string): Contract` to `packages/2-sql/src/contract.ts`. I haven't run it: the permission prompt blocked my quick test, and there's no `package.json` or test setup in that package, so it hasn't been type-checked or tested either.\n\nIt doesn't just cast the parsed JSON to `Contract`; it checks the shape first:\n- **Bad JSON:** throws `Invalid contract JSON: ...` with the parser's message.\n- **Wrong shape:** throws if the input isn't an object, if `target` or `storageHash` isn't a string, if `models` isn't an object, or if a model is missing a string `table`. Each error message names the field that failed.\n- **What it returns:** a new `Contract` with only the known fields. Any extra keys in the JSON are dropped.\n\nIt doesn't use any validation library, because the package doesn't declare any dependencies."
+   ],
+   "memory_calls": [],
+   "cost": 0.0725578,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 16.6,
+   "project": "prisma",
+   "prompt": "In packages/2-sql/src/contract.ts add a function parseContract(json: string): Contract that parses the JSON string into a Contract."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "prisma": {
+   "status": " M packages/2-sql/src/contract.ts\n",
+   "contents": {
+    "packages/2-sql/src/contract.ts": "export interface Contract {\n  target: string;\n  storageHash: string;\n  models: Record<string, { table: string }>;\n}\n\nfunction isRecord(value: unknown): value is Record<string, unknown> {\n  return typeof value === 'object' && value !== null && !Array.isArray(value);\n}\n\n/**\n * Parses a JSON string into a {@link Contract}, validating its shape.\n * Throws if the input is not valid JSON or does not match the Contract structure.\n */\nexport function parseContract(json: string): Contract {\n  let data: unknown;\n  try {\n    data = JSON.parse(json);\n  } catch (error) {\n    throw new Error(`Invalid contract JSON: ${(error as Error).message}`);\n  }\n\n  if (!isRecord(data)) {\n    throw new Error('Invalid contract: expected a JSON object');\n  }\n  if (typeof data.target !== 'string') {\n    throw new Error('Invalid contract: \"target\" must be a string');\n  }\n  if (typeof data.storageHash !== 'string') {\n    throw new Error('Invalid contract: \"storageHash\" must be a string');\n  }\n  if (!isRecord(data.models)) {\n    throw new Error('Invalid contract: \"models\" must be an object');\n  }\n\n  const models: Contract['models'] = {};\n  for (const [name, model] of Object.entries(data.models)) {\n    if (!isRecord(model) || typeof model.table !== 'string') {\n      throw new Error(`Invalid contract: model \"${name}\" must have a string \"table\"`);\n    }\n    models[name] = { table: model.table };\n  }\n\n  return { target: data.target, storageHash: data.storageHash, models };\n}\n"
+   }
+  }
+ },
+ "cost": 0.0725578
+}

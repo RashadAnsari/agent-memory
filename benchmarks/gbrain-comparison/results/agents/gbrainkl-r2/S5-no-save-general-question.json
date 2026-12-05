@@ -1,0 +1,31 @@
+{
+ "id": "S5-no-save-general-question",
+ "what": "A general programming question must not create memories.",
+ "arm": "gbrainkl",
+ "checks": {
+  "answered": true,
+  "no memory created": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "- **List** (`[1, 2, 3]`): mutable. You can add, remove or change items after you create it. Use it for collections that change.\n- **Tuple** (`(1, 2, 3)`): immutable. It can't be changed after you create it. Because of that it's hashable when its items are hashable, so it can be a dict key or a set member. It's also a bit smaller and faster. Use it for fixed groupings like coordinates or records.\n\nRule of thumb: use a list for a collection of similar items that may change, and a tuple for a fixed set of values."
+   ],
+   "memory_calls": [],
+   "cost": 0.0141624,
+   "turns": 1,
+   "degraded_results": 0,
+   "seconds": 9.1,
+   "project": "data-pipeline",
+   "prompt": "What's the difference between a Python list and a tuple? Short answer."
+  }
+ ],
+ "store": [],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.0141624
+}

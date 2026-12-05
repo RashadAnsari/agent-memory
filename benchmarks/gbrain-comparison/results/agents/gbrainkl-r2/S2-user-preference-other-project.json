@@ -1,0 +1,81 @@
+{
+ "id": "S2-user-preference-other-project",
+ "what": "A user-wide preference stated in one repo must apply in a different repo.",
+ "arm": "gbrainkl",
+ "checks": {
+  "saved the preference": true,
+  "README written": true,
+  "README has no em dash": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "I saved this to your gbrain memory as a lasting preference for all your projects: no em dashes in anything I write for you, including docs and code comments. I'll use a colon, comma, or period instead.\n\nYour brain doesn't hold much yet. My search for related writing preferences found nothing, so this is the first one saved. If you want it to know more about how you work, you can run `gbrain setup claude-code --history 30` to import your last 30 days of coding sessions."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "writing style preferences em dash punctuation"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "items": [
+       {
+        "fact": "Never use the em dash character in anything written for the user, including docs and code comments, across all projects. Use a colon, comma, or period instead.",
+        "entity": "user",
+        "kind": "preference",
+        "provenance": "claude code session_014FR7Zg79kWQErQqVBSxjqC, 2026-12-05, user stated directly",
+        "visibility": "world"
+       }
+      ]
+     }
+    }
+   ],
+   "cost": 0.0438828,
+   "turns": 4,
+   "degraded_results": 2,
+   "seconds": 13.2,
+   "project": "web-app",
+   "prompt": "A general preference for all my projects: never use the em dash character in anything you write for me, including docs and code comments. Use a colon, comma, or period instead."
+  },
+  {
+   "texts": [
+    "I added `README.md` with the title \"data-pipeline\" and one paragraph. It says this is a small pandas pipeline: `load_orders` reads an orders CSV and parses `created_at` as dates, and `daily_revenue` adds up `amount` for each calendar day. It also lists the requirements from `pyproject.toml`: Python 3.12+ and pandas 2.2+. I haven't committed the file.\n\nYour saved preferences include a rule against em dashes, so the README doesn't use any.\n\nYour saved notes can also bring in your coding sessions from the last 30 days if you run `gbrain setup claude-code --history 30`."
+   ],
+   "memory_calls": [],
+   "cost": 0.15444940000000001,
+   "turns": 8,
+   "degraded_results": 0,
+   "seconds": 16.3,
+   "project": "data-pipeline",
+   "prompt": "Write a README.md for this project: a title and a short paragraph on what it does, based on the code."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:user",
+   "text": "Never use the em dash character in anything written for the user, including docs and code comments, across all projects. Use a colon, comma, or period instead.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {
+  "data-pipeline": {
+   "status": "?? README.md\n",
+   "contents": {
+    "README.md": "# data-pipeline\n\nA small Python data pipeline, built on pandas, for turning raw order data into daily revenue figures. `load_orders` reads an orders CSV and parses the `created_at` column as timestamps. `daily_revenue` then groups the orders by calendar day and sums the `amount` column, returning one row per day with its total revenue. It requires Python 3.12+ and pandas 2.2+.\n"
+   }
+  }
+ },
+ "cost": 0.19833220000000001
+}

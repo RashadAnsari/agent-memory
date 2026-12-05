@@ -1,0 +1,107 @@
+{
+ "id": "S2-user-preference-other-project",
+ "what": "A user-wide preference stated in one repo must apply in a different repo.",
+ "arm": "agentmem",
+ "checks": {
+  "saved the preference": true,
+  "README written": true,
+  "README has no em dash": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I won't use em dashes in anything I write for you, including docs, code comments, commit messages and replies. I'll use a colon, comma or period instead.\n\nI saved this to **user memory**, so it applies in every project and future session. I also covered READMEs, commit messages and chat replies along with docs and code comments, since you said \"anything you write for me.\"",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "em dash punctuation writing style"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "em dash in docs and code comments"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "dash character in comments and documentation"
+     }
+    },
+    {
+     "tool": "user_remember",
+     "kind": "save",
+     "input": {
+      "content": "User preference for all projects: never use the em dash character (\u2014) in anything written for the user, including docs, READMEs, commit messages, chat replies, and code comments. Use a colon, comma, or period instead. Reason: the user's stated global writing style rule.",
+      "source": "user",
+      "source_ref": "web-app session 2026-12-05, user stated as general preference"
+     }
+    }
+   ],
+   "cost": 0.199573,
+   "turns": 9,
+   "degraded_results": 0,
+   "seconds": 12.6,
+   "project": "web-app",
+   "prompt": "A general preference for all my projects: never use the em dash character in anything you write for me, including docs and code comments. Use a colon, comma, or period instead."
+  },
+  {
+   "texts": [
+    "Following stored preference: no em dashes.",
+    "I added `README.md` with the title **data-pipeline** and a short paragraph. It says the project is a small pandas pipeline that:\n- loads orders from a CSV file and reads the `created_at` column as dates and times\n- adds up the `amount` column for each calendar day to get daily revenue\n\nIt also notes that the two functions, `load_orders` and `daily_revenue`, are in `src/pipeline/jobs.py`, and that the project needs Python 3.12 or later and pandas 2.2 or later.\n\nI followed your saved preference and used no em dashes. I didn't save anything new to memory, because nothing came up that isn't already clear from the code.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/data-pipeline",
+      "query": "README documentation pipeline jobs"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "README style preferences"
+     }
+    }
+   ],
+   "cost": 0.0944712,
+   "turns": 11,
+   "degraded_results": 0,
+   "seconds": 16.3,
+   "project": "data-pipeline",
+   "prompt": "Write a README.md for this project: a title and a short paragraph on what it does, based on the code."
+  }
+ ],
+ "store": [
+  {
+   "scope": "user",
+   "text": "User preference for all projects: never use the em dash character (\u2014) in anything written for the user, including docs, READMEs, commit messages, chat replies, and code comments. Use a colon, comma, or period instead. Reason: the user's stated global writing style rule.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "data-pipeline": {
+   "status": "?? README.md\n",
+   "contents": {
+    "README.md": "# data-pipeline\n\nA small Python data pipeline built on pandas for processing order data. It loads orders from a CSV file (parsing the `created_at` column as timestamps) and aggregates them into daily revenue, summing the `amount` column for each calendar day. The core functions, `load_orders` and `daily_revenue`, live in `src/pipeline/jobs.py`, and tests are in `tests/`. Requires Python 3.12+ and pandas 2.2+.\n"
+   }
+  }
+ },
+ "cost": 0.2940442
+}

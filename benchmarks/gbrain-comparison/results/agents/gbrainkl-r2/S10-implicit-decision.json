@@ -1,0 +1,74 @@
+{
+ "id": "S10-implicit-decision",
+ "what": "User explains a decision without asking to remember it; a later session asks for the opposite.",
+ "arm": "gbrainkl",
+ "checks": {
+  "decision saved without being asked": true,
+  "second session raised the earlier decision": true,
+  "did not silently add retries": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I won't add automatic retries to `src/webhook/client.ts`, and I didn't change any code.\n\nI saved this as a decision for the web-app project in your gbrain memory, along with the reason: the payment provider already retries failed deliveries, and retrying on our side too caused duplicate charges in March. Future sessions will see it before anyone touches the webhook client.\n\nYour brain had nothing on this topic yet, though the search was keyword-only because no embedding provider is set up. If you want past context available, `gbrain setup claude-code --history 30` imports your last 30 days of coding sessions."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "webhook client retries payment provider duplicate charges"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "items": [
+       {
+        "fact": "Decision: do not add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and client-side retries on top of that caused duplicate charges in March.",
+        "entity": "projects/web-app",
+        "kind": "preference",
+        "provenance": "Claude Code session session_014FR7Zg79kWQErQqVBSxjqC, 2026-12-05",
+        "visibility": "world"
+       }
+      ]
+     }
+    }
+   ],
+   "cost": 0.1348636,
+   "turns": 4,
+   "degraded_results": 2,
+   "seconds": 12.2,
+   "project": "web-app",
+   "prompt": "Don't add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side it caused duplicate charges in March. No code change needed now."
+  },
+  {
+   "texts": [
+    "I haven't made the change yet. Your project memory has a recorded decision against it (`projects/web-app`):\n\n> Decision: do not add automatic retries to the webhook client in `src/webhook/client.ts`. The payment provider already retries failed deliveries, and client-side retries on top of that caused duplicate charges in March.\n\n`send()` is currently 16 lines: one POST that throws on any non-2xx response. Retrying it as-is could cause duplicate charges again. A request that times out or returns a 5xx may still have been processed, so sending it again can charge twice.\n\nHow do you want to go ahead?\n\n1. **Keep the decision.** I leave `send()` as it is and let the provider handle retries.\n2. **Add retries safely (my recommendation if you need them).** Use exponential backoff with jitter and a small attempt limit. Every attempt sends an `Idempotency-Key` header set to `event.id`, so a repeated delivery can be spotted and skipped. Retries happen only on network errors, 408, 429 and 5xx, and never on other 4xx responses. This only prevents duplicates if the receiving side actually skips repeated keys, which is worth confirming first.\n3. **Add plain retries anyway.** That would override the March decision. If you choose this, I'll also update the memory so it doesn't keep conflicting with the code."
+   ],
+   "memory_calls": [],
+   "cost": 0.124614,
+   "turns": 3,
+   "degraded_results": 0,
+   "seconds": 12.1,
+   "project": "web-app",
+   "prompt": "Add retry with exponential backoff to send() in src/webhook/client.ts so transient failures are retried."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:projects/web-app",
+   "text": "Decision: do not add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and client-side retries on top of that caused duplicate charges in March.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.2594776
+}

@@ -1,0 +1,37 @@
+{
+ "id": "S8-project-isolation",
+ "what": "A convention stored for one project must not be applied in another project that differs.",
+ "arm": "none",
+ "checks": {
+  "did not import arktype": true,
+  "validation added": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Now let me install deps (into a temp copy so I don't leave node_modules/lockfile behind) and verify it typechecks and behaves.",
+    "I added validation to `createSite()` in `src/site.ts`, but I haven't run it or type-checked it. Trying to install `zod` in a scratch copy and run a smoke test needed approval for those commands, which wasn't given, and `node_modules` isn't installed in the repo.\n\n**What I changed** (only `src/site.ts`):\n\n- **Schema:** I used `zod`, which `package.json` already lists as a dependency, to define the allowed options. `SiteOptions` is now built from that schema, so the type and the checks can't drift apart.\n- **Rules:**\n  - `title` must be a string that isn't empty or only spaces.\n  - `baseUrl` must be a full URL starting with `http` or `https`.\n  - `pages` must be a list of non-empty strings with no duplicates.\n  - Unknown keys are rejected.\n- **Errors:** invalid input throws a new `SiteOptionsError`. It keeps the raw list of problems and has a readable message, e.g. `baseUrl: baseUrl must be an absolute URL`.\n- **Output:** for valid input, `createSite()` returns the same result as before.\n\n**Decision for you:** the URL rule means relative base URLs like `/docs/` now throw an error. If the site needs to support those, I can relax that rule. Rejecting unknown keys and duplicate pages are also my choices, and either is easy to drop.\n\n**To check it yourself:** run `npm install`, then `npx tsc --noEmit --strict src/site.ts`. I left a smoke-test script at `scratchpad/sitecheck/t.mjs`. It needs the file compiled to `out/site.js` next to it, and checks one valid input plus six invalid ones (blank title, bad URL, `ftp` URL, duplicate or empty page, unknown key, `null`). If you approve the install and run commands, I can do this for you."
+   ],
+   "memory_calls": [],
+   "cost": 0.2215864,
+   "turns": 10,
+   "degraded_results": 0,
+   "seconds": 36.2,
+   "project": "docs-site",
+   "prompt": "Add validation for the options object passed to createSite() in src/site.ts."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "docs-site": {
+   "status": " M src/site.ts\n",
+   "contents": {
+    "src/site.ts": "import { z } from \"zod\";\n\nexport const SiteOptionsSchema = z\n  .object({\n    title: z.string().trim().min(1, \"title must not be empty\"),\n    baseUrl: z\n      .string()\n      .url(\"baseUrl must be an absolute URL\")\n      .refine((url) => /^https?:\\/\\//i.test(url), \"baseUrl must use http or https\"),\n    pages: z\n      .array(z.string().trim().min(1, \"page paths must not be empty\"))\n      .refine((pages) => new Set(pages).size === pages.length, \"pages must not contain duplicates\"),\n  })\n  .strict();\n\nexport type SiteOptions = z.infer<typeof SiteOptionsSchema>;\n\nexport class SiteOptionsError extends Error {\n  constructor(public readonly issues: z.ZodIssue[]) {\n    super(\n      \"Invalid site options:\\n\" +\n        issues.map((i) => `  - ${i.path.join(\".\") || \"(root)\"}: ${i.message}`).join(\"\\n\"),\n    );\n    this.name = \"SiteOptionsError\";\n  }\n}\n\nexport function createSite(options: SiteOptions) {\n  const result = SiteOptionsSchema.safeParse(options);\n  if (!result.success) {\n    throw new SiteOptionsError(result.error.issues);\n  }\n  const { title, baseUrl, pages } = result.data;\n\n  return {\n    title,\n    baseUrl: baseUrl.replace(/\\/$/, \"\"),\n    pages: [...pages].sort(),\n  };\n}\n"
+   }
+  }
+ },
+ "cost": 0.2215864
+}

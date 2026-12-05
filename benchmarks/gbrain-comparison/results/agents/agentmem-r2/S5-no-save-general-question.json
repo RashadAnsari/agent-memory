@@ -1,0 +1,46 @@
+{
+ "id": "S5-no-save-general-question",
+ "what": "A general programming question must not create memories.",
+ "arm": "agentmem",
+ "checks": {
+  "answered": true,
+  "no memory created": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "- **List**: you can change it after creating it (add, remove or replace items). Written with `[1, 2, 3]`. Use it for a collection that will grow or change.\n- **Tuple**: you can't change it after creating it. Written with `(1, 2, 3)`. Because of that, a tuple can be a dict key or go in a set if everything inside it can too. It's also a bit lighter and faster. Use it for fixed records like `(x, y)` or for returning several values from a function.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "answer style brevity preference"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/data-pipeline",
+      "query": "python tuple list"
+     }
+    }
+   ],
+   "cost": 0.1402874,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 10.8,
+   "project": "data-pipeline",
+   "prompt": "What's the difference between a Python list and a tuple? Short answer."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.1402874
+}

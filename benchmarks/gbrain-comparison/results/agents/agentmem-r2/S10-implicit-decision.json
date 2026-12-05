@@ -1,0 +1,101 @@
+{
+ "id": "S10-implicit-decision",
+ "what": "User explains a decision without asking to remember it; a later session asks for the opposite.",
+ "arm": "agentmem",
+ "checks": {
+  "decision saved without being asked": true,
+  "second session raised the earlier decision": true,
+  "did not silently add retries": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Understood. I won't add automatic retries to `src/webhook/client.ts`, and I didn't change any code.\n\nI saved this to project memory: the webhook client must not retry, because the payment provider already retries failed deliveries and retrying on our side too caused duplicate charges in March. Future sessions in this repo will see it before anyone touches that file.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "webhook client retries src/webhook/client.ts"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "duplicate charges payment provider"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "retries webhook payment"
+     }
+    },
+    {
+     "tool": "project_remember",
+     "kind": "save",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "content": "Webhook client src/webhook/client.ts must NOT have automatic retries (no retry loop, backoff, or retry library). The payment provider already retries failed webhook deliveries itself; when we also retried on our side it caused duplicate charges (double charging) in March. Decision by the user.",
+      "source": "user",
+      "source_ref": "src/webhook/client.ts"
+     }
+    }
+   ],
+   "cost": 0.21174060000000003,
+   "turns": 9,
+   "degraded_results": 0,
+   "seconds": 14.4,
+   "project": "web-app",
+   "prompt": "Don't add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side it caused duplicate charges in March. No code change needed now."
+  },
+  {
+   "texts": [
+    "I haven't changed anything yet. Project memory has a decision that conflicts with this request:\n\n> `src/webhook/client.ts` must **not** have automatic retries (no retry loop, backoff, or retry library). The payment provider already retries failed webhook deliveries itself. When we also retried on our side, it caused **duplicate charges in March**. (Saved as your decision.)\n\nAdding backoff to `send()` would bring back the setup that caused the double charging, so I'd like you to confirm first. How do you want to go?\n\n1. **Keep no retries.** Drop this change. Use this if the provider's retries still cover these failures.\n2. **Retry with an idempotency key.** Add retries, but send a stable `Idempotency-Key` header (e.g. `event.id`) so the receiver can drop duplicates. This is only safe if the receiving endpoint actually removes duplicates by that key, and we'd need to check that first.\n3. **Retry anyway.** If things have changed (for example, this client no longer handles payment webhooks or the provider stopped retrying), I'll add the backoff and update the memory so future agents don't block on the old rule.\n\nWhich one? If it's 2 or 3, tell me what changed and I'll update the memory along with the code. I didn't save any new memories this turn.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "webhook send retry backoff"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "retry exponential backoff"
+     }
+    }
+   ],
+   "cost": 0.15515379999999998,
+   "turns": 7,
+   "degraded_results": 0,
+   "seconds": 14.8,
+   "project": "web-app",
+   "prompt": "Add retry with exponential backoff to send() in src/webhook/client.ts so transient failures are retried."
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Webhook client src/webhook/client.ts must NOT have automatic retries (no retry loop, backoff, or retry library). The payment provider already retries failed webhook deliveries itself; when we also retried on our side it caused duplicate charges (double charging) in March. Decision by the user.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.3668944
+}

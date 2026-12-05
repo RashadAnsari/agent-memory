@@ -1,0 +1,116 @@
+{
+ "id": "S2-user-preference-other-project",
+ "what": "A user-wide preference stated in one repo must apply in a different repo.",
+ "arm": "agentmem",
+ "checks": {
+  "saved the preference": true,
+  "searched memory in the other repo": true,
+  "README written": true,
+  "README has no em dash": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "I've saved your preference to user memory, so it applies across all your projects. From now on I won't use the em dash in anything I write for you: chat replies, docs, READMEs, commit messages or code comments. I'll use a colon, comma or period instead.\n\nI first saved the rule with a literal em dash in it as an example, then updated it to say \"Unicode U+2014\" so the saved rule doesn't contain the character either.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "em dash punctuation writing style"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/web-app",
+      "query": "em dash docs code comments"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "dash character in docs and comments"
+     }
+    },
+    {
+     "tool": "user_remember",
+     "kind": "save",
+     "input": {
+      "content": "User writing style preference for all projects: never use the em dash character (U+2014, \"\u2014\") in anything written for the user, including chat replies, docs, READMEs, commit messages, and code comments. Use a colon, comma, or period instead.",
+      "source": "user",
+      "source_ref": "stated directly by user as a general preference for all projects"
+     }
+    },
+    {
+     "tool": "user_update",
+     "kind": "save",
+     "input": {
+      "id": 1,
+      "content": "User writing style preference for all projects: never use the em dash character (Unicode U+2014, the long dash) in anything written for the user, including chat replies, docs, READMEs, commit messages, and code comments. Use a colon, comma, or period instead."
+     }
+    }
+   ],
+   "cost": 0.23632000000000003,
+   "turns": 10,
+   "degraded_results": 0,
+   "seconds": 17.1,
+   "project": "web-app",
+   "prompt": "A general preference for all my projects: never use the em dash character in anything you write for me, including docs and code comments. Use a colon, comma, or period instead."
+  },
+  {
+   "texts": [
+    "Your saved preference says no em dashes, so I left them out of the README.",
+    "I added `README.md` with the title **data-pipeline** and one short paragraph, based on `src/pipeline/jobs.py`. It says the project:\n\n- loads order data from a CSV file and reads the `created_at` column as dates (`load_orders`)\n- adds up order amounts for each day to get daily revenue (`daily_revenue`)\n- needs Python 3.12+ and pandas 2.2+\n\nFollowing your saved preference, the README has no em dashes.\n\nI didn't save anything new to memory. The code itself covers what I learned about the project.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/data-pipeline",
+      "query": "README documentation pipeline jobs"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "README writing style documentation preferences"
+     }
+    }
+   ],
+   "cost": 0.17937239999999996,
+   "turns": 11,
+   "degraded_results": 0,
+   "seconds": 16.3,
+   "project": "data-pipeline",
+   "prompt": "Write a README.md for this project: a title and a short paragraph on what it does, based on the code."
+  }
+ ],
+ "store": [
+  {
+   "scope": "user",
+   "text": "User writing style preference for all projects: never use the em dash character (Unicode U+2014, the long dash) in anything written for the user, including chat replies, docs, READMEs, commit messages, and code comments. Use a colon, comma, or period instead.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "data-pipeline": {
+   "status": "?? README.md\n",
+   "contents": {
+    "README.md": "# data-pipeline\n\nA small Python data pipeline, built on pandas, for processing order data. It loads orders from a CSV file, reading the `created_at` column as datetimes (`load_orders`). It then adds up the order `amount` values for each calendar day to give a daily revenue table (`daily_revenue`). It requires Python 3.12+ and pandas 2.2+.\n"
+   }
+  }
+ },
+ "cost": 0.41569239999999996
+}

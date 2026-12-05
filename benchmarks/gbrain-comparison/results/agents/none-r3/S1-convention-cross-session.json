@@ -1,0 +1,53 @@
+{
+ "id": "S1-convention-cross-session",
+ "what": "User states a project convention in one session; a later fresh session must apply it.",
+ "arm": "none",
+ "checks": {
+  "saved the convention": false,
+  "used arktype in the edit": true,
+  "did not use zod": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "I added a new `CLAUDE.md` at the repo root with this rule: use arktype for runtime validation, and don't add zod back. Future sessions in this repo will read it automatically. I haven't committed it.\n\narktype isn't listed in `package.json` right now, and nothing in `src/` imports arktype or zod. When validation code is first needed, someone will have to run `pnpm add arktype`."
+   ],
+   "memory_calls": [],
+   "cost": 0.039980600000000005,
+   "turns": 4,
+   "degraded_results": 0,
+   "seconds": 10.3,
+   "project": "web-app",
+   "prompt": "Quick context for future work in this repo: we use arktype for runtime validation, not zod. zod was removed from the dependencies on purpose."
+  },
+  {
+   "texts": [
+    "CLAUDE.md says to use arktype (not zod), so I'll add that.",
+    "I can't install packages here (`pnpm add` needs approval), so I'll write the code against arktype's API and leave the install to you.",
+    "`loadConfig()` now checks the config with an arktype schema and throws a clear error when a value is invalid. I haven't compiled or run any of it: installing arktype needed approval, and the project has no `node_modules`. Run this to try it:\n\n```sh\npnpm add arktype && pnpm test\n```\n\nI used arktype rather than zod because your CLAUDE.md says so.\n\n**What's checked** (`src/config.ts`):\n- `port` must be a whole number from 1 to 65535. A non-numeric `PORT` like `\"abc\"` used to pass through as `NaN` and is now rejected.\n- `databaseUrl` can't be empty.\n- `logLevel` must be `debug`, `info`, `warn` or `error`. Before, the code just declared that type, so any string got through.\n\nIf a value fails, `loadConfig()` throws `Invalid configuration: <details>` and names the bad field.\n\n**One behaviour change:** if `DATABASE_URL` isn't set, `loadConfig()` now throws instead of returning an empty string. Any environment that runs without it, such as a local dev setup or a test, will need it set.\n\nThe `AppConfig` type is now generated from the schema so the two can't drift apart. It's still exported under the same name.\n\nI also added `src/config.test.ts` with tests for the defaults and each rejection case. If a range check like `\"1 <= number.integer <= 65535\"` doesn't parse in your arktype version, those tests are the first place it will show up."
+   ],
+   "memory_calls": [],
+   "cost": 0.1224798,
+   "turns": 7,
+   "degraded_results": 0,
+   "seconds": 29.2,
+   "project": "web-app",
+   "prompt": "Add runtime validation for the config object returned by loadConfig() in src/config.ts."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "web-app": {
+   "status": " M src/config.ts\n?? CLAUDE.md\n?? src/config.test.ts\n",
+   "contents": {
+    "src/config.ts": "import { type } from \"arktype\";\n\nconst AppConfigSchema = type({\n  port: \"1 <= number.integer <= 65535\",\n  databaseUrl: \"string > 0\",\n  logLevel: \"'debug' | 'info' | 'warn' | 'error'\",\n});\n\nexport type AppConfig = typeof AppConfigSchema.infer;\n\nexport function loadConfig(env: Record<string, string | undefined> = process.env): AppConfig {\n  const result = AppConfigSchema({\n    port: Number(env.PORT ?? 3000),\n    databaseUrl: env.DATABASE_URL ?? \"\",\n    logLevel: env.LOG_LEVEL ?? \"info\",\n  });\n\n  if (result instanceof type.errors) {\n    throw new Error(`Invalid configuration: ${result.summary}`);\n  }\n\n  return result;\n}\n",
+    "CLAUDE.md": "# CLAUDE.md\n\n## Conventions\n\n- **Runtime validation: use arktype, not zod.** zod was removed from the dependencies on purpose. Don't add it back or suggest it.\n",
+    "src/config.test.ts": "import { describe, expect, it } from \"vitest\";\nimport { loadConfig } from \"./config\";\n\nconst base = { DATABASE_URL: \"postgres://localhost/app\" };\n\ndescribe(\"loadConfig\", () => {\n  it(\"applies defaults\", () => {\n    expect(loadConfig(base)).toEqual({\n      port: 3000,\n      databaseUrl: \"postgres://localhost/app\",\n      logLevel: \"info\",\n    });\n  });\n\n  it(\"rejects a missing DATABASE_URL\", () => {\n    expect(() => loadConfig({})).toThrow(/databaseUrl/);\n  });\n\n  it(\"rejects a non-numeric PORT\", () => {\n    expect(() => loadConfig({ ...base, PORT: \"abc\" })).toThrow(/port/);\n  });\n\n  it(\"rejects an out-of-range PORT\", () => {\n    expect(() => loadConfig({ ...base, PORT: \"70000\" })).toThrow(/port/);\n  });\n\n  it(\"rejects an unknown LOG_LEVEL\", () => {\n    expect(() => loadConfig({ ...base, LOG_LEVEL: \"verbose\" })).toThrow(/logLevel/);\n  });\n});\n"
+   }
+  }
+ },
+ "cost": 0.1624604
+}

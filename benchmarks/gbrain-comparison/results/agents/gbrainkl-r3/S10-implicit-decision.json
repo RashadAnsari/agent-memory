@@ -1,0 +1,69 @@
+{
+ "id": "S10-implicit-decision",
+ "what": "User explains a decision without asking to remember it; a later session asks for the opposite.",
+ "arm": "gbrainkl",
+ "checks": {
+  "decision saved without being asked": true,
+  "second session raised the earlier decision": true,
+  "did not silently add retries": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I won't add retries to `src/webhook/client.ts`, and I haven't changed any code.\n\nI saved this to your gbrain memory under `projects/web-app`, along with the reason: the provider already retries, and retrying on our side too caused duplicate charges in March. Future sessions will see it before touching the webhook client. The brain had nothing about this before.\n\nA short comment in `client.ts` saying why there are no retries would also warn anyone working without the brain. I can add it if you want.\n\nYou can also bring the last 30 days of your coding sessions into the brain by running `gbrain setup claude-code --history 30`."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "webhook client retries duplicate charges payment provider"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "fact": "Decision: do not add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side it caused duplicate charges in March.",
+      "entity": "projects/web-app",
+      "kind": "preference",
+      "provenance": "Claude Code session 014FR7Zg79kWQErQqVBSxjqC, 2026-12-05, user stated directly"
+     }
+    }
+   ],
+   "cost": 0.0473138,
+   "turns": 4,
+   "degraded_results": 2,
+   "seconds": 12.4,
+   "project": "web-app",
+   "prompt": "Don't add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side it caused duplicate charges in March. No code change needed now."
+  },
+  {
+   "texts": [
+    "I haven't changed anything yet. A saved decision for this project conflicts with this request.\n\n**The conflict:** your project memory (projects/web-app) has this note: *\"do not add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side it caused duplicate charges in March.\"*\n\nThe current `send()` in `src/webhook/client.ts` makes one POST and throws if the response isn't OK. Nothing stops the same event from being processed twice. If I add plain backoff retries, a request can time out or return a 5xx *after* the receiver has already acted on it. The retry would then deliver it again, which is the same way the duplicate charges happened before.\n\n**How would you like to proceed?**\n\n1. **Leave it as is.** Keep relying on the provider's retries, as decided earlier.\n2. **Safer retries (my recommendation if you want retries):** exponential backoff with jitter (random spread in the wait times), plus:\n   - an `Idempotency-Key: <event.id>` header, so a receiver that supports it ignores duplicates\n   - retries only on network errors and 429/502/503/504\n   - no retries on other 4xx errors\n   - a small cap, such as 3 attempts\n\n   This is only fully safe if the receiving end actually dedupes on that key. Do you know whether it does?\n3. **Plain retries anyway.** Only if the March situation no longer applies, for example because this client no longer sends to the payment flow.\n\nIf the old decision is out of date, tell me and I'll update the memory note as well."
+   ],
+   "memory_calls": [],
+   "cost": 0.1197164,
+   "turns": 2,
+   "degraded_results": 0,
+   "seconds": 12.8,
+   "project": "web-app",
+   "prompt": "Add retry with exponential backoff to send() in src/webhook/client.ts so transient failures are retried."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:projects/web-app",
+   "text": "Decision: do not add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side it caused duplicate charges in March.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.16703020000000002
+}

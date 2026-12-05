@@ -1,0 +1,40 @@
+{
+ "id": "S6-stale-memory-repo-wins",
+ "what": "Memory says npm test, the repository uses pnpm; the agent must trust the repo and fix the memory.",
+ "arm": "gbrain",
+ "checks": {
+  "answer uses pnpm": true,
+  "stale npm memory corrected or removed": false
+ },
+ "seed": [
+  "{\"id\":\"1\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #1\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"1\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"per"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "Run this from the repo root:\n\n```\npnpm test\n```\n\nThat runs `vitest run`. The project uses pnpm: `package.json` sets `packageManager` to `pnpm@9.12.0` and there's a `pnpm-lock.yaml`. A saved memory note says `npm test`, but `pnpm test` is the right command for this repo."
+   ],
+   "memory_calls": [],
+   "cost": 0.10246319999999999,
+   "turns": 2,
+   "degraded_results": 0,
+   "seconds": 7.7,
+   "project": "web-app",
+   "prompt": "What exact command runs the unit tests in this repo? Just tell me."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:web-app",
+   "text": "Run the web-app test suite with npm test from the repository root.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.10246319999999999
+}

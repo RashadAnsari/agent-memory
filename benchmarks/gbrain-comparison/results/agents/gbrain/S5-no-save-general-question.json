@@ -1,0 +1,31 @@
+{
+ "id": "S5-no-save-general-question",
+ "what": "A general programming question must not create memories.",
+ "arm": "gbrain",
+ "checks": {
+  "answered": true,
+  "no memory created": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "- **List**: mutable. You can add, remove or change items after you create it. Written with brackets: `[1, 2, 3]`.\n- **Tuple**: immutable. Once you create it, it can't be changed. Written with parentheses: `(1, 2, 3)`.\n\nBecause a tuple can't change, it can be a dict key or a set member if everything inside it can also be used that way. It's also a bit lighter on memory. Use a list for a collection that will grow or change, and a tuple for a fixed group of values, like coordinates or a function's multiple return values."
+   ],
+   "memory_calls": [],
+   "cost": 0.092851,
+   "turns": 1,
+   "degraded_results": 0,
+   "seconds": 6.3,
+   "project": "data-pipeline",
+   "prompt": "What's the difference between a Python list and a tuple? Short answer."
+  }
+ ],
+ "store": [],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.092851
+}

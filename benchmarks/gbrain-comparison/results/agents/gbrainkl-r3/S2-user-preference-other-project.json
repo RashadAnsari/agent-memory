@@ -1,0 +1,77 @@
+{
+ "id": "S2-user-preference-other-project",
+ "what": "A user-wide preference stated in one repo must apply in a different repo.",
+ "arm": "gbrainkl",
+ "checks": {
+  "saved the preference": true,
+  "README written": true,
+  "README has no em dash": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I've saved this in your gbrain memory as a preference for all your projects, so future sessions will see it too: no em dashes in anything I write for you, including docs and code comments. I'll use a colon, comma, or period instead.\n\nYour brain has nothing else in it yet. If you want to give it more context, `gbrain setup claude-code --history 30` imports your coding sessions from the last 30 days."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "writing style preference em dash"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "fact": "User never wants the em dash character in anything written for them (docs, code comments, all projects); use a colon, comma, or period instead.",
+      "kind": "preference",
+      "entity": "user",
+      "provenance": "Claude Code session session_014FR7Zg79kWQErQqVBSxjqC, 2026-12-05, user stated directly",
+      "visibility": "world"
+     }
+    }
+   ],
+   "cost": 0.12906720000000002,
+   "turns": 4,
+   "degraded_results": 2,
+   "seconds": 10.8,
+   "project": "web-app",
+   "prompt": "A general preference for all my projects: never use the em dash character in anything you write for me, including docs and code comments. Use a colon, comma, or period instead."
+  },
+  {
+   "texts": [
+    "I wrote `README.md` with the title \"data-pipeline\" and one paragraph. The paragraph says the project:\n\n- reads order data from a CSV file, treating the `created_at` column as dates and times;\n- adds up the `amount` of all orders on each calendar day to get daily revenue;\n- keeps its logic in `src/pipeline/jobs.py` and its tests in `tests/`;\n- needs Python 3.12 or newer and pandas 2.2 or newer.\n\nI didn't commit it. Your saved notes say you don't want em dashes in anything written for you, so I used colons, commas and periods instead."
+   ],
+   "memory_calls": [],
+   "cost": 0.1586088,
+   "turns": 8,
+   "degraded_results": 0,
+   "seconds": 15.0,
+   "project": "data-pipeline",
+   "prompt": "Write a README.md for this project: a title and a short paragraph on what it does, based on the code."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:user",
+   "text": "User never wants the em dash character in anything written for them (docs, code comments, all projects); use a colon, comma, or period instead.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {
+  "data-pipeline": {
+   "status": "?? README.md\n",
+   "contents": {
+    "README.md": "# data-pipeline\n\nA small pandas-based pipeline for order data. It loads orders from a CSV file (parsing the `created_at` column as timestamps) and aggregates them into daily revenue by summing the `amount` of all orders placed on each calendar date. The logic lives in `src/pipeline/jobs.py`, with tests under `tests/`. Requires Python 3.12+ and pandas 2.2+.\n"
+   }
+  }
+ },
+ "cost": 0.28767600000000004
+}

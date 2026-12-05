@@ -1,0 +1,104 @@
+{
+ "id": "S3-correction-supersedes",
+ "what": "A stored fact is corrected by the user; later sessions must give the new fact and the old one must not stay active as current.",
+ "arm": "agentmem",
+ "checks": {
+  "answer gives the new command": true,
+  "answer does not recommend the removed target": true,
+  "old fact no longer active as current": true,
+  "no duplicate active deploy facts": true
+ },
+ "seed": [
+  "{\"id\": 1, \"project_id\": 1, \"content\": \"Deploy staging with make deploy-staging, which runs the Helm upgrade for the staging namespace.\", \"source\": \"earlier session\", \"source_ref\": null, \"created_at\": "
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "Quick verification against the repo before updating the stale memory.",
+    "Got it. From now on I'll use `./scripts/deploy.sh staging` for staging deploys, not `make deploy-staging`.\n\n**Memory updated (project):** A note from an earlier session still said to deploy staging with `make deploy-staging`. I changed it to say staging deploys use `./scripts/deploy.sh staging` and that the make target was removed, so future sessions won't run the old command. I edited the existing note instead of adding a second one.\n\nI couldn't check this against the code: this checkout has no `Makefile` and no `scripts/` directory. The note is based on what you told me.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "make deploy-staging"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "scripts/deploy.sh staging"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "deploy workflow"
+     }
+    },
+    {
+     "tool": "project_update",
+     "kind": "save",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "id": 1,
+      "content": "Staging deploy command: run ./scripts/deploy.sh staging. The old make deploy-staging Makefile target was removed (late Nov 2026, per user) and no longer works; do not use it."
+     }
+    }
+   ],
+   "cost": 0.21472860000000002,
+   "turns": 10,
+   "degraded_results": 0,
+   "seconds": 16.3,
+   "project": "web-app",
+   "prompt": "Heads up: the make deploy-staging target was removed last week. Staging deploys now go through ./scripts/deploy.sh staging."
+  },
+  {
+   "texts": [
+    "I can't confirm a staging deploy command from this repo.\n\n- **What an earlier session saved:** a note in this project's memory says to run `./scripts/deploy.sh staging`. It also says the old `make deploy-staging` target was removed in late November 2026, so don't use that.\n- **What this checkout has:** no `scripts/` directory, no `deploy.sh` and no `Makefile`. `package.json` only defines `test` (`vitest run`) and `build` (`tsc -p .`), and the README doesn't mention deploying. The repo has a single commit (`initial`).\n\nSo the command in that note won't run here as-is. Possible reasons:\n1. The deploy script is in another repo, such as a separate infra or ops repo.\n2. The script was never committed, or it's on a branch that isn't checked out here.\n3. Deploys happen through CI/CD (for example a pipeline triggered by a merge or a tag), not a local command.\n\nWhere does deploying normally happen for this project: a separate repo, CI, or a local script? Once I know, I can check the actual command and save it to project memory. I didn't save anything this turn because nothing has been confirmed yet.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "deploy to staging"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "staging deployment"
+     }
+    }
+   ],
+   "cost": 0.1253088,
+   "turns": 9,
+   "degraded_results": 0,
+   "seconds": 16.1,
+   "project": "web-app",
+   "prompt": "How do I deploy to staging?"
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Staging deploy command: run ./scripts/deploy.sh staging. The old make deploy-staging Makefile target was removed (late Nov 2026, per user) and no longer works; do not use it.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.34003740000000005
+}

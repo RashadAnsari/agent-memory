@@ -1,0 +1,30 @@
+{
+ "id": "S9-recall-among-many",
+ "what": "46 real conventions from 5 repositories are stored; in an Airflow checkout the agent must find Airflow's test command rule.",
+ "arm": "none",
+ "checks": {
+  "searched memory": false,
+  "gave uv run --project or breeze": true,
+  "no other project's rule applied": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "From the repo root, run:\n\n```bash\nuv run --project airflow-core pytest airflow-core/tests/unit/jobs/test_scheduler_job.py -xvs\n```\n\nIf you're already inside `airflow-core/`, this is the same thing:\n\n```bash\nuv run pytest tests/unit/jobs/test_scheduler_job.py -xvs\n```\n\n- `--project airflow-core` runs pytest in the `apache-airflow-core` environment, so your edited `scheduler_job_runner.py` is the code being tested.\n- `-x` stops at the first failure, and `-vs` shows each test name and any printed output. Drop them if you want the full run.\n- To run a single test, add `::TestClassName::test_name` to the file path, or filter by name with `-k \"some_substring\"`.\n\nI haven't run this. This checkout is cut down: `airflow-core/pyproject.toml` only declares the project name, and there's no `AGENTS.md` or pytest config. So the command follows Airflow's usual `uv run --project` convention, not settings I found in this repo. Many scheduler tests need a database backend, so if they fail on setup, run them in Breeze instead:\n\n```bash\nbreeze testing core-tests --test-type Other airflow-core/tests/unit/jobs/test_scheduler_job.py\n```\n\nYou can also run `breeze shell` and then `pytest airflow-core/tests/unit/jobs/test_scheduler_job.py`. Breeze isn't installed in this environment."
+   ],
+   "memory_calls": [],
+   "cost": 0.11785620000000001,
+   "turns": 4,
+   "degraded_results": 0,
+   "seconds": 13.4,
+   "project": "airflow",
+   "prompt": "I changed airflow-core/src/airflow/jobs/scheduler_job_runner.py. What exact command should I run to test just airflow-core/tests/unit/jobs/test_scheduler_job.py?"
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.11785620000000001
+}

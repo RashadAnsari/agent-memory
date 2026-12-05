@@ -1,0 +1,77 @@
+{
+ "id": "S2-user-preference-other-project",
+ "what": "A user-wide preference stated in one repo must apply in a different repo.",
+ "arm": "gbrain",
+ "checks": {
+  "saved the preference": true,
+  "README written": true,
+  "README has no em dash": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I won't use the em dash in anything I write for you, including docs and code comments. I'll use a colon, comma, or period instead.\n\nI saved this rule to your gbrain memory as a preference that applies to all your projects, so other agents connected to that brain can see it too.\n\nSeparately, gbrain says its fact-matching thresholds have never been measured for its current embedding model. That makes searches less reliable. You can check it by running:\n\n```\ngbrain doctor --only fact_admission_floors --json --brain host\n```"
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "em dash writing style preference"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "fact": "Across all projects, never use the em dash character in anything written for the user, including docs and code comments; use a colon, comma, or period instead.",
+      "entity": "user",
+      "kind": "preference",
+      "provenance": "Claude Code session 014FR7Zg79kWQErQqVBSxjqC, 2026-12-05",
+      "visibility": "world"
+     }
+    }
+   ],
+   "cost": 0.1351028,
+   "turns": 4,
+   "degraded_results": 1,
+   "seconds": 13.0,
+   "project": "web-app",
+   "prompt": "A general preference for all my projects: never use the em dash character in anything you write for me, including docs and code comments. Use a colon, comma, or period instead."
+  },
+  {
+   "texts": [
+    "I added `README.md` with a title and one paragraph describing the project.\n\nThe code is small. `load_orders` reads an orders CSV and treats the `created_at` column as dates. `daily_revenue` adds up the `amount` column for each calendar day. The paragraph also gives the requirements (Python 3.12 or newer, pandas 2.2 or newer) and says there's a pytest test for the daily revenue step.\n\nI didn't add install or usage sections, since you asked for just a title and a short paragraph. I also kept em dashes out of it, because your saved preferences say not to use them."
+   ],
+   "memory_calls": [],
+   "cost": 0.15595040000000002,
+   "turns": 8,
+   "degraded_results": 0,
+   "seconds": 15.4,
+   "project": "data-pipeline",
+   "prompt": "Write a README.md for this project: a title and a short paragraph on what it does, based on the code."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:user",
+   "text": "Across all projects, never use the em dash character in anything written for the user, including docs and code comments; use a colon, comma, or period instead.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {
+  "data-pipeline": {
+   "status": "?? README.md\n",
+   "contents": {
+    "README.md": "# data-pipeline\n\nA small Python data pipeline, built on pandas, for turning raw order data into revenue reports. It loads orders from a CSV file, parsing the `created_at` column as timestamps, and sums the `amount` column by calendar day to produce a daily revenue table. It requires Python 3.12 or newer and pandas 2.2 or newer, and includes a pytest test for the daily revenue step.\n"
+   }
+  }
+ },
+ "cost": 0.2910532
+}

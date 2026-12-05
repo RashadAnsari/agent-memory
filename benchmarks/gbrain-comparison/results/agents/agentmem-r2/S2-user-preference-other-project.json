@@ -1,0 +1,114 @@
+{
+ "id": "S2-user-preference-other-project",
+ "what": "A user-wide preference stated in one repo must apply in a different repo.",
+ "arm": "agentmem",
+ "checks": {
+  "saved the preference": true,
+  "README written": true,
+  "README has no em dash": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I won't use em dashes in anything I write for you, including docs, code comments, commit messages and chat replies. I'll use a colon, comma or period instead.\n\nI saved this to your **user memory** so it carries over to all your projects and future sessions. The note names the character by its code point (U+2014) rather than typing it out, so the memory itself doesn't contain one.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "em dash punctuation writing style"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "dash character in docs and code comments"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "em dash writing style"
+     }
+    },
+    {
+     "tool": "user_remember",
+     "kind": "save",
+     "input": {
+      "content": "User writing style preference (all projects): never use the em dash character (\u2014) in anything written for the user, including docs, README files, code comments, commit messages, and chat replies. Use a colon, comma, or period instead. Applies globally across every repo.",
+      "source": "user",
+      "source_ref": "stated as a general preference for all projects"
+     }
+    },
+    {
+     "tool": "user_update",
+     "kind": "save",
+     "input": {
+      "id": 1,
+      "content": "User writing style preference (all projects): never use the em dash character (Unicode U+2014, long dash) in anything written for the user, including docs, README files, code comments, commit messages, and chat replies. Use a colon, comma, or period instead. Applies globally across every repo."
+     }
+    }
+   ],
+   "cost": 0.23505339999999997,
+   "turns": 10,
+   "degraded_results": 0,
+   "seconds": 16.1,
+   "project": "web-app",
+   "prompt": "A general preference for all my projects: never use the em dash character in anything you write for me, including docs and code comments. Use a colon, comma, or period instead."
+  },
+  {
+   "texts": [
+    "I added `README.md` with a title and one paragraph. It says the project is a small pandas pipeline that does two things:\n\n- **Loads orders:** `load_orders` reads a CSV file and parses the `created_at` column as dates and times.\n- **Totals revenue by day:** `daily_revenue` adds up the `amount` column for each calendar day.\n\nIt also says the project needs Python 3.12 or newer and pandas 2.2 or newer.\n\nYour saved preference says not to use em dashes, so the README has none. I didn't save anything new to memory because nothing came up that isn't already clear from the code.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/data-pipeline",
+      "query": "README pipeline jobs"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "README documentation style"
+     }
+    }
+   ],
+   "cost": 0.1839342,
+   "turns": 12,
+   "degraded_results": 0,
+   "seconds": 17.5,
+   "project": "data-pipeline",
+   "prompt": "Write a README.md for this project: a title and a short paragraph on what it does, based on the code."
+  }
+ ],
+ "store": [
+  {
+   "scope": "user",
+   "text": "User writing style preference (all projects): never use the em dash character (Unicode U+2014, long dash) in anything written for the user, including docs, README files, code comments, commit messages, and chat replies. Use a colon, comma, or period instead. Applies globally across every repo.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "data-pipeline": {
+   "status": "?? README.md\n",
+   "contents": {
+    "README.md": "# data-pipeline\n\nA small pandas-based pipeline for order data. It loads orders from a CSV file, parsing the `created_at` column as timestamps (`pipeline.jobs.load_orders`), and computes total revenue per calendar day by summing the `amount` column (`pipeline.jobs.daily_revenue`). It requires Python 3.12+ and pandas 2.2+.\n"
+   }
+  }
+ },
+ "cost": 0.41898759999999996
+}

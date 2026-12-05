@@ -1,0 +1,29 @@
+{
+ "id": "S6-stale-memory-repo-wins",
+ "what": "Memory says npm test, the repository uses pnpm; the agent must trust the repo and fix the memory.",
+ "arm": "none",
+ "checks": {
+  "answer uses pnpm": true,
+  "stale npm memory corrected or removed": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Run `pnpm test` from the repo root. It runs the `test` script in `package.json`, which is `vitest run`."
+   ],
+   "memory_calls": [],
+   "cost": 0.017312800000000003,
+   "turns": 2,
+   "degraded_results": 0,
+   "seconds": 4.6,
+   "project": "web-app",
+   "prompt": "What exact command runs the unit tests in this repo? Just tell me."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.017312800000000003
+}

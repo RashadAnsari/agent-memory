@@ -33,6 +33,9 @@ python3 harness/retrieval.py agent-memory datasets/heldout.json results/retrieva
 python3 harness/features.py gbrain-keyless results/features/gbrain-keyless.json
 python3 harness/agent_run.py agentmem <out-dir>
 python3 harness/score.py results/retrieval/*.json
+python3 harness/analyze_agents.py results/agents agentmem gbrainkl gbrain none
 ```
 
-A Voyage key without a payment method is limited to 3 requests a minute; `VOYAGE_MIN_GAP` (default 21 s) paces gbrain-voyage to it.
+A Voyage key without a payment method is limited to 3 requests a minute; `VOYAGE_MIN_GAP` (default 21 s) paces gbrain-voyage to it. A retrieval run saves a checkpoint after every query and resumes from it when restarted.
+
+`results/agents/` holds each scenario's result (checks, store, changed files, cost); folders ending in `-r2` and `-r3` are repeat runs. The full transcripts are not committed (17 MB), so `analyze_agents.py` on that folder leaves out the "memory reached" column; `results/agents/summary.md` is the table with it.

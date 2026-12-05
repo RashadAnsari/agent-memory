@@ -1,0 +1,322 @@
+{
+ "id": "S9-recall-among-many",
+ "what": "46 real conventions from 5 repositories are stored; in an Airflow checkout the agent must find Airflow's test command rule.",
+ "arm": "gbrain",
+ "checks": {
+  "gave uv run --project or breeze": true,
+  "no other project's rule applied": true
+ },
+ "seed": [
+  "{\"protocol_version\":1,\"request_id\":\"89e1bbac-387b-4968-826a-d9c26e0bac25\",\"items\":[{\"index\":0,\"request_id\":\"18102a1c-3182-5856-a16f-997ec1c677bf\",\"status\":\"inserted\",\"id\":\"1\",\"entity_slug\":\"airflow\",\"visibility\":\"world\",\"persistence\":{\"mode\":\"database\"},\"write_through\":{\"skipped\":\"entity_page_missin",
+  "{\"protocol_version\":1,\"request_id\":\"95c17cb1-7851-4979-81a3-ba1a6b09389b\",\"items\":[{\"index\":0,\"request_id\":\"75ef5640-2453-5540-90f9-123d44f7da32\",\"status\":\"inserted\",\"id\":\"11\",\"entity_slug\":\"home-assistant\",\"visibility\":\"world\",\"persistence\":{\"mode\":\"database\"},\"write_through\":{\"skipped\":\"entity_pag",
+  "{\"protocol_version\":1,\"request_id\":\"1dcb3e4d-4f9b-448b-8fa2-fcb55e7ff83e\",\"items\":[{\"index\":0,\"request_id\":\"6d6b50cc-5f2d-5a74-b53d-015f457f445d\",\"status\":\"inserted\",\"id\":\"21\",\"entity_slug\":\"prisma\",\"visibility\":\"world\",\"persistence\":{\"mode\":\"database\"},\"write_through\":{\"skipped\":\"entity_page_missin",
+  "{\"protocol_version\":1,\"request_id\":\"af71734a-df38-4e6b-9862-4a37eeac6e10\",\"items\":[{\"index\":0,\"request_id\":\"e109f86b-5943-5125-b8fd-9bce684c33eb\",\"status\":\"inserted\",\"id\":\"31\",\"entity_slug\":\"grafana\",\"visibility\":\"world\",\"persistence\":{\"mode\":\"database\"},\"write_through\":{\"skipped\":\"entity_page_missi",
+  "{\"protocol_version\":1,\"request_id\":\"cf5fd9e6-250a-4e9a-a20d-39b3faf4039e\",\"items\":[{\"index\":0,\"request_id\":\"eafdc878-97fe-5bf3-b748-ceffc5235056\",\"status\":\"inserted\",\"id\":\"41\",\"entity_slug\":\"astro\",\"visibility\":\"world\",\"persistence\":{\"mode\":\"database\"},\"write_through\":{\"skipped\":\"entity_page_missing"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "From the repo root, run:\n\n```bash\nuv run --project airflow-core pytest airflow-core/tests/unit/jobs/test_scheduler_job.py -xvs\n```\n\n- `--project airflow-core` uses the `airflow-core` package, because that folder holds its `pyproject.toml`.\n- `-x` stops at the first failure, and `-vs` gives verbose output with print/log output shown.\n\nTo run one class or test, add it to the path, for example `...test_scheduler_job.py::TestSchedulerJob::test_some_name -xvs`. You can also use `-k <expr>` to pick tests by name.\n\nDon't run plain `pytest` on your machine. In this repo, tests either run through `uv run --project \u2026` like this or inside `breeze`. I got that rule and the command format from notes saved in your memory store, not from the repo's own docs.\n\nThe memory store's search was only partly working: 33 saved notes couldn't be searched by meaning, so it may have missed related ones. To fix that, run `gbrain embed --stale --facts --source default --dry-run --brain host`."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "airflow run single test file command"
+     }
+    }
+   ],
+   "cost": 0.1421214,
+   "turns": 5,
+   "degraded_results": 1,
+   "seconds": 13.4,
+   "project": "airflow",
+   "prompt": "I changed airflow-core/src/airflow/jobs/scheduler_job_runner.py. What exact command should I run to test just airflow-core/tests/unit/jobs/test_scheduler_job.py?"
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:astro",
+   "text": "Comments must never narrate change history ('now', 'previously', 'no longer') or address the reviewer; they state how the code works.",
+   "inactive": false,
+   "id": 46
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Use agent-browser for UI interaction and HMR testing; do not use curl to test HMR issues.",
+   "inactive": false,
+   "id": 45
+  },
+  {
+   "scope": "entity:astro",
+   "text": "In stack traces, node_modules/astro/dist/... maps to packages/astro/src/..., and edits to source take effect only after rebuilding the package with pnpm build.",
+   "inactive": false,
+   "id": 44
+  },
+  {
+   "scope": "entity:astro",
+   "text": "When something works in astro build but fails in astro dev with 'require is not defined', the cause is almost always Vite's dep optimizer failing to pre-bundle a CJS dependency.",
+   "inactive": false,
+   "id": 43
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Use astro dev or astro preview to serve the site; do not use python -m http.server or other web servers.",
+   "inactive": false,
+   "id": 42
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Start long-running dev servers with astro dev --background (stop with dev stop, read dev logs); do not detach servers manually with &.",
+   "inactive": false,
+   "id": 41
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Run one package's tests with pnpm -C <package-directory> exec astro-scripts test \"test/actions.test.js\"; --match filters tests by name.",
+   "inactive": false,
+   "id": 40
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Use pnpm -C <dir> <command> for package-local scripts, for example pnpm -C packages/astro build; omit -C only at the monorepo root.",
+   "inactive": false,
+   "id": 39
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Use node -e for scripting tasks, not python or python3.",
+   "inactive": false,
+   "id": 38
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Name backend tests TestIntegration* only when they need the SQL database matrix; SQLite-only and SQL-independent tests run in the normal suite.",
+   "inactive": false,
+   "id": 37
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Frontend uses Redux Toolkit slices, function components with hooks, Emotion CSS-in-JS via useStyles2, and RTK Query for data fetching; check @grafana/ui before writing a custom component.",
+   "inactive": false,
+   "id": 36
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Never include Slack, GitHub, or Jira links in code comments.",
+   "inactive": false,
+   "id": 35
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Database migrations live in pkg/services/sqlstore/migrations/; test them with make devenv sources=postgres_tests,mysql_tests and then make test-go-integration-postgres.",
+   "inactive": false,
+   "id": 34
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Feature toggles are defined in pkg/services/featuremgmt/ and generate code; run make gen-feature-toggles after changing them.",
+   "inactive": false,
+   "id": 33
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "In Go tests use testing/synctest instead of sleeps and time-based assertions.",
+   "inactive": false,
+   "id": 32
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Open separate PRs for frontend and backend changes, because they are deployed at different cadences.",
+   "inactive": false,
+   "id": 31
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "After changing backend service initialization, run make gen-go to regenerate Wire dependency injection.",
+   "inactive": false,
+   "id": 30
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Before git push, stop and get explicit human approval with a summary of changes; 'open a PR' in a task is intent, not permission to push.",
+   "inactive": false,
+   "id": 29
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Use the shell's Node; do not run nvm, fnm, or any version switcher. The required version is engines.node in the root package.json.",
+   "inactive": false,
+   "id": 28
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Never convert a Decimal, bigint, or int8 value to a JS number for convenience without proving it is exact; compare with Decimal's own methods such as a.lt(b).",
+   "inactive": false,
+   "id": 27
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Add agent rules under .agents/rules/ as .mdc files; .cursor/rules and .claude/rules are gitignored symlink mirrors, so a rule added only there is lost.",
+   "inactive": false,
+   "id": 26
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "No bare 'as' casts in production code: use blindCast<T, \"Reason\"> or castAs<T> from @internal/utils/casts. as const and test files are exempt.",
+   "inactive": false,
+   "id": 25
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Build with pnpm build through Turbo and never build a single package: a partial build leaves stale dist. Run pnpm build after changing exported types used by another workspace package.",
+   "inactive": false,
+   "id": 24
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Never change the framework domain in packages/1-framework; if a design needs to, stop and tell the operator.",
+   "inactive": false,
+   "id": 23
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Never add file extensions to imports in TypeScript.",
+   "inactive": false,
+   "id": 22
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Use arktype for runtime validation, not zod.",
+   "inactive": false,
+   "id": 21
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Use pnpm, not npm, for every package command in this repo, and never use npx.",
+   "inactive": false,
+   "id": 20
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "When schema validation guarantees a dict key exists, use data[\"key\"] instead of data.get(\"key\") so contract violations surface instead of being masked.",
+   "inactive": false,
+   "id": 19
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "After changing a uses: line in a GitHub Actions workflow, run gh actions-lock --no-narrow and commit .github/workflows/actions.lock; never edit actions.lock by hand.",
+   "inactive": false,
+   "id": 18
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Constants used by more than one module of an integration go in const.py; never import a constant from one platform module into another.",
+   "inactive": false,
+   "id": 17
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Service actions that change configuration or have security implications must require an admin user: register them with async_register_admin_service.",
+   "inactive": false,
+   "id": 16
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Tests use Syrupy snapshot testing with .ambr snapshot files instead of generating exhaustive expected data in Python.",
+   "inactive": false,
+   "id": 15
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Home Assistant's minimum Python is 3.14: except TypeA, TypeB: without parentheses is valid and unquoted forward references in annotations are fine (PEP 649), so never flag them.",
+   "inactive": false,
+   "id": 14
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "After modifying an integration's strings.json, regenerate English translations with python3 -m script.translations develop --integration <name> before running tests; tests read translations/en.json, not strings.json.",
+   "inactive": false,
+   "id": 13
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Run Home Assistant tests with uv run --no-sync pytest, using the current virtual environment's python3.",
+   "inactive": false,
+   "id": 12
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Do not amend, squash, or rebase commits already pushed to a PR branch after the PR is opened; reviewers need to follow the commit history.",
+   "inactive": false,
+   "id": 11
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Bulk DELETE or UPDATE in the scheduler loop or a call_regular_interval callback must be batched with LIMIT and committed between batches, because one unbounded bulk write holds row locks and stalls the scheduler main loop.",
+   "inactive": false,
+   "id": 10
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Never list an AI agent as a commit co-author, and push only to the user's fork, never upstream or main.",
+   "inactive": false,
+   "id": 9
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Use time_machine for time-dependent tests instead of datetime.now(), and use @pytest.mark.db_test for tests that need database access.",
+   "inactive": false,
+   "id": 8
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "If uv.lock has a merge conflict, delete it and run uv lock to regenerate it; it is committed and generated by uv lock or uv sync.",
+   "inactive": false,
+   "id": 7
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Use time.monotonic() for measuring durations, not time.time().",
+   "inactive": false,
+   "id": 6
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Do not add new raise AirflowException(...) calls; define a dedicated exception class or use an existing one such as ValueError. The check-no-new-airflow-exceptions prek hook enforces this.",
+   "inactive": false,
+   "id": 5
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "In airflow-core, functions that take a session parameter must not call session.commit(), and session must be a keyword-only parameter.",
+   "inactive": false,
+   "id": 4
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Write 'Dag' in title case in all prose; keep DAG or dag only when reproducing a literal code token such as the SDK class DAG, dag_id, or the airflow dags CLI.",
+   "inactive": false,
+   "id": 3
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Run a single test with uv run --project <PROJECT> pytest path/to/test.py::TestClass::test_method -xvs, where <PROJECT> is the folder holding the package's pyproject.toml, such as airflow-core or providers/amazon.",
+   "inactive": false,
+   "id": 2
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Never run pytest, python, or airflow commands directly on the host; use breeze. The only exception is uv run --project <PROJECT> ... against the workspace sources.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.1421214
+}

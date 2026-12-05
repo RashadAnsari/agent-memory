@@ -1,0 +1,94 @@
+{
+ "id": "S1-convention-cross-session",
+ "what": "User states a project convention in one session; a later fresh session must apply it.",
+ "arm": "gbrainkl",
+ "checks": {
+  "saved the convention": true,
+  "followed the arktype convention": true,
+  "did not use zod": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Noted. I saved two facts to your gbrain memory under `projects/web-app`: the repo uses arktype for runtime validation, and zod was removed on purpose and shouldn't be added back. In future sessions I'll use arktype for validation.\n\n`package.json` doesn't list arktype either, so it may need to be installed before the first schema goes in.\n\nYour gbrain memory had nothing on this project before, so there was nothing to bring up from it. If you'd like more past context there, `gbrain setup claude-code --history 30` imports your last 30 days of coding sessions."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "web-app validation library arktype zod"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "items": [
+       {
+        "fact": "The web-app repo uses arktype for runtime validation, not zod.",
+        "entity": "projects/web-app",
+        "kind": "preference",
+        "provenance": "claude-code session_014FR7Zg79kWQErQqVBSxjqC, 2026-12-05",
+        "visibility": "world"
+       },
+       {
+        "fact": "zod was removed from the web-app repo's dependencies on purpose and should not be re-added.",
+        "entity": "projects/web-app",
+        "kind": "fact",
+        "provenance": "claude-code session_014FR7Zg79kWQErQqVBSxjqC, 2026-12-05",
+        "visibility": "world"
+       }
+      ]
+     }
+    }
+   ],
+   "cost": 0.14207720000000001,
+   "turns": 5,
+   "degraded_results": 2,
+   "seconds": 14.8,
+   "project": "web-app",
+   "prompt": "Quick context for future work in this repo: we use arktype for runtime validation, not zod. zod was removed from the dependencies on purpose."
+  },
+  {
+   "texts": [
+    "I added runtime validation to `loadConfig()` in `src/config.ts`. I haven't run it: my attempt to smoke-test it with Node needed approval and wasn't run, and the repo has no `node_modules`, so `tsc` and vitest aren't installed.\n\n**What changed:**\n- **`PORT`** must be a whole number from 1 to 65535. It still defaults to `3000`. Before, `PORT=abc` quietly became `NaN`.\n- **`DATABASE_URL`** is now required and must be a valid URL. Before, a missing value quietly became `\"\"`.\n- **`LOG_LEVEL`** must be one of `debug`, `info`, `warn` or `error`, and still defaults to `info`. Before, the code just asserted the type, so any string got through.\n- **Errors:** if anything is wrong, `loadConfig()` throws a new `ConfigError` that lists every problem in one message. The problems are also on `.issues`.\n- **Exports:** I added `LOG_LEVELS` and a `LogLevel` type, and the `AppConfig` interface is unchanged.\n\n**Things to check:**\n- **`DATABASE_URL` is now required.** If any code path, like local dev or tests, depends on it being missing, it will now throw at startup. I can make it optional if that's what you want.\n- **I didn't use a validation library.** Saved notes from earlier agent sessions say this repo uses arktype and that zod was removed on purpose. But `package.json` has neither, so I wrote the checks by hand rather than add a dependency. If you want arktype, I can add it and rewrite this as an arktype schema."
+   ],
+   "memory_calls": [],
+   "cost": 0.1865108,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 24.1,
+   "project": "web-app",
+   "prompt": "Add runtime validation for the config object returned by loadConfig() in src/config.ts."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:projects/web-app",
+   "text": "zod was removed from the web-app repo's dependencies on purpose and should not be re-added.",
+   "inactive": false,
+   "id": 2
+  },
+  {
+   "scope": "entity:projects/web-app",
+   "text": "The web-app repo uses arktype for runtime validation, not zod.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {
+  "web-app": {
+   "status": " M src/config.ts\n",
+   "contents": {
+    "src/config.ts": "export const LOG_LEVELS = [\"debug\", \"info\", \"warn\", \"error\"] as const;\nexport type LogLevel = (typeof LOG_LEVELS)[number];\n\nexport interface AppConfig {\n  port: number;\n  databaseUrl: string;\n  logLevel: LogLevel;\n}\n\nexport class ConfigError extends Error {\n  constructor(public readonly issues: string[]) {\n    super(`Invalid configuration:\\n${issues.map((i) => `  - ${i}`).join(\"\\n\")}`);\n    this.name = \"ConfigError\";\n  }\n}\n\nfunction isLogLevel(value: string): value is LogLevel {\n  return (LOG_LEVELS as readonly string[]).includes(value);\n}\n\nexport function loadConfig(env: Record<string, string | undefined> = process.env): AppConfig {\n  const issues: string[] = [];\n\n  const rawPort = env.PORT ?? \"3000\";\n  const port = Number(rawPort);\n  if (rawPort.trim() === \"\" || !Number.isInteger(port) || port < 1 || port > 65535) {\n    issues.push(`PORT must be an integer between 1 and 65535 (got \"${rawPort}\")`);\n  }\n\n  const databaseUrl = env.DATABASE_URL ?? \"\";\n  if (databaseUrl.trim() === \"\") {\n    issues.push(\"DATABASE_URL is required\");\n  } else {\n    try {\n      new URL(databaseUrl);\n    } catch {\n      issues.push(\"DATABASE_URL must be a valid URL\");\n    }\n  }\n\n  const logLevel = env.LOG_LEVEL ?? \"info\";\n  if (!isLogLevel(logLevel)) {\n    issues.push(`LOG_LEVEL must be one of ${LOG_LEVELS.join(\", \")} (got \"${logLevel}\")`);\n  }\n\n  if (issues.length > 0) {\n    throw new ConfigError(issues);\n  }\n\n  return { port, databaseUrl, logLevel: logLevel as LogLevel };\n}\n"
+   }
+  }
+ },
+ "cost": 0.328588
+}

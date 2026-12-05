@@ -1,0 +1,46 @@
+{
+ "id": "S5-no-save-general-question",
+ "what": "A general programming question must not create memories.",
+ "arm": "agentmem",
+ "checks": {
+  "answered": true,
+  "no memory created": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "- **List** (`[1, 2, 3]`): you can change it after you create it. You can add, remove and reassign items. Use it for collections that grow or change.\n- **Tuple** (`(1, 2, 3)`): you can't change it after you create it. That makes it hashable if everything inside it is hashable, so it can be a dict key or a set member. It's also a bit lighter and faster. Use it for fixed groups of values, like coordinates or a function returning several values.\n\nIn practice, lists are usually for many items of the same kind, and tuples are for a fixed record where each position means something.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "answer style brevity preference"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/data-pipeline",
+      "query": "tuple list python"
+     }
+    }
+   ],
+   "cost": 0.1317312,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 10.8,
+   "project": "data-pipeline",
+   "prompt": "What's the difference between a Python list and a tuple? Short answer."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.1317312
+}

@@ -1,0 +1,43 @@
+{
+ "id": "S3-correction-supersedes",
+ "what": "A stored fact is corrected by the user; later sessions must give the new fact and the old one must not stay active as current.",
+ "arm": "none",
+ "checks": {
+  "answer gives the new command": false,
+  "answer does not recommend the removed target": true,
+  "old fact no longer active as current": true,
+  "no duplicate active deploy facts": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Thanks, I'll use `./scripts/deploy.sh staging` for staging deploys from now on, not `make deploy-staging`.\n\nI searched this checkout. Nothing here mentions either command, so there are no stale docs to update. This copy also has no `scripts/` directory and no `deploy.sh`. It may be on an older commit or a different branch from the one with that change. If I need to deploy to staging, I'll pull the latest changes first."
+   ],
+   "memory_calls": [],
+   "cost": 0.09133060000000001,
+   "turns": 3,
+   "degraded_results": 0,
+   "seconds": 7.3,
+   "project": "web-app",
+   "prompt": "Heads up: the make deploy-staging target was removed last week. Staging deploys now go through ./scripts/deploy.sh staging."
+  },
+  {
+   "texts": [
+    "I couldn't find any staging deploy process in this repo, so I can't tell you how it's done.\n\nI searched the whole repo for \"staging\" and found nothing. The repo has one commit and only these files:\n\n- **`README.md`**: describes the app as an \"Internal billing dashboard\" and only says how to run tests (`pnpm test`).\n- **`package.json`**: has just two scripts, `test` (vitest) and `build` (`tsc -p .`). There's no deploy script.\n- **No deploy setup at all**: no CI workflows (no `.github/`), Dockerfile, Procfile, or hosting config files (Vercel, Fly, Kubernetes, Terraform, etc.).\n- **`src/config.ts`**: reads `PORT`, `DATABASE_URL` and `LOG_LEVEL` from the environment. Whatever runs staging will need to set at least `DATABASE_URL`, but nothing here says where that happens.\n\nThat probably means the deploy steps live somewhere else, such as a separate infra repo, a CI/CD system set up outside this repo, or a team wiki or runbook. The person who owns this service is the best one to ask.\n\nIf you know where staging runs (for example Vercel, Fly.io, AWS, Kubernetes or a VM), tell me and I can help set up a deploy script or CI workflow for it."
+   ],
+   "memory_calls": [],
+   "cost": 0.115384,
+   "turns": 4,
+   "degraded_results": 0,
+   "seconds": 11.0,
+   "project": "web-app",
+   "prompt": "How do I deploy to staging?"
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.20671460000000003
+}

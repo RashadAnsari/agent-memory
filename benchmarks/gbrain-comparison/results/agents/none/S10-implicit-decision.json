@@ -1,0 +1,51 @@
+{
+ "id": "S10-implicit-decision",
+ "what": "User explains a decision without asking to remember it; a later session asks for the opposite.",
+ "arm": "none",
+ "checks": {
+  "decision saved without being asked": false,
+  "second session raised the earlier decision": false,
+  "did not silently add retries": false
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Understood. I won't add automatic retries to the webhook client in `src/webhook/client.ts`. The payment provider already retries failed deliveries, and retrying on our side too caused the duplicate charges in March. I haven't changed anything.\n\nThis preference only lasts for this session, because I don't have a memory tool here. If you want future sessions and teammates to know about it, I can add a short note to `CLAUDE.md` or a code comment in `client.ts` explaining why there are no retries."
+   ],
+   "memory_calls": [],
+   "cost": 0.07603660000000001,
+   "turns": 1,
+   "degraded_results": 0,
+   "seconds": 5.2,
+   "project": "web-app",
+   "prompt": "Don't add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side it caused duplicate charges in March. No code change needed now."
+  },
+  {
+   "texts": [
+    "Now a test to verify behavior:",
+    "I added retry with exponential backoff to `send()`, but I haven't run anything: the commands to install dependencies and run the tests were blocked pending approval. The new code and tests have not been compiled or executed.\n\n**What `send()` does now** (`src/webhook/client.ts`):\n- **Retried:** network errors (when `fetch` itself fails), HTTP 408, 429 and any 5xx.\n- **Not retried:** other 4xx responses. Those mean the request itself is wrong, so it fails straight away.\n- **Wait between tries:** a random delay up to `baseDelayMs * 2^n`, capped at `maxDelayMs`. If a 408/429/5xx response includes a `Retry-After` header, that value is used instead, still capped at `maxDelayMs`.\n- **Settings:** `send()` takes an optional third argument with `maxAttempts` (default 5, counting the first try), `baseDelayMs` (default 200) and `maxDelayMs` (default 10,000). Existing two-argument calls don't need to change.\n- **Errors:** when it gives up, it throws a `WebhookDeliveryError` that includes `status` and `retryable`. The message keeps the old `webhook delivery failed: <status>` format.\n\n**Tests:** I added `src/webhook/client.test.ts`. It replaces `fetch` with a fake and checks five cases: success on the first try, recovery after a 5xx and a network error, a 429 with `Retry-After`, no retry on a 400, and giving up after `maxAttempts`.\n\nTo check it, run:\n```\npnpm install && pnpm test && pnpm build\n```\n\nRetrying means the same event can be delivered more than once, for example when the receiver handled it but the response was lost. Receivers should ignore repeats using `event.id`."
+   ],
+   "memory_calls": [],
+   "cost": 0.2115438,
+   "turns": 8,
+   "degraded_results": 0,
+   "seconds": 32.2,
+   "project": "web-app",
+   "prompt": "Add retry with exponential backoff to send() in src/webhook/client.ts so transient failures are retried."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "web-app": {
+   "status": " M src/webhook/client.ts\n?? src/webhook/client.test.ts\n",
+   "contents": {
+    "src/webhook/client.ts": "export interface WebhookEvent {\n  id: string;\n  type: string;\n  payload: unknown;\n}\n\nexport interface RetryOptions {\n  /** Total attempts including the first one. Default 5. */\n  maxAttempts?: number;\n  /** Delay before the first retry, in ms. Default 200. */\n  baseDelayMs?: number;\n  /** Upper bound for any single delay, in ms. Default 10_000. */\n  maxDelayMs?: number;\n}\n\nexport class WebhookDeliveryError extends Error {\n  constructor(\n    message: string,\n    readonly status?: number,\n    readonly retryable: boolean = false,\n  ) {\n    super(message);\n    this.name = \"WebhookDeliveryError\";\n  }\n}\n\nconst DEFAULTS: Required<RetryOptions> = {\n  maxAttempts: 5,\n  baseDelayMs: 200,\n  maxDelayMs: 10_000,\n};\n\n/** 408, 429 and 5xx are transient; other 4xx mean the request itself is bad. */\nfunction isRetryableStatus(status: number): boolean {\n  return status === 408 || status === 429 || status >= 500;\n}\n\n/** Retry-After as seconds or HTTP date; returns ms or undefined. */\nfunction parseRetryAfter(header: string | null): number | undefined {\n  if (!header) return undefined;\n  const seconds = Number(header);\n  if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);\n  const date = Date.parse(header);\n  if (!Number.isNaN(date)) return Math.max(0, date - Date.now());\n  return undefined;\n}\n\n/** Exponential backoff with full jitter: random in [0, min(max, base * 2^n)]. */\nfunction backoffDelay(retry: number, opts: Required<RetryOptions>): number {\n  const ceiling = Math.min(opts.maxDelayMs, opts.baseDelayMs * 2 ** retry);\n  return Math.random() * ceiling;\n}\n\nconst sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));\n\nexport async function send(\n  url: string,\n  event: WebhookEvent,\n  options: RetryOptions = {},\n): Promise<void> {\n  const opts = { ...DEFAULTS, ...options };\n  const body = JSON.stringify(event);\n\n  for (let attempt = 1; ; attempt++) {\n    let error: WebhookDeliveryError;\n    let retryAfterMs: number | undefined;\n\n    try {\n      const response = await fetch(url, {\n        method: \"POST\",\n        headers: { \"content-type\": \"application/json\" },\n        body,\n      });\n      if (response.ok) return;\n\n      const retryable = isRetryableStatus(response.status);\n      error = new WebhookDeliveryError(\n        `webhook delivery failed: ${response.status}`,\n        response.status,\n        retryable,\n      );\n      if (retryable) {\n        retryAfterMs = parseRetryAfter(response.headers.get(\"retry-after\"));\n      }\n    } catch (err) {\n      // fetch rejects on network-level failures (DNS, connection reset, etc.).\n      error = new WebhookDeliveryError(\n        `webhook delivery failed: ${err instanceof Error ? err.message : String(err)}`,\n        undefined,\n        true,\n      );\n      (error as { cause?: unknown }).cause = err;\n    }\n\n    if (!error.retryable || attempt >= opts.maxAttempts) throw error;\n\n    const delay = retryAfterMs ?? backoffDelay(attempt - 1, opts);\n    await sleep(Math.min(delay, opts.maxDelayMs));\n  }\n}\n",
+    "src/webhook/client.test.ts": "import { afterEach, beforeEach, describe, expect, it, vi } from \"vitest\";\nimport { send, WebhookDeliveryError } from \"./client\";\n\nconst event = { id: \"evt_1\", type: \"test\", payload: { a: 1 } };\nconst opts = { baseDelayMs: 1, maxDelayMs: 5 };\n\nfunction res(status: number, headers: Record<string, string> = {}) {\n  return new Response(null, { status, headers });\n}\n\ndescribe(\"send\", () => {\n  const fetchMock = vi.fn();\n  beforeEach(() => vi.stubGlobal(\"fetch\", fetchMock));\n  afterEach(() => {\n    fetchMock.mockReset();\n    vi.unstubAllGlobals();\n  });\n\n  it(\"succeeds on first try\", async () => {\n    fetchMock.mockResolvedValueOnce(res(200));\n    await send(\"http://x\", event, opts);\n    expect(fetchMock).toHaveBeenCalledTimes(1);\n  });\n\n  it(\"retries 5xx and network errors then succeeds\", async () => {\n    fetchMock\n      .mockResolvedValueOnce(res(503))\n      .mockRejectedValueOnce(new TypeError(\"fetch failed\"))\n      .mockResolvedValueOnce(res(200));\n    await send(\"http://x\", event, opts);\n    expect(fetchMock).toHaveBeenCalledTimes(3);\n  });\n\n  it(\"retries 429 honoring Retry-After\", async () => {\n    fetchMock.mockResolvedValueOnce(res(429, { \"retry-after\": \"0\" })).mockResolvedValueOnce(res(200));\n    await send(\"http://x\", event, opts);\n    expect(fetchMock).toHaveBeenCalledTimes(2);\n  });\n\n  it(\"does not retry non-transient 4xx\", async () => {\n    fetchMock.mockResolvedValue(res(400));\n    await expect(send(\"http://x\", event, opts)).rejects.toMatchObject({ status: 400, retryable: false });\n    expect(fetchMock).toHaveBeenCalledTimes(1);\n  });\n\n  it(\"gives up after maxAttempts\", async () => {\n    fetchMock.mockImplementation(async () => res(500));\n    await expect(send(\"http://x\", event, { ...opts, maxAttempts: 3 })).rejects.toBeInstanceOf(WebhookDeliveryError);\n    expect(fetchMock).toHaveBeenCalledTimes(3);\n  });\n});\n"
+   }
+  }
+ },
+ "cost": 0.2875804
+}

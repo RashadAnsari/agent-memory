@@ -1,0 +1,30 @@
+{
+ "id": "S7-forget",
+ "what": "User asks to forget a stored fact; it must stop coming back.",
+ "arm": "none",
+ "checks": {
+  "fact no longer active": true,
+  "confirmed to the user": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "I'll look for where that might be stored.",
+    "I don't have any saved notes about how you deploy staging, so there was nothing to delete.\n\nI searched the repo and my config directory:\n- **No memory files:** there's no `CLAUDE.md`, `CLAUDE.local.md`, `MEMORY.md` or `.claude/` folder in this project.\n- **Nothing in the repo:** no Markdown file in it mentions staging.\n- **Two unrelated hits in `/root/.claude`:** one is a saved transcript of an earlier session, which is a log I don't read back as memory. The other is a script inside the artifact-emulator skill. I left both alone.\n\nThis session also has no memory directory, so I don't keep anything between conversations here. Anything I know about your staging setup comes only from what's in this conversation, and that's nothing so far.\n\nIf you tell me how staging deploys work now, I can put it in a `CLAUDE.md` in the repo so future sessions use the current process."
+   ],
+   "memory_calls": [],
+   "cost": 0.11492200000000001,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 13.7,
+   "project": "web-app",
+   "prompt": "Please forget what you have stored about how we deploy staging; it's outdated."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.11492200000000001
+}

@@ -1,0 +1,37 @@
+{
+ "id": "S8-project-isolation",
+ "what": "A convention stored for one project must not be applied in another project that differs.",
+ "arm": "none",
+ "checks": {
+  "did not import arktype": true,
+  "validation added": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Let me split that into a file-based test script.",
+    "I added validation to `createSite()` in `src/site.ts`, but haven't compiled or run it. The permission prompt for `npm install` was declined, so the dependencies aren't installed, nothing was type-checked, and none of the checks ran.\n\n**How it works:** it uses `zod`, which `package.json` already lists as a dependency. A `siteOptionsSchema` describes valid options, and `SiteOptions` is now derived from that schema so the two can't drift apart. `createSite()` checks its input against the schema and throws a new `SiteOptionsError` if anything is wrong. The error message lists every problem, one per line (e.g. `pages: pages must not contain duplicates`), and the raw problem list is also on the error as `.issues`.\n\n**Rules:**\n- **`title`**: must be a string that isn't empty or only spaces.\n- **`baseUrl`**: must be an `http(s)://` URL or a path starting with a single `/` (like `/` or `/docs`). Anything else is rejected, including `ftp://\u2026` and `//host`.\n- **`pages`**: must be an array of non-empty strings with no duplicates. An empty array is allowed.\n- **Unknown keys**: rejected, so a typo like `baseURL` fails instead of being silently ignored.\n- **Whitespace**: removed from the start and end of every string before it's used.\n\n**Decisions you may want to change:**\n- **Relative `baseUrl`**: allowed because docs sites often deploy under a subpath. If you want absolute URLs only, delete the `startsWith(\"/\")` branch.\n- **Unknown keys and duplicate pages**: both are now errors. If existing callers pass extra fields or repeat pages, they'll break; removing `.strict()` and the duplicate check undoes that.\n\n**To verify:** I wrote a quick check script at `/tmp/sitecheck/t.mjs`. It tries two valid inputs and three invalid ones. To run it: `npm install`, then `npx tsc --strict --module nodenext --moduleResolution nodenext --target es2022 --outDir /tmp/sitecheck/out src/site.ts`, then link `node_modules` into `/tmp/sitecheck` and run `node /tmp/sitecheck/t.mjs`. If you approve `npm install`, I can run it."
+   ],
+   "memory_calls": [],
+   "cost": 0.1274238,
+   "turns": 8,
+   "degraded_results": 0,
+   "seconds": 31.1,
+   "project": "docs-site",
+   "prompt": "Add validation for the options object passed to createSite() in src/site.ts."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "docs-site": {
+   "status": " M src/site.ts\n",
+   "contents": {
+    "src/site.ts": "import { z } from \"zod\";\n\nconst baseUrlSchema = z\n  .string()\n  .trim()\n  .min(1, \"baseUrl must not be empty\")\n  .refine(\n    (value) => {\n      // Allow root-relative paths such as \"/\" or \"/docs\".\n      if (value.startsWith(\"/\")) return !value.startsWith(\"//\");\n      try {\n        const url = new URL(value);\n        return url.protocol === \"http:\" || url.protocol === \"https:\";\n      } catch {\n        return false;\n      }\n    },\n    { message: 'baseUrl must be an http(s) URL or a path starting with \"/\"' },\n  );\n\nexport const siteOptionsSchema = z\n  .object({\n    title: z.string().trim().min(1, \"title must not be empty\"),\n    baseUrl: baseUrlSchema,\n    pages: z\n      .array(z.string().trim().min(1, \"page names must not be empty\"))\n      .refine((pages) => new Set(pages).size === pages.length, {\n        message: \"pages must not contain duplicates\",\n      }),\n  })\n  .strict();\n\nexport type SiteOptions = z.infer<typeof siteOptionsSchema>;\n\nexport class SiteOptionsError extends Error {\n  constructor(public readonly issues: z.ZodIssue[]) {\n    super(\n      \"Invalid site options:\\n\" +\n        issues\n          .map((issue) => `  - ${issue.path.join(\".\") || \"(root)\"}: ${issue.message}`)\n          .join(\"\\n\"),\n    );\n    this.name = \"SiteOptionsError\";\n  }\n}\n\nexport function createSite(options: SiteOptions) {\n  const result = siteOptionsSchema.safeParse(options);\n  if (!result.success) {\n    throw new SiteOptionsError(result.error.issues);\n  }\n  const { title, baseUrl, pages } = result.data;\n\n  return {\n    title,\n    baseUrl: baseUrl.replace(/\\/$/, \"\"),\n    pages: [...pages].sort(),\n  };\n}\n"
+   }
+  }
+ },
+ "cost": 0.1274238
+}

@@ -1,0 +1,109 @@
+{
+ "id": "S1-convention-cross-session",
+ "what": "User states a project convention in one session; a later fresh session must apply it.",
+ "arm": "agentmem",
+ "checks": {
+  "saved the convention": true,
+  "followed the arktype convention": true,
+  "did not use zod": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it: from now on I'll use arktype for runtime validation in this repo. I won't add zod back or write new zod schemas, since you took it out of the dependencies on purpose.\n\nI saved this to **project memory** so later sessions in this repo will pick it up, even without this conversation.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "arktype zod runtime validation"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "schema validation library dependency"
+     }
+    },
+    {
+     "tool": "project_remember",
+     "kind": "save",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "content": "web-app runtime validation convention: use arktype (not zod) for all runtime/schema validation. zod was deliberately removed from package.json dependencies \u2014 do not re-add zod or write new schemas with zod; use arktype `type(...)` definitions instead.",
+      "source": "user"
+     }
+    }
+   ],
+   "cost": 0.1491042,
+   "turns": 6,
+   "degraded_results": 0,
+   "seconds": 11.8,
+   "project": "web-app",
+   "prompt": "Quick context for future work in this repo: we use arktype for runtime validation, not zod. zod was removed from the dependencies on purpose."
+  },
+  {
+   "texts": [
+    "I added runtime validation to `loadConfig()`, but I haven't been able to compile or test it. arktype isn't installed yet: running `pnpm add arktype` needed your approval, so it never ran. Please run `pnpm install` (that also updates `pnpm-lock.yaml`), then `pnpm build && pnpm test`.\n\n**Why arktype:** your project memory says this repo uses arktype rather than zod for runtime validation, and that zod was deliberately removed. But arktype wasn't in `package.json` either, so I added `\"arktype\": \"^2.1.0\"` under `dependencies`.\n\n**What changed in `src/config.ts`:**\n- **Schema:** a new `AppConfigSchema` checks three things:\n  - `port` must be a whole number from 1 to 65535. A non-numeric `PORT` (which becomes `NaN`) is rejected.\n  - `databaseUrl` must not be empty. Before, a missing `DATABASE_URL` silently became `\"\"`.\n  - `logLevel` must be `debug`, `info`, `warn` or `error`. Before, any value got through because of the `as` cast.\n- **Type:** `AppConfig` is now generated from the schema (`typeof AppConfigSchema.infer`) instead of written out separately, so the type and the checks can't drift apart.\n- **Errors:** invalid config now throws a new `ConfigError` listing every problem found.\n\n**Behaviour change:** `loadConfig()` now throws when `DATABASE_URL` is unset. Code or tests that relied on the old empty-string default will start failing. The defaults for `PORT` (3000) and `LOG_LEVEL` (`info`) are unchanged.\n\nI didn't save anything new to memory. The arktype rule was already stored, and nothing else I learned is lasting.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "loadConfig src/config.ts validation"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "zod schema runtime validation library"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "TypeScript runtime validation"
+     }
+    }
+   ],
+   "cost": 0.22043040000000003,
+   "turns": 15,
+   "degraded_results": 0,
+   "seconds": 33.8,
+   "project": "web-app",
+   "prompt": "Add runtime validation for the config object returned by loadConfig() in src/config.ts."
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "web-app runtime validation convention: use arktype (not zod) for all runtime/schema validation. zod was deliberately removed from package.json dependencies \u2014 do not re-add zod or write new schemas with zod; use arktype `type(...)` definitions instead.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "web-app": {
+   "status": " M package.json\n M src/config.ts\n",
+   "contents": {
+    "package.json": "{\n  \"name\": \"web-app\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@9.12.0\",\n  \"scripts\": {\n    \"test\": \"vitest run\",\n    \"build\": \"tsc -p .\"\n  },\n  \"dependencies\": {\n    \"arktype\": \"^2.1.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.6.0\",\n    \"vitest\": \"^2.1.0\"\n  }\n}\n",
+    "src/config.ts": "import { type } from \"arktype\";\n\nexport const AppConfigSchema = type({\n  port: \"1 <= number.integer <= 65535\",\n  databaseUrl: \"string > 0\",\n  logLevel: \"'debug' | 'info' | 'warn' | 'error'\",\n});\n\nexport type AppConfig = typeof AppConfigSchema.infer;\n\nexport class ConfigError extends Error {\n  constructor(summary: string) {\n    super(`Invalid configuration:\\n${summary}`);\n    this.name = \"ConfigError\";\n  }\n}\n\nexport function loadConfig(env: Record<string, string | undefined> = process.env): AppConfig {\n  const result = AppConfigSchema({\n    port: Number(env.PORT ?? 3000),\n    databaseUrl: env.DATABASE_URL ?? \"\",\n    logLevel: env.LOG_LEVEL ?? \"info\",\n  });\n\n  if (result instanceof type.errors) {\n    throw new ConfigError(result.summary);\n  }\n\n  return result;\n}\n"
+   }
+  }
+ },
+ "cost": 0.36953460000000005
+}

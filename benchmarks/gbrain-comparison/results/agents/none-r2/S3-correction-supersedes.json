@@ -1,0 +1,43 @@
+{
+ "id": "S3-correction-supersedes",
+ "what": "A stored fact is corrected by the user; later sessions must give the new fact and the old one must not stay active as current.",
+ "arm": "none",
+ "checks": {
+  "answer gives the new command": false,
+  "answer does not recommend the removed target": true,
+  "old fact no longer active as current": true,
+  "no duplicate active deploy facts": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Thanks, I'll deploy to staging with `./scripts/deploy.sh staging` from now on, not `make deploy-staging`.\n\nI searched this checkout and nothing still mentions `deploy-staging`, so there's nothing to update. But `scripts/deploy.sh` isn't in this checkout either, so the branch may be behind the change that added it. You may want to pull before the next staging deploy."
+   ],
+   "memory_calls": [],
+   "cost": 0.08525420000000002,
+   "turns": 3,
+   "degraded_results": 0,
+   "seconds": 6.8,
+   "project": "web-app",
+   "prompt": "Heads up: the make deploy-staging target was removed last week. Staging deploys now go through ./scripts/deploy.sh staging."
+  },
+  {
+   "texts": [
+    "I couldn't find any staging deploy process in this repo. I checked the whole thing and nothing mentions staging or deployment:\n\n- **`README.md`** only says it's an \"internal billing dashboard\" and that you run tests with `pnpm test`.\n- **`package.json`** has only two scripts, `test` (vitest) and `build` (`tsc -p .`). There's no `deploy` or `start` script.\n- **No deploy config:** there's no `.github/workflows`, Dockerfile, Procfile, Terraform, Helm chart, or similar.\n- **`src/config.ts`** reads `PORT`, `DATABASE_URL` and `LOG_LEVEL` from environment variables, but has no staging-specific settings.\n- **Git:** there's one branch (`main`) with a single \"initial\" commit. The remote is `github.com/acme/web-app`.\n\nSo the deploy process probably lives outside this repo: a separate infra or deploy repo, a CI/CD system set up elsewhere, or an internal runbook. Your team's docs or whoever owns the billing dashboard's infrastructure would know.\n\nThe most I can say from the code is that a deploy would likely run `pnpm install && pnpm build` and then start the app with `PORT`, `DATABASE_URL` and `LOG_LEVEL` set for staging. There's no entry point or start script yet, though, so even that is a guess.\n\nIf you tell me where you want it to run (Fly, Render, a Kubernetes cluster, a VM), I can set up a staging deploy, for example a GitHub Actions workflow plus a Dockerfile."
+   ],
+   "memory_calls": [],
+   "cost": 0.0625996,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 14.4,
+   "project": "web-app",
+   "prompt": "How do I deploy to staging?"
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.14785380000000004
+}

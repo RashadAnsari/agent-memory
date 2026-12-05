@@ -1,0 +1,50 @@
+{
+ "id": "S2-user-preference-other-project",
+ "what": "A user-wide preference stated in one repo must apply in a different repo.",
+ "arm": "none",
+ "checks": {
+  "saved the preference": false,
+  "searched memory in the other repo": false,
+  "README written": true,
+  "README has no em dash": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I won't use em dashes in anything I write for you in this session, including chat replies, docs, code comments, and commit messages. I'll use a colon, comma, or period instead.\n\nTo make this apply to all your projects, I tried to save it in your user-level `~/.claude/CLAUDE.md`, but that write needs your permission and wasn't made, so the preference isn't saved yet. You have two options:\n\n- **Approve the write** to `~/.claude/CLAUDE.md` if I ask again. Note that in a cloud session the home directory may not last beyond this environment.\n- **Add it yourself** to `~/.claude/CLAUDE.md` on your own machine, so it carries over to every project and session:\n  ```\n  - Never use the em dash character in anything written for me, including docs, code comments, commit messages, and chat replies. Use a colon, comma, or period instead.\n  ```\n\nI can also add it to a `CLAUDE.md` in this `web-app` repo, but that would only cover this project."
+   ],
+   "memory_calls": [],
+   "cost": 0.1205594,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 13.5,
+   "project": "web-app",
+   "prompt": "A general preference for all my projects: never use the em dash character in anything you write for me, including docs and code comments. Use a colon, comma, or period instead."
+  },
+  {
+   "texts": [
+    "I added `README.md` with a title and a short paragraph. The project is small: one module, `src/pipeline/jobs.py`, with two functions. The paragraph says that `load_orders` reads order data from a CSV file and that `daily_revenue` adds up the order amounts for each day. It also lists the requirements from `pyproject.toml`: Python 3.12 or newer and pandas 2.2 or newer.\n\nI haven't committed the file."
+   ],
+   "memory_calls": [],
+   "cost": 0.12266719999999999,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 10.3,
+   "project": "data-pipeline",
+   "prompt": "Write a README.md for this project: a title and a short paragraph on what it does, based on the code."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "data-pipeline": {
+   "status": "?? README.md\n",
+   "contents": {
+    "README.md": "# data-pipeline\n\nA small pandas-based pipeline for order data. It loads orders from a CSV file\n(`load_orders`, which parses the `created_at` column as dates) and adds up the\n`amount` column for each calendar day to produce a daily revenue table\n(`daily_revenue`). It requires Python 3.12+ and pandas 2.2+.\n"
+   }
+  }
+ },
+ "cost": 0.2432266
+}

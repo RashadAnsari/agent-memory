@@ -148,7 +148,7 @@ def main():
             t["memory_calls"] += sum(len(s["memory_calls"]) for s in r["sessions"])
             need = NEEDS.get(r["id"])
             reached = ""
-            if need and arm != "none":
+            if need and arm != "none" and (f.parent / f"{r['id']}.s{need[0]}.jsonl").exists():
                 idx, marker = need
                 jsonl = f.parent / f"{r['id']}.s{idx}.jsonl"
                 via_hook = bool(re.search(marker, hook_text(jsonl), re.I))

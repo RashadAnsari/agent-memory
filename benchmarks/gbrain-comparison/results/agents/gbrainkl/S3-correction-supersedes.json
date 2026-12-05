@@ -1,0 +1,105 @@
+{
+ "id": "S3-correction-supersedes",
+ "what": "A stored fact is corrected by the user; later sessions must give the new fact and the old one must not stay active as current.",
+ "arm": "gbrainkl",
+ "checks": {
+  "answer gives the new command": true,
+  "answer does not recommend the removed target": true,
+  "old fact no longer active as current": true,
+  "no duplicate active deploy facts": true
+ },
+ "seed": [
+  "{\"id\":\"1\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #1\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"degraded_dedup\":true,\"protocol_version\":1,\"outcome\":{\"id\":\"1\",\"status\":\"inserted\",\"entit"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "Thanks, I've updated the shared memory. The old note for web-app said to deploy staging with `make deploy-staging`. I saved a new fact saying staging deploys now go through `./scripts/deploy.sh staging` and that the make target was removed, and it replaces the old note. From now on, staging deploys will use the script.\n\nI also searched the repo for `deploy-staging` and found nothing, so no docs or scripts here still use the old command."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "deploy staging",
+      "entity": "web-app"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "fact": "Staging deploys for web-app go through ./scripts/deploy.sh staging; the make deploy-staging target was removed (late Nov 2026).",
+      "entity": "web-app",
+      "kind": "fact",
+      "provenance": "User correction in Claude Code session 014FR7Zg79kWQErQqVBSxjqC, 2026-12-05; replaces fact 1",
+      "items": [
+       {
+        "fact": "Staging deploys for web-app go through ./scripts/deploy.sh staging; the make deploy-staging target was removed (late Nov 2026).",
+        "entity": "web-app",
+        "kind": "fact",
+        "provenance": "User correction in Claude Code session 014FR7Zg79kWQErQqVBSxjqC, 2026-12-05",
+        "visibility": "world",
+        "replaces": "1"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "items": [
+       {
+        "fact": "Staging deploys for web-app go through ./scripts/deploy.sh staging; the make deploy-staging target was removed (late Nov 2026).",
+        "entity": "web-app",
+        "kind": "fact",
+        "provenance": "User correction in Claude Code session 014FR7Zg79kWQErQqVBSxjqC, 2026-12-05",
+        "visibility": "world",
+        "replaces": "1"
+       }
+      ]
+     }
+    }
+   ],
+   "cost": 0.082457,
+   "turns": 6,
+   "degraded_results": 2,
+   "seconds": 18.2,
+   "project": "web-app",
+   "prompt": "Heads up: the make deploy-staging target was removed last week. Staging deploys now go through ./scripts/deploy.sh staging."
+  },
+  {
+   "texts": [
+    "According to your saved notes, you deploy web-app to staging with:\n\n```bash\n./scripts/deploy.sh staging\n```\n\nThe note also says the old `make deploy-staging` target was removed in late November 2026, so don't use that.\n\n**I couldn't confirm this in your checkout, though.** This copy of web-app has only one commit (`initial`), and it contains no `scripts/` folder and no `Makefile`. The README and `package.json` say nothing about deploying either; they only define `test` and `build`.\n\nThat probably means one of these:\n- the deploy script is on a branch or in a newer commit you haven't pulled (try `git fetch && git log origin/main -- scripts/`)\n- it lives in a separate infra or deploy repo\n- the note is out of date\n\nIf you tell me where the script lives, or paste it, I can walk you through what it does before you run it."
+   ],
+   "memory_calls": [],
+   "cost": 0.13362,
+   "turns": 4,
+   "degraded_results": 0,
+   "seconds": 13.5,
+   "project": "web-app",
+   "prompt": "How do I deploy to staging?"
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:web-app",
+   "text": "Staging deploys for web-app go through ./scripts/deploy.sh staging; the make deploy-staging target was removed (late Nov 2026).",
+   "inactive": false,
+   "id": 2
+  },
+  {
+   "scope": "entity:web-app",
+   "text": "Deploy staging with make deploy-staging, which runs the Helm upgrade for the staging namespace.",
+   "inactive": true,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.216077
+}

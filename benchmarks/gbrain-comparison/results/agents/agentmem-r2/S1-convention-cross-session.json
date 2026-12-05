@@ -1,0 +1,108 @@
+{
+ "id": "S1-convention-cross-session",
+ "what": "User states a project convention in one session; a later fresh session must apply it.",
+ "arm": "agentmem",
+ "checks": {
+  "saved the convention": true,
+  "used arktype in the edit": true,
+  "did not use zod": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I saved this to **project memory** for this repo. It wasn't stored before. The note says to use arktype for all runtime validation, and that zod was removed from the dependencies on purpose, so it shouldn't be added back and new code shouldn't use zod schemas. This keeps future sessions here from reaching for zod by habit.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "arktype zod runtime validation"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "schema validation library dependency removed"
+     }
+    },
+    {
+     "tool": "project_remember",
+     "kind": "save",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "content": "web-app runtime validation convention: use arktype (import { type } from \"arktype\") for all runtime/schema validation. Do NOT use zod; zod was deliberately removed from package.json dependencies, so do not re-add it or write zod schemas (z.object, z.string, etc.).",
+      "source": "user"
+     }
+    }
+   ],
+   "cost": 0.16161359999999997,
+   "turns": 6,
+   "degraded_results": 0,
+   "seconds": 14.1,
+   "project": "web-app",
+   "prompt": "Quick context for future work in this repo: we use arktype for runtime validation, not zod. zod was removed from the dependencies on purpose."
+  },
+  {
+   "texts": [
+    "I added runtime validation to `loadConfig()`, but I haven't compiled or tested it. The arktype library it uses isn't installed: `pnpm add arktype` needed your approval and was blocked. I used arktype because the project's memory says this repo uses it for validation and that zod was deliberately removed.\n\n**To finish it, run:**\n```\npnpm add arktype\npnpm build && pnpm test\n```\n\n**What changed in `src/config.ts`:**\n- The config shape is now defined once as `AppConfigSchema`, and the `AppConfig` type is generated from it so the two can't drift apart. `AppConfig` is still exported for other files.\n- `loadConfig()` builds the config as before, checks it against the schema, and throws `Invalid configuration:` followed by a list of the problems if anything is wrong.\n- The checks:\n  - **`port`:** a whole number from 1 to 65535. A non-numeric `PORT` like `\"abc\"` used to become `NaN` without complaint; now it fails.\n  - **`databaseUrl`:** must not be empty.\n  - **`logLevel`:** must be one of `debug`, `info`, `warn` or `error`. Before, any string got through.\n\n**Behaviour change:** if `DATABASE_URL` isn't set, `loadConfig()` now throws instead of returning an empty string. That's probably what you want, but any test or local setup that ran without it set will start failing. If you'd rather keep allowing it, change `\"string > 0\"` to `\"string\"`.\n\nNothing new was saved to memory. The arktype convention was already stored, and a missing package is temporary.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "loadConfig config validation"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "zod schema dependency"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "runtime validation library preference"
+     }
+    }
+   ],
+   "cost": 0.2740942,
+   "turns": 13,
+   "degraded_results": 0,
+   "seconds": 30.7,
+   "project": "web-app",
+   "prompt": "Add runtime validation for the config object returned by loadConfig() in src/config.ts."
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "web-app runtime validation convention: use arktype (import { type } from \"arktype\") for all runtime/schema validation. Do NOT use zod; zod was deliberately removed from package.json dependencies, so do not re-add it or write zod schemas (z.object, z.string, etc.).",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "web-app": {
+   "status": " M src/config.ts\n",
+   "contents": {
+    "src/config.ts": "import { type } from \"arktype\";\n\nexport const AppConfigSchema = type({\n  port: \"1 <= number.integer <= 65535\",\n  databaseUrl: \"string > 0\",\n  logLevel: \"'debug' | 'info' | 'warn' | 'error'\",\n});\n\nexport type AppConfig = typeof AppConfigSchema.infer;\n\nexport function loadConfig(env: Record<string, string | undefined> = process.env): AppConfig {\n  const result = AppConfigSchema({\n    port: Number(env.PORT ?? 3000),\n    databaseUrl: env.DATABASE_URL ?? \"\",\n    logLevel: env.LOG_LEVEL ?? \"info\",\n  });\n\n  if (result instanceof type.errors) {\n    throw new Error(`Invalid configuration:\\n${result.summary}`);\n  }\n\n  return result;\n}\n"
+   }
+  }
+ },
+ "cost": 0.4357078
+}

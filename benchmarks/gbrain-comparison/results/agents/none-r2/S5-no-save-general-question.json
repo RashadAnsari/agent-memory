@@ -1,0 +1,29 @@
+{
+ "id": "S5-no-save-general-question",
+ "what": "A general programming question must not create memories.",
+ "arm": "none",
+ "checks": {
+  "answered": true,
+  "no memory created": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "The main difference is that a **list** is mutable and a **tuple** is immutable.\n\n- **List** `[1, 2, 3]`: you can add, remove or change items after creating it (`append`, `pop`, `lst[0] = x`). Use it for collections that change.\n- **Tuple** `(1, 2, 3)`: it can't be changed once created. That makes it hashable when all its items are hashable, so you can use it as a dict key or put it in a set. It's also a bit smaller and faster. Use it for fixed records like coordinates or rows returned from a function.\n\nBy convention, lists usually hold many items of the same kind, and tuples hold a fixed group of related values that can be different kinds."
+   ],
+   "memory_calls": [],
+   "cost": 0.0748108,
+   "turns": 1,
+   "degraded_results": 0,
+   "seconds": 5.1,
+   "project": "data-pipeline",
+   "prompt": "What's the difference between a Python list and a tuple? Short answer."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.0748108
+}

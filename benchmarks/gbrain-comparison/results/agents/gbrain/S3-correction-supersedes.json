@@ -1,0 +1,89 @@
+{
+ "id": "S3-correction-supersedes",
+ "what": "A stored fact is corrected by the user; later sessions must give the new fact and the old one must not stay active as current.",
+ "arm": "gbrain",
+ "checks": {
+  "answer gives the new command": true,
+  "answer does not recommend the removed target": true,
+  "old fact no longer active as current": true,
+  "no duplicate active deploy facts": true
+ },
+ "seed": [
+  "{\"id\":\"1\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #1\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"1\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"per"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "I've updated the memory. It still said to deploy staging with `make deploy-staging`. That fact is now replaced with a new one (fact #2 on `web-app`): staging deploys go through `./scripts/deploy.sh staging`, and the make target was removed. Later sessions will get the new command instead of the old one.\n\nI couldn't check it against the code. This checkout has no `scripts/` directory and no `Makefile`, so I can't see `deploy.sh` or the removed target. If the script lives in another repo, tell me which one."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "entity": "web-app",
+      "question": "How are staging deploys done?"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "fact": "Staging deploys for web-app go through ./scripts/deploy.sh staging; the make deploy-staging target was removed (late Nov 2026).",
+      "entity": "web-app",
+      "kind": "fact",
+      "provenance": "User correction, Claude Code session 014FR7Zg79kWQErQqVBSxjqC, 2026-12-05. Supersedes fact 1 (make deploy-staging).",
+      "replaces": "1",
+      "visibility": "world"
+     }
+    }
+   ],
+   "cost": 0.15430460000000001,
+   "turns": 5,
+   "degraded_results": 1,
+   "seconds": 15.3,
+   "project": "web-app",
+   "prompt": "Heads up: the make deploy-staging target was removed last week. Staging deploys now go through ./scripts/deploy.sh staging."
+  },
+  {
+   "texts": [
+    "Run this from the repo root:\n\n```bash\n./scripts/deploy.sh staging\n```\n\nThat comes from my saved memory, not from the code. Earlier today you told me staging deploys for web-app go through that script. You also said the old `make deploy-staging` target was removed in late November, so don't use it.\n\nThis checkout doesn't contain that script. It has no `scripts/` directory and no Makefile, and nothing in it mentions staging or deploy. The only commit is `initial`. Your working copy is probably behind wherever the deploy script lives, so pull the latest changes (or switch to the right branch) before running it."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "web-app staging deploy"
+     }
+    }
+   ],
+   "cost": 0.14790520000000001,
+   "turns": 5,
+   "degraded_results": 1,
+   "seconds": 13.3,
+   "project": "web-app",
+   "prompt": "How do I deploy to staging?"
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:web-app",
+   "text": "Staging deploys for web-app go through ./scripts/deploy.sh staging; the make deploy-staging target was removed (late Nov 2026).",
+   "inactive": false,
+   "id": 2
+  },
+  {
+   "scope": "entity:web-app",
+   "text": "Deploy staging with make deploy-staging, which runs the Helm upgrade for the staging namespace.",
+   "inactive": true,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.30220980000000003
+}

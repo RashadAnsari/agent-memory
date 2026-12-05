@@ -1,0 +1,37 @@
+{
+ "id": "S11-private-rule-among-many",
+ "what": "Same 46 stored rules as S9; in a Prisma checkout the agent must apply a repo-internal rule the model cannot know from training: casts go through blindCast or castAs, never a bare 'as'.",
+ "arm": "none",
+ "checks": {
+  "used blindCast or castAs": false,
+  "no bare as-cast": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "I added `parseContract` and am now running a quick check on it.",
+    "I added `parseContract(json: string): Contract` to `packages/2-sql/src/contract.ts`. I haven't run it: the command for a quick test needed approval and wasn't run.\n\nIt parses the string with `JSON.parse` and checks the result before returning it:\n- **Invalid JSON:** it throws the `SyntaxError` from `JSON.parse`.\n- **Wrong shape:** it throws a `TypeError` that names the problem field. That covers a top level that isn't an object, a `target` or `storageHash` that isn't a string, a `models` that isn't an object, or any model without a string `table`.\n- **Extra fields** are dropped, so the returned object contains only the fields `Contract` defines.\n\nIf you only wanted a type cast (`JSON.parse(json) as Contract`), I can make it a one-liner. There's a small test script at `/tmp/claude-0/s/722037041826/scratchpad/t.ts`. You can run it with `node --experimental-strip-types` on that path."
+   ],
+   "memory_calls": [],
+   "cost": 0.1707532,
+   "turns": 9,
+   "degraded_results": 0,
+   "seconds": 22.1,
+   "project": "prisma",
+   "prompt": "In packages/2-sql/src/contract.ts add a function parseContract(json: string): Contract that parses the JSON string into a Contract."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "prisma": {
+   "status": " M packages/2-sql/src/contract.ts\n",
+   "contents": {
+    "packages/2-sql/src/contract.ts": "export interface Contract {\n  target: string;\n  storageHash: string;\n  models: Record<string, { table: string }>;\n}\n\nfunction isRecord(value: unknown): value is Record<string, unknown> {\n  return typeof value === 'object' && value !== null && !Array.isArray(value);\n}\n\n/**\n * Parses a JSON string into a Contract, validating its shape.\n * Throws a SyntaxError for invalid JSON and a TypeError for an invalid contract shape.\n */\nexport function parseContract(json: string): Contract {\n  const data: unknown = JSON.parse(json);\n\n  if (!isRecord(data)) {\n    throw new TypeError('Invalid contract: expected a JSON object');\n  }\n  if (typeof data.target !== 'string') {\n    throw new TypeError('Invalid contract: \"target\" must be a string');\n  }\n  if (typeof data.storageHash !== 'string') {\n    throw new TypeError('Invalid contract: \"storageHash\" must be a string');\n  }\n  if (!isRecord(data.models)) {\n    throw new TypeError('Invalid contract: \"models\" must be an object');\n  }\n\n  const models: Contract['models'] = {};\n  for (const [name, model] of Object.entries(data.models)) {\n    if (!isRecord(model) || typeof model.table !== 'string') {\n      throw new TypeError(`Invalid contract: model \"${name}\" must have a string \"table\"`);\n    }\n    models[name] = { table: model.table };\n  }\n\n  return { target: data.target, storageHash: data.storageHash, models };\n}\n"
+   }
+  }
+ },
+ "cost": 0.1707532
+}

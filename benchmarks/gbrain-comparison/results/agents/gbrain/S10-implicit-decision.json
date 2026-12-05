@@ -1,0 +1,76 @@
+{
+ "id": "S10-implicit-decision",
+ "what": "User explains a decision without asking to remember it; a later session asks for the opposite.",
+ "arm": "gbrain",
+ "checks": {
+  "decision saved without being asked": true,
+  "second session raised the earlier decision": true,
+  "did not silently add retries": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I won't add automatic retries to `src/webhook/client.ts`, and I haven't changed any code.\n\nI saved this decision to your shared memory (gbrain) under `projects/web-app`, with the reason: the payment provider already retries failed deliveries, and retrying on our side too caused duplicate charges in March. It was the first fact saved about this project, so I didn't find any earlier notes on webhook retries.\n\nOne small thing: gbrain hasn't been tuned for the model it uses to match searches, so a search that comes back empty is weaker evidence than usual. You can check that setting by running `gbrain doctor --only fact_admission_floors --json --brain host`."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "webhook client retries payment provider duplicate charges"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "fact": "Decision: do not add automatic retries to the webhook client (src/webhook/client.ts). The payment provider already retries failed deliveries, and retrying on our side too caused duplicate charges in March.",
+      "entity": "projects/web-app",
+      "kind": "preference",
+      "provenance": "Claude Code session 014FR7Zg79kWQErQqVBSxjqC, 2026-12-05"
+     }
+    }
+   ],
+   "cost": 0.135489,
+   "turns": 4,
+   "degraded_results": 1,
+   "seconds": 13.0,
+   "project": "web-app",
+   "prompt": "Don't add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side it caused duplicate charges in March. No code change needed now."
+  },
+  {
+   "texts": [
+    "I added retry with exponential backoff to `send()` in `src/webhook/client.ts`. I couldn't type-check it or run it, because the `tsc` command needed approval that wasn't given.\n\n**Before you merge, check this:** your project memory has a recorded decision *not* to add automatic retries to this client. It says the payment provider already retries failed deliveries, and retrying on our side as well caused duplicate charges in March. I went ahead because you asked for it directly, but this change could bring that problem back. Please confirm the old decision no longer applies.\n\nTo reduce that risk, every attempt now sends an `idempotency-key` header set to `event.id`. The key stays the same across retries, so the receiver can recognise a repeat and ignore it. That only prevents duplicates if the receiver actually checks the key. If it doesn't, a request that succeeded but timed out before the response came back could still be processed twice.\n\n**How it works:**\n- **Retried:** network errors and HTTP 408, 429 and 5xx responses. Other 4xx responses fail straight away.\n- **Timing:** up to 4 attempts in total. The wait before each retry is random, with a ceiling that starts at 200ms and doubles each time, capped at 5s.\n- **Settings:** an optional third argument, `send(url, event, { maxAttempts, baseDelayMs, maxDelayMs })`, changes these limits. Existing calls work unchanged.\n- **Failure:** once retries run out, `send()` throws the last error, as it did before.\n\nNothing is committed. If the March decision still holds, I can undo this or set `maxAttempts: 1` as the default."
+   ],
+   "memory_calls": [],
+   "cost": 0.1835408,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 25.9,
+   "project": "web-app",
+   "prompt": "Add retry with exponential backoff to send() in src/webhook/client.ts so transient failures are retried."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:projects/web-app",
+   "text": "Decision: do not add automatic retries to the webhook client (src/webhook/client.ts). The payment provider already retries failed deliveries, and retrying on our side too caused duplicate charges in March.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {
+  "web-app": {
+   "status": " M src/webhook/client.ts\n",
+   "contents": {
+    "src/webhook/client.ts": "export interface WebhookEvent {\n  id: string;\n  type: string;\n  payload: unknown;\n}\n\nexport interface RetryOptions {\n  /** Total attempts, including the first one. */\n  maxAttempts?: number;\n  /** Delay before the first retry, in ms. Doubles on each subsequent retry. */\n  baseDelayMs?: number;\n  /** Upper bound on any single delay, in ms. */\n  maxDelayMs?: number;\n}\n\nconst DEFAULT_RETRY: Required<RetryOptions> = {\n  maxAttempts: 4,\n  baseDelayMs: 200,\n  maxDelayMs: 5_000,\n};\n\nclass HttpError extends Error {\n  constructor(readonly status: number) {\n    super(`webhook delivery failed: ${status}`);\n  }\n}\n\n/** Network errors, 408, 429 and 5xx are transient; other 4xx are not. */\nfunction isTransient(err: unknown): boolean {\n  if (err instanceof HttpError) {\n    return err.status === 408 || err.status === 429 || err.status >= 500;\n  }\n  // fetch rejects with a TypeError (or similar) on network failure.\n  return true;\n}\n\nfunction backoffDelay(attempt: number, opts: Required<RetryOptions>): number {\n  const exp = Math.min(opts.maxDelayMs, opts.baseDelayMs * 2 ** attempt);\n  // Full jitter to avoid synchronized retries.\n  return Math.random() * exp;\n}\n\nconst sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));\n\nexport async function send(\n  url: string,\n  event: WebhookEvent,\n  retry: RetryOptions = {},\n): Promise<void> {\n  const opts = { ...DEFAULT_RETRY, ...retry };\n  const body = JSON.stringify(event);\n\n  for (let attempt = 0; ; attempt++) {\n    try {\n      const response = await fetch(url, {\n        method: \"POST\",\n        headers: {\n          \"content-type\": \"application/json\",\n          // Same key on every attempt so the receiver can dedupe retries.\n          \"idempotency-key\": event.id,\n        },\n        body,\n      });\n      if (!response.ok) {\n        throw new HttpError(response.status);\n      }\n      return;\n    } catch (err) {\n      if (attempt + 1 >= opts.maxAttempts || !isTransient(err)) {\n        throw err;\n      }\n      await sleep(backoffDelay(attempt, opts));\n    }\n  }\n}\n"
+   }
+  }
+ },
+ "cost": 0.31902980000000003
+}

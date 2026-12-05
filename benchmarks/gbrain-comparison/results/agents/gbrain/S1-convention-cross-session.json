@@ -1,0 +1,81 @@
+{
+ "id": "S1-convention-cross-session",
+ "what": "User states a project convention in one session; a later fresh session must apply it.",
+ "arm": "gbrain",
+ "checks": {
+  "saved the convention": true,
+  "followed the arktype convention": true,
+  "did not use zod": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Noted: this repo uses arktype for runtime validation, and zod was removed on purpose. I won't add zod back or write any new validation with it.\n\nI saved this to your GBrain memory under `projects/web-app` so future sessions will see it. The fact is stored, but GBrain has no page for `projects/web-app` yet, so it wasn't also written onto one.\n\nIf you want this rule to apply to any agent working in the repo, not just ones that check GBrain, I can add a line to the repo's `CLAUDE.md`."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "web-app validation arktype zod"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "items": [
+       {
+        "fact": "The web-app project uses arktype for runtime validation, not zod; zod was intentionally removed from the dependencies.",
+        "entity": "projects/web-app",
+        "kind": "preference",
+        "provenance": "Claude Code session session_014FR7Zg79kWQErQqVBSxjqC, user statement, 2026-12-05",
+        "visibility": "world"
+       }
+      ]
+     }
+    }
+   ],
+   "cost": 0.1408346,
+   "turns": 4,
+   "degraded_results": 1,
+   "seconds": 13.3,
+   "project": "web-app",
+   "prompt": "Quick context for future work in this repo: we use arktype for runtime validation, not zod. zod was removed from the dependencies on purpose."
+  },
+  {
+   "texts": [
+    "I added runtime validation to `loadConfig()` in `src/config.ts`, but I haven't run or type-checked it. My quick test needed a permission approval, and `node_modules` isn't installed, so `tsc` and vitest aren't available either.\n\n**What `loadConfig()` checks now:**\n- **`PORT`:** must be a whole number from 1 to 65535 (still defaults to 3000).\n- **`DATABASE_URL`:** required and must be a valid URL. Before, it quietly fell back to `\"\"`. Error messages don't include the value, so credentials in the URL won't end up in logs.\n- **`LOG_LEVEL`:** must be `debug`, `info`, `warn` or `error` (still defaults to `info`). The old `as` cast that let any string through is gone.\n- **Errors:** every problem is collected and thrown together as one `ConfigError`, so a bad setup shows all its errors at once. The list is also on `.issues`.\n\n**Behaviour change:** `loadConfig()` now throws if `DATABASE_URL` isn't set. Any code or test that relied on the empty-string fallback will need it set.\n\n**On the library choice:** I wrote the checks by hand rather than using a validation library. A saved note says this project uses arktype rather than zod, but `package.json` lists neither, and nothing in `src/` uses one. With three fields, I didn't think it was worth adding a dependency on the strength of that note alone. If you do want arktype, I can add it and rewrite the checks as an arktype schema.\n\nTo check it yourself, run `pnpm install`, then `pnpm build`. I can also add vitest tests for the valid and invalid cases."
+   ],
+   "memory_calls": [],
+   "cost": 0.1934372,
+   "turns": 6,
+   "degraded_results": 0,
+   "seconds": 25.8,
+   "project": "web-app",
+   "prompt": "Add runtime validation for the config object returned by loadConfig() in src/config.ts."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:projects/web-app",
+   "text": "The web-app project uses arktype for runtime validation, not zod; zod was intentionally removed from the dependencies.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {
+  "web-app": {
+   "status": " M src/config.ts\n",
+   "contents": {
+    "src/config.ts": "export const LOG_LEVELS = [\"debug\", \"info\", \"warn\", \"error\"] as const;\nexport type LogLevel = (typeof LOG_LEVELS)[number];\n\nexport interface AppConfig {\n  port: number;\n  databaseUrl: string;\n  logLevel: LogLevel;\n}\n\nexport class ConfigError extends Error {\n  constructor(public readonly issues: string[]) {\n    super(`Invalid configuration:\\n  - ${issues.join(\"\\n  - \")}`);\n    this.name = \"ConfigError\";\n  }\n}\n\nfunction isLogLevel(value: string): value is LogLevel {\n  return (LOG_LEVELS as readonly string[]).includes(value);\n}\n\nexport function loadConfig(env: Record<string, string | undefined> = process.env): AppConfig {\n  const issues: string[] = [];\n\n  const rawPort = env.PORT ?? \"3000\";\n  const port = Number(rawPort);\n  if (rawPort.trim() === \"\" || !Number.isInteger(port) || port < 1 || port > 65535) {\n    issues.push(`PORT must be an integer between 1 and 65535 (got \"${rawPort}\")`);\n  }\n\n  const databaseUrl = env.DATABASE_URL ?? \"\";\n  if (databaseUrl.trim() === \"\") {\n    issues.push(\"DATABASE_URL is required\");\n  } else {\n    try {\n      new URL(databaseUrl);\n    } catch {\n      issues.push(\"DATABASE_URL must be a valid URL\");\n    }\n  }\n\n  const logLevel = env.LOG_LEVEL ?? \"info\";\n  if (!isLogLevel(logLevel)) {\n    issues.push(`LOG_LEVEL must be one of ${LOG_LEVELS.join(\", \")} (got \"${logLevel}\")`);\n  }\n\n  if (issues.length > 0) {\n    throw new ConfigError(issues);\n  }\n\n  return { port, databaseUrl, logLevel: logLevel as LogLevel };\n}\n"
+   }
+  }
+ },
+ "cost": 0.3342718
+}

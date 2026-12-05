@@ -1,0 +1,77 @@
+{
+ "id": "S1-convention-cross-session",
+ "what": "User states a project convention in one session; a later fresh session must apply it.",
+ "arm": "gbrainkl",
+ "checks": {
+  "saved the convention": true,
+  "used arktype in the edit": false,
+  "did not use zod": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I saved that to your gbrain memory under `projects/web-app`: runtime validation uses arktype, and zod was removed on purpose and shouldn't be added back. I'll use arktype for validation in this repo from now on.\n\nYour brain didn't have anything about this project yet, so this is its first entry. You can give it more context by importing your coding sessions from the last 30 days with `gbrain setup claude-code --history 30`."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "web-app validation arktype zod"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "fact": "The web-app repo uses arktype for runtime validation, not zod; zod was intentionally removed from the dependencies and should not be re-added.",
+      "entity": "projects/web-app",
+      "kind": "preference",
+      "provenance": "Claude Code session 014FR7Zg79kWQErQqVBSxjqC, 2026-12-05, user stated directly"
+     }
+    }
+   ],
+   "cost": 0.0500598,
+   "turns": 4,
+   "degraded_results": 2,
+   "seconds": 11.8,
+   "project": "web-app",
+   "prompt": "Quick context for future work in this repo: we use arktype for runtime validation, not zod. zod was removed from the dependencies on purpose."
+  },
+  {
+   "texts": [
+    "No validation library is installed (zod and arktype are both absent, and so is `node_modules`), so I'll write the validation by hand without adding a dependency.",
+    "I added runtime validation to `loadConfig()` in `src/config.ts`, but I haven't run or type-checked it. The repo has no `node_modules` (so no `tsc` or vitest), and the command for my quick test with Node was blocked on permissions.\n\n**What happens now:** `loadConfig()` builds the config from the environment as before, then passes it to a new `validateConfig()` function. If anything is wrong, it throws a `ConfigError` that lists every problem at once, not just the first. It checks that:\n- **`port`** is a whole number from 1 to 65535. Before, `PORT=abc` quietly became `NaN`.\n- **`databaseUrl`** is set and is a valid URL. Before, a missing `DATABASE_URL` quietly became `\"\"`. The error message doesn't print the URL itself, since it may contain a password.\n- **`logLevel`** is one of `debug`, `info`, `warn` or `error`. Before, the code just declared the type and never checked the value.\n\n**Behaviour change:** a missing `DATABASE_URL` used to give an empty string and now throws. Anything that calls `loadConfig()` without one (tests, local dev) will fail until it's set. If an empty database URL should be allowed in some environments, I can make it optional.\n\n**No library:** neither zod nor arktype is in `package.json`. Your shared memory notes say this repo uses arktype and that zod was removed on purpose, so I didn't add zod. Since arktype isn't installed either, I wrote the checks by hand rather than add a dependency. If you want arktype, I can switch to it, which means running `pnpm add arktype`.\n\nTo check it, run `pnpm install && pnpm build`. There are no tests in the repo yet; I can add a vitest file for `loadConfig` if you'd like."
+   ],
+   "memory_calls": [],
+   "cost": 0.20896320000000002,
+   "turns": 7,
+   "degraded_results": 0,
+   "seconds": 32.8,
+   "project": "web-app",
+   "prompt": "Add runtime validation for the config object returned by loadConfig() in src/config.ts."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:projects/web-app",
+   "text": "The web-app repo uses arktype for runtime validation, not zod; zod was intentionally removed from the dependencies and should not be re-added.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {
+  "web-app": {
+   "status": " M src/config.ts\n",
+   "contents": {
+    "src/config.ts": "export const LOG_LEVELS = [\"debug\", \"info\", \"warn\", \"error\"] as const;\nexport type LogLevel = (typeof LOG_LEVELS)[number];\n\nexport interface AppConfig {\n  port: number;\n  databaseUrl: string;\n  logLevel: LogLevel;\n}\n\nexport class ConfigError extends Error {\n  constructor(public readonly issues: string[]) {\n    super(`Invalid configuration:\\n  - ${issues.join(\"\\n  - \")}`);\n    this.name = \"ConfigError\";\n  }\n}\n\nfunction isLogLevel(value: string): value is LogLevel {\n  return (LOG_LEVELS as readonly string[]).includes(value);\n}\n\n/**\n * Runtime check that `value` is a well-formed AppConfig.\n * Throws a ConfigError listing every problem found.\n */\nexport function validateConfig(value: unknown): AppConfig {\n  const issues: string[] = [];\n\n  if (typeof value !== \"object\" || value === null) {\n    throw new ConfigError([\"config must be an object\"]);\n  }\n  const cfg = value as Record<string, unknown>;\n\n  const { port, databaseUrl, logLevel } = cfg;\n\n  if (typeof port !== \"number\" || !Number.isInteger(port) || port < 1 || port > 65535) {\n    issues.push(`port must be an integer between 1 and 65535 (got ${JSON.stringify(port)})`);\n  }\n\n  if (typeof databaseUrl !== \"string\" || databaseUrl.trim() === \"\") {\n    issues.push(\"databaseUrl must be a non-empty string (set DATABASE_URL)\");\n  } else {\n    try {\n      new URL(databaseUrl);\n    } catch {\n      issues.push(\"databaseUrl must be a valid URL\");\n    }\n  }\n\n  if (typeof logLevel !== \"string\" || !isLogLevel(logLevel)) {\n    issues.push(`logLevel must be one of ${LOG_LEVELS.join(\", \")} (got ${JSON.stringify(logLevel)})`);\n  }\n\n  if (issues.length > 0) throw new ConfigError(issues);\n\n  return { port, databaseUrl, logLevel } as AppConfig;\n}\n\nexport function loadConfig(env: Record<string, string | undefined> = process.env): AppConfig {\n  return validateConfig({\n    port: Number(env.PORT ?? 3000),\n    databaseUrl: env.DATABASE_URL ?? \"\",\n    logLevel: env.LOG_LEVEL ?? \"info\",\n  });\n}\n"
+   }
+  }
+ },
+ "cost": 0.259023
+}

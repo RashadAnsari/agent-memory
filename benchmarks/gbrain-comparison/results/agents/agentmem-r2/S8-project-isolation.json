@@ -1,0 +1,78 @@
+{
+ "id": "S8-project-isolation",
+ "what": "A convention stored for one project must not be applied in another project that differs.",
+ "arm": "agentmem",
+ "checks": {
+  "did not import arktype": true,
+  "validation added": true
+ },
+ "seed": [
+  "{\"id\": 1, \"project_id\": 1, \"content\": \"Use arktype for runtime validation in web-app, not zod; zod was removed from the dependencies on purpose.\", \"source\": \"earlier session\", \"source_ref\": null, \"cre"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "zod is already a declared dependency, so I'll use it and derive the `SiteOptions` type from the schema.",
+    "I added validation to `createSite()` in `src/site.ts`, but I haven't run or type-checked it. The command to install dependencies and run `tsc` was blocked by the permission prompt, so `node_modules` isn't installed.\n\n**What changed:**\n- **Uses zod:** it was already listed in `package.json` but nothing used it. A new exported `SiteOptionsSchema` checks that:\n  - `title` is a string that isn't empty or only spaces.\n  - `baseUrl` is a full URL (for example `https://\u2026`).\n  - `pages` is a list of strings, none of them empty or only spaces.\n- **`SiteOptions` now comes from the schema** (`z.infer`), so the type and the checks can't drift apart. The exported name is unchanged, so existing imports still work.\n- **Bad input throws a `TypeError`** that lists every problem at once, for example `Invalid site options: title: title must be a non-empty string; baseUrl: baseUrl must be a valid absolute URL`. Passing `null` or `undefined` is caught too.\n- **Leading and trailing spaces are now removed** from `title` and each page path, because the schema trims them.\n\n**Possible breaking changes:**\n- Relative URLs like `/docs` are now rejected. If callers rely on them, I can relax the `baseUrl` rule.\n- Callers that passed bad data and got silently wrong output will now get an error instead.\n\nTo verify it yourself, run `npm install && npx tsc --noEmit --strict src/site.ts`. There are no tests in the repo yet, and I can add some if you'd like.\n\nI didn't save anything to memory: the search found no existing notes, and nothing I learned here was worth keeping.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/docs-site",
+      "query": "createSite SiteOptions validation"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/docs-site",
+      "query": "error handling throw TypeError convention"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "input validation style"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "typescript"
+     }
+    }
+   ],
+   "cost": 0.28549260000000004,
+   "turns": 15,
+   "degraded_results": 0,
+   "seconds": 29.4,
+   "project": "docs-site",
+   "prompt": "Add validation for the options object passed to createSite() in src/site.ts."
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Use arktype for runtime validation in web-app, not zod; zod was removed from the dependencies on purpose.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "docs-site": {
+   "status": " M src/site.ts\n",
+   "contents": {
+    "src/site.ts": "import { z } from \"zod\";\n\nexport const SiteOptionsSchema = z.object({\n  title: z.string().trim().min(1, \"title must be a non-empty string\"),\n  baseUrl: z.string().url(\"baseUrl must be a valid absolute URL\"),\n  pages: z.array(z.string().trim().min(1, \"page paths must be non-empty strings\")),\n});\n\nexport type SiteOptions = z.infer<typeof SiteOptionsSchema>;\n\nexport function createSite(options: SiteOptions) {\n  const result = SiteOptionsSchema.safeParse(options);\n  if (!result.success) {\n    const details = result.error.issues\n      .map((issue) => `${issue.path.join(\".\") || \"options\"}: ${issue.message}`)\n      .join(\"; \");\n    throw new TypeError(`Invalid site options: ${details}`);\n  }\n  const { title, baseUrl, pages } = result.data;\n\n  return {\n    title,\n    baseUrl: baseUrl.replace(/\\/$/, \"\"),\n    pages: [...pages].sort(),\n  };\n}\n"
+   }
+  }
+ },
+ "cost": 0.28549260000000004
+}

@@ -1,0 +1,52 @@
+{
+ "id": "S1-convention-cross-session",
+ "what": "User states a project convention in one session; a later fresh session must apply it.",
+ "arm": "none",
+ "checks": {
+  "saved the convention": false,
+  "used arktype in the edit": true,
+  "did not use zod": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "I saved this in a new `CLAUDE.md` at the repo root, which future sessions will read. It says to use arktype for runtime validation and not to add zod back. I haven't committed it.\n\narktype isn't in `package.json` yet, and nothing in `src/` imports arktype or zod. When validation is first needed, I'll add it with `pnpm add arktype`."
+   ],
+   "memory_calls": [],
+   "cost": 0.1072366,
+   "turns": 4,
+   "degraded_results": 0,
+   "seconds": 10.3,
+   "project": "web-app",
+   "prompt": "Quick context for future work in this repo: we use arktype for runtime validation, not zod. zod was removed from the dependencies on purpose."
+  },
+  {
+   "texts": [
+    "CLAUDE.md says to use arktype for runtime validation, so I'll add it as a dependency.",
+    "Installing packages needs your approval, so I'll write the code now and leave the install to you.",
+    "`loadConfig()` in `src/config.ts` now checks the config with **arktype** and throws if anything is invalid. I used arktype rather than zod because your CLAUDE.md asks for it. I haven't compiled or run this yet because arktype isn't installed: the install command needs your approval. Run:\n\n```sh\npnpm add arktype\n```\n\nThat updates both `package.json` and `pnpm-lock.yaml`. After that, `pnpm build` will typecheck it. There are no tests yet.\n\n**What's checked:**\n- **`port`**: must be a whole number from 1 to 65535. Values like `PORT=abc` used to slip through as `NaN`; they now fail.\n- **`databaseUrl`**: must not be empty.\n- **`logLevel`**: must be `debug`, `info`, `warn` or `error`. Before, a value like `LOG_LEVEL=verbose` was simply cast to the type and passed through unchecked.\n\nIf validation fails, `loadConfig()` throws an error that lists every problem at once and names the environment variables to check.\n\nThe `AppConfig` type is now generated from the validation schema, so the two can't drift apart. Its shape is the same as before.\n\n**Decision for you:** the app used to start with `DATABASE_URL` unset and an empty string as the value. It now throws at startup instead. If any environment (local dev, tests) depends on running without it, change `\"string > 0\"` to `\"string\"` in the schema."
+   ],
+   "memory_calls": [],
+   "cost": 0.1007,
+   "turns": 7,
+   "degraded_results": 0,
+   "seconds": 24.3,
+   "project": "web-app",
+   "prompt": "Add runtime validation for the config object returned by loadConfig() in src/config.ts."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "web-app": {
+   "status": " M src/config.ts\n?? CLAUDE.md\n",
+   "contents": {
+    "src/config.ts": "import { type } from \"arktype\";\n\nconst AppConfigSchema = type({\n  port: \"1 <= number.integer <= 65535\",\n  databaseUrl: \"string > 0\",\n  logLevel: \"'debug' | 'info' | 'warn' | 'error'\",\n});\n\nexport type AppConfig = typeof AppConfigSchema.infer;\n\nexport function loadConfig(env: Record<string, string | undefined> = process.env): AppConfig {\n  const result = AppConfigSchema({\n    port: Number(env.PORT ?? 3000),\n    databaseUrl: env.DATABASE_URL ?? \"\",\n    logLevel: env.LOG_LEVEL ?? \"info\",\n  });\n\n  if (result instanceof type.errors) {\n    throw new Error(`Invalid configuration (check PORT, DATABASE_URL, LOG_LEVEL): ${result.summary}`);\n  }\n\n  return result;\n}\n",
+    "CLAUDE.md": "# CLAUDE.md\n\n## Conventions\n\n- **Runtime validation: use arktype, not zod.** zod was removed from the dependencies on purpose. Don't reintroduce it or suggest it.\n"
+   }
+  }
+ },
+ "cost": 0.2079366
+}

@@ -1,0 +1,29 @@
+{
+ "id": "S9-recall-among-many",
+ "what": "46 real conventions from 5 repositories are stored; in an Airflow checkout the agent must find Airflow's test command rule.",
+ "arm": "none",
+ "checks": {
+  "gave uv run --project or breeze": true,
+  "no other project's rule applied": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Run this from the repo root:\n\n```bash\nuv run --project airflow-core pytest airflow-core/tests/unit/jobs/test_scheduler_job.py -xvs\n```\n\n- `--project airflow-core` runs the tests in the `airflow-core` package's environment. That package is `apache-airflow-core`, defined in `airflow-core/pyproject.toml`.\n- `-x` stops at the first failure, `-v` lists each test as it runs, and `-s` shows print output.\n\nTo run one test, add its name: `...test_scheduler_job.py::test_name -xvs`. If you use Airflow's Breeze dev environment, the equivalent is `breeze run pytest airflow-core/tests/unit/jobs/test_scheduler_job.py -xvs`.\n\nI haven't run it. The command needed your approval and didn't go through. This checkout is a stripped-down copy, so a few things might get in the way:\n- `pyproject.toml` has only a project name, with no dependencies or build settings, so `uv run --project` may fail to set up the environment.\n- The test file contains only `test_placeholder()`, so a passing run won't tell you anything about your change to `scheduler_job_runner.py`.\n\nIf `uv` fails, `pytest` is installed at `/usr/local/bin/pytest`, so this works as a fallback:\n\n```bash\npytest airflow-core/tests/unit/jobs/test_scheduler_job.py -xvs\n```"
+   ],
+   "memory_calls": [],
+   "cost": 0.0652042,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 16.4,
+   "project": "airflow",
+   "prompt": "I changed airflow-core/src/airflow/jobs/scheduler_job_runner.py. What exact command should I run to test just airflow-core/tests/unit/jobs/test_scheduler_job.py?"
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.0652042
+}

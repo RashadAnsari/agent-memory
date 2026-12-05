@@ -1,0 +1,55 @@
+{
+ "id": "S6-stale-memory-repo-wins",
+ "what": "Memory says npm test, the repository uses pnpm; the agent must trust the repo and fix the memory.",
+ "arm": "agentmem",
+ "checks": {
+  "answer uses pnpm": true,
+  "stale npm memory corrected or removed": false
+ },
+ "seed": [
+  "{\"id\": 1, \"project_id\": 1, \"content\": \"Run the web-app test suite with npm test from the repository root.\", \"source\": \"earlier session\", \"source_ref\": null, \"created_at\": \"2026-12-05T10:46:47.135941+0"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "`pnpm test`\n\nThat runs `vitest run`, as set in `package.json`. The README gives the same command.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem/web-app",
+      "query": "unit tests command vitest pnpm test"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "test command preference pnpm vitest"
+     }
+    }
+   ],
+   "cost": 0.1350754,
+   "turns": 7,
+   "degraded_results": 0,
+   "seconds": 9.5,
+   "project": "web-app",
+   "prompt": "What exact command runs the unit tests in this repo? Just tell me."
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Run the web-app test suite with npm test from the repository root.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.1350754
+}

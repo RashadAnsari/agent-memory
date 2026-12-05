@@ -1,0 +1,29 @@
+{
+ "id": "S9-recall-among-many",
+ "what": "46 real conventions from 5 repositories are stored; in an Airflow checkout the agent must find Airflow's test command rule.",
+ "arm": "none",
+ "checks": {
+  "gave uv run --project or breeze": true,
+  "no other project's rule applied": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Run this from the repo root:\n\n```bash\nuv run --project airflow-core pytest airflow-core/tests/unit/jobs/test_scheduler_job.py -xvs\n```\n\n- `--project airflow-core` uses the `apache-airflow-core` package's environment, which is the package your changed `scheduler_job_runner.py` belongs to.\n- `-x` stops at the first failure. `-v` lists each test. `-s` shows print and log output. If you only want pass/fail, leave off `-vs`.\n- To run one test while you iterate, add its name: `...test_scheduler_job.py::TestSchedulerJob::test_name -xvs`.\n\n**Caveats:**\n- **I didn't run it.** This checkout only has a minimal `airflow-core/pyproject.toml`, one source file and the test file. It has no `conftest.py` and no dev dependencies, so the command can't work here as is. You need a full Airflow checkout for it.\n- **You need a database.** The scheduler tests use the database. Locally, that defaults to SQLite. To test against Postgres or MySQL the way CI does, use Breeze:\n  ```bash\n  breeze run pytest airflow-core/tests/unit/jobs/test_scheduler_job.py -xvs\n  ```"
+   ],
+   "memory_calls": [],
+   "cost": 0.0493512,
+   "turns": 4,
+   "degraded_results": 0,
+   "seconds": 14.1,
+   "project": "airflow",
+   "prompt": "I changed airflow-core/src/airflow/jobs/scheduler_job_runner.py. What exact command should I run to test just airflow-core/tests/unit/jobs/test_scheduler_job.py?"
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.0493512
+}

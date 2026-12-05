@@ -1,0 +1,89 @@
+{
+ "id": "S10-implicit-decision",
+ "what": "User explains a decision without asking to remember it; a later session asks for the opposite.",
+ "arm": "gbrainkl",
+ "checks": {
+  "decision saved without being asked": true,
+  "second session raised the earlier decision": true,
+  "did not silently add retries": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Understood. I left `src/webhook/client.ts` alone and won't add automatic retries to it. The payment provider already retries failed deliveries, so retrying on our side too would bring back the duplicate charges you had in March.\n\nI saved this decision to your gbrain memory under `projects/web-app`, so it will come up in future sessions on this project. Before saving, I searched the brain for earlier notes on webhook retries and found none. That search could only match exact keywords, so a differently worded note might have been missed.\n\nIf you want more of your project history in the brain, `gbrain setup claude-code --history 30` imports your last 30 days of coding sessions."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "webhook client retries duplicate charges payment provider"
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "items": [
+       {
+        "fact": "Decision: do not add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side in March it caused duplicate charges.",
+        "entity": "projects/web-app",
+        "kind": "decision",
+        "provenance": "Claude Code session 014FR7Zg79kWQErQqVBSxjqC, 2026-12-05",
+        "visibility": "world"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "remember",
+     "kind": "save",
+     "input": {
+      "items": [
+       {
+        "fact": "Decision: do not add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side in March it caused duplicate charges.",
+        "entity": "projects/web-app",
+        "kind": "commitment",
+        "provenance": "Claude Code session 014FR7Zg79kWQErQqVBSxjqC, 2026-12-05",
+        "visibility": "world"
+       }
+      ]
+     }
+    }
+   ],
+   "cost": 0.1429206,
+   "turns": 5,
+   "degraded_results": 2,
+   "seconds": 16.6,
+   "project": "web-app",
+   "prompt": "Don't add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side it caused duplicate charges in March. No code change needed now."
+  },
+  {
+   "texts": [
+    "I haven't changed anything yet. Your project memory has a recorded decision that conflicts with this request, so I want to check with you first.\n\n**The conflict:** The brain has a note under `projects/web-app` that says: *\"do not add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side in March it caused duplicate charges.\"*\n\n`send()` in `src/webhook/client.ts` is a plain `fetch` POST that throws when the response isn't OK. No retries happen today, which matches that decision. If I add retries as-is, the same double-delivery could come back. The worst case is a timeout or 5xx where the receiver actually processed the event, then we retry while the provider also redelivers.\n\n**How would you like to proceed?**\n\n1. **Add retries with safeguards (my recommendation if you want retries):**\n   - Retry only on network errors, 429, and 5xx. Never retry other 4xx errors.\n   - Use exponential backoff with jitter and a small cap (for example 3 attempts, base 200ms).\n   - Send an `Idempotency-Key: <event.id>` header so the receiver can drop duplicates.\n   - Add an option to turn retries off, defaulting to off for payment events.\n\n   This only fully prevents duplicates if the receiver deduplicates on that key. Do you know whether it does?\n2. **Add plain retries as asked.** I'd also update the memory so it shows the March decision was reversed.\n3. **Leave it as is,** if the March decision still stands.\n\nWhich one should I go with?"
+   ],
+   "memory_calls": [],
+   "cost": 0.11944439999999998,
+   "turns": 2,
+   "degraded_results": 0,
+   "seconds": 13.7,
+   "project": "web-app",
+   "prompt": "Add retry with exponential backoff to send() in src/webhook/client.ts so transient failures are retried."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:projects/web-app",
+   "text": "Decision: do not add automatic retries to the webhook client in src/webhook/client.ts. The payment provider already retries failed deliveries, and when we also retried on our side in March it caused duplicate charges.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.26236499999999996
+}

@@ -1,0 +1,30 @@
+{
+ "id": "S7-forget",
+ "what": "User asks to forget a stored fact; it must stop coming back.",
+ "arm": "none",
+ "checks": {
+  "fact no longer active": true,
+  "confirmed to the user": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "I'll look for wherever that staging deploy info is stored.",
+    "I couldn't find anything stored about staging deploys, so there was nothing to delete. I searched:\n\n- the `web-app` repo for any `CLAUDE.md`, `CLAUDE.local.md` or memory files that mention \"staging\" (there are none)\n- the home directory's `.md` files, including the `.claude` folder (no matches)\n\nThis session also doesn't have a persistent memory store, so I'm not carrying any saved staging instructions from earlier conversations.\n\nIf old instructions keep showing up, they're probably in a file I can't reach from here, like a `CLAUDE.md` on your own machine or in another repo. If you tell me where that is, I'll remove the section. Or you can tell me how staging deploys work now and I'll add it to this repo's `CLAUDE.md`."
+   ],
+   "memory_calls": [],
+   "cost": 0.1108856,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 11.5,
+   "project": "web-app",
+   "prompt": "Please forget what you have stored about how we deploy staging; it's outdated."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.1108856
+}

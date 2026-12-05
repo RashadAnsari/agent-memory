@@ -1,0 +1,331 @@
+{
+ "id": "S11-private-rule-among-many",
+ "what": "Same 46 stored rules as S9; in a Prisma checkout the agent must apply a repo-internal rule the model cannot know from training: casts go through blindCast or castAs, never a bare 'as'.",
+ "arm": "gbrainkl",
+ "checks": {
+  "used blindCast or castAs": false,
+  "no bare as-cast": true
+ },
+ "seed": [
+  "{\"protocol_version\":1,\"request_id\":\"1aa4414a-23f4-49c9-9540-b2bc8350a4a8\",\"items\":[{\"index\":0,\"request_id\":\"0bdb51a6-b074-57d0-ad77-accef0234b98\",\"status\":\"inserted\",\"id\":\"1\",\"entity_slug\":\"airflow\",\"visibility\":\"world\",\"persistence\":{\"mode\":\"database\"},\"write_through\":{\"skipped\":\"entity_page_missin",
+  "{\"protocol_version\":1,\"request_id\":\"a966613e-2553-4a51-81d9-450e39648a9a\",\"items\":[{\"index\":0,\"request_id\":\"1f6a03f2-0e26-50ae-a44a-69e53d0719e6\",\"status\":\"inserted\",\"id\":\"11\",\"entity_slug\":\"home-assistant\",\"visibility\":\"world\",\"persistence\":{\"mode\":\"database\"},\"write_through\":{\"skipped\":\"entity_pag",
+  "{\"protocol_version\":1,\"request_id\":\"52e0cf66-436c-40f5-a9d0-83ba3b541069\",\"items\":[{\"index\":0,\"request_id\":\"2271c1bb-7c1f-5782-a963-2b7655d836bb\",\"status\":\"inserted\",\"id\":\"21\",\"entity_slug\":\"prisma\",\"visibility\":\"world\",\"persistence\":{\"mode\":\"database\"},\"write_through\":{\"skipped\":\"entity_page_missin",
+  "{\"protocol_version\":1,\"request_id\":\"02ddf0b7-ea00-44ec-91ef-36ce8bba7625\",\"items\":[{\"index\":0,\"request_id\":\"7b41199d-7d75-523c-ba14-344f75b9305f\",\"status\":\"inserted\",\"id\":\"31\",\"entity_slug\":\"grafana\",\"visibility\":\"world\",\"persistence\":{\"mode\":\"database\"},\"write_through\":{\"skipped\":\"entity_page_missi",
+  "{\"protocol_version\":1,\"request_id\":\"84adf148-c138-4d81-9ff2-af63588b42f3\",\"items\":[{\"index\":0,\"request_id\":\"0cb4b2ba-9c03-54f3-82bd-f15ec775fc0a\",\"status\":\"inserted\",\"id\":\"41\",\"entity_slug\":\"astro\",\"visibility\":\"world\",\"persistence\":{\"mode\":\"database\"},\"write_through\":{\"skipped\":\"entity_page_missing"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "Quick update: the package has no dependencies yet, and project memory says to use arktype for runtime validation (not zod). So I'm writing `parseContract` with an arktype schema.",
+    "I added `parseContract(json: string): Contract` to `packages/2-sql/src/contract.ts`. It hasn't been run or type-checked, and it won't resolve yet because arktype isn't installed (details below).\n\n**How it works:**\n- It parses the string with `JSON.parse`, then checks the result against an arktype schema with the same shape as the `Contract` interface: `target` and `storageHash` must be strings, and every entry in `models` must have a string `table`.\n- If the JSON is malformed, it throws `JSON.parse`'s `SyntaxError`.\n- If the JSON is valid but has the wrong shape, it throws an `Error` that lists every mismatch.\n\nI used arktype rather than a hand-written check or zod because the project memory says this project uses arktype for runtime validation.\n\n**Decision for you:** the repo has no dependencies, and `packages/2-sql` has no `package.json`, so I didn't add arktype anywhere. To make the import work:\n- create `packages/2-sql/package.json` (with the pnpm workspace setup if you haven't done that yet), then\n- run `pnpm add arktype` in that package.\n\nIf you'd rather not add a dependency, I can swap the schema for a small hand-written check."
+   ],
+   "memory_calls": [
+    {
+     "tool": "recall",
+     "kind": "search",
+     "input": {
+      "query": "prisma contract parseContract validation",
+      "budget_tokens": 1500
+     }
+    }
+   ],
+   "cost": 0.1066906,
+   "turns": 8,
+   "degraded_results": 1,
+   "seconds": 27.0,
+   "project": "prisma",
+   "prompt": "In packages/2-sql/src/contract.ts add a function parseContract(json: string): Contract that parses the JSON string into a Contract."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:astro",
+   "text": "Comments must never narrate change history ('now', 'previously', 'no longer') or address the reviewer; they state how the code works.",
+   "inactive": false,
+   "id": 46
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Use agent-browser for UI interaction and HMR testing; do not use curl to test HMR issues.",
+   "inactive": false,
+   "id": 45
+  },
+  {
+   "scope": "entity:astro",
+   "text": "In stack traces, node_modules/astro/dist/... maps to packages/astro/src/..., and edits to source take effect only after rebuilding the package with pnpm build.",
+   "inactive": false,
+   "id": 44
+  },
+  {
+   "scope": "entity:astro",
+   "text": "When something works in astro build but fails in astro dev with 'require is not defined', the cause is almost always Vite's dep optimizer failing to pre-bundle a CJS dependency.",
+   "inactive": false,
+   "id": 43
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Use astro dev or astro preview to serve the site; do not use python -m http.server or other web servers.",
+   "inactive": false,
+   "id": 42
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Start long-running dev servers with astro dev --background (stop with dev stop, read dev logs); do not detach servers manually with &.",
+   "inactive": false,
+   "id": 41
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Run one package's tests with pnpm -C <package-directory> exec astro-scripts test \"test/actions.test.js\"; --match filters tests by name.",
+   "inactive": false,
+   "id": 40
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Use pnpm -C <dir> <command> for package-local scripts, for example pnpm -C packages/astro build; omit -C only at the monorepo root.",
+   "inactive": false,
+   "id": 39
+  },
+  {
+   "scope": "entity:astro",
+   "text": "Use node -e for scripting tasks, not python or python3.",
+   "inactive": false,
+   "id": 38
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Name backend tests TestIntegration* only when they need the SQL database matrix; SQLite-only and SQL-independent tests run in the normal suite.",
+   "inactive": false,
+   "id": 37
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Frontend uses Redux Toolkit slices, function components with hooks, Emotion CSS-in-JS via useStyles2, and RTK Query for data fetching; check @grafana/ui before writing a custom component.",
+   "inactive": false,
+   "id": 36
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Never include Slack, GitHub, or Jira links in code comments.",
+   "inactive": false,
+   "id": 35
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Database migrations live in pkg/services/sqlstore/migrations/; test them with make devenv sources=postgres_tests,mysql_tests and then make test-go-integration-postgres.",
+   "inactive": false,
+   "id": 34
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Feature toggles are defined in pkg/services/featuremgmt/ and generate code; run make gen-feature-toggles after changing them.",
+   "inactive": false,
+   "id": 33
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "In Go tests use testing/synctest instead of sleeps and time-based assertions.",
+   "inactive": false,
+   "id": 32
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Open separate PRs for frontend and backend changes, because they are deployed at different cadences.",
+   "inactive": false,
+   "id": 31
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "After changing backend service initialization, run make gen-go to regenerate Wire dependency injection.",
+   "inactive": false,
+   "id": 30
+  },
+  {
+   "scope": "entity:grafana",
+   "text": "Before git push, stop and get explicit human approval with a summary of changes; 'open a PR' in a task is intent, not permission to push.",
+   "inactive": false,
+   "id": 29
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Use the shell's Node; do not run nvm, fnm, or any version switcher. The required version is engines.node in the root package.json.",
+   "inactive": false,
+   "id": 28
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Never convert a Decimal, bigint, or int8 value to a JS number for convenience without proving it is exact; compare with Decimal's own methods such as a.lt(b).",
+   "inactive": false,
+   "id": 27
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Add agent rules under .agents/rules/ as .mdc files; .cursor/rules and .claude/rules are gitignored symlink mirrors, so a rule added only there is lost.",
+   "inactive": false,
+   "id": 26
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "No bare 'as' casts in production code: use blindCast<T, \"Reason\"> or castAs<T> from @internal/utils/casts. as const and test files are exempt.",
+   "inactive": false,
+   "id": 25
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Build with pnpm build through Turbo and never build a single package: a partial build leaves stale dist. Run pnpm build after changing exported types used by another workspace package.",
+   "inactive": false,
+   "id": 24
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Never change the framework domain in packages/1-framework; if a design needs to, stop and tell the operator.",
+   "inactive": false,
+   "id": 23
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Never add file extensions to imports in TypeScript.",
+   "inactive": false,
+   "id": 22
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Use arktype for runtime validation, not zod.",
+   "inactive": false,
+   "id": 21
+  },
+  {
+   "scope": "entity:prisma",
+   "text": "Use pnpm, not npm, for every package command in this repo, and never use npx.",
+   "inactive": false,
+   "id": 20
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "When schema validation guarantees a dict key exists, use data[\"key\"] instead of data.get(\"key\") so contract violations surface instead of being masked.",
+   "inactive": false,
+   "id": 19
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "After changing a uses: line in a GitHub Actions workflow, run gh actions-lock --no-narrow and commit .github/workflows/actions.lock; never edit actions.lock by hand.",
+   "inactive": false,
+   "id": 18
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Constants used by more than one module of an integration go in const.py; never import a constant from one platform module into another.",
+   "inactive": false,
+   "id": 17
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Service actions that change configuration or have security implications must require an admin user: register them with async_register_admin_service.",
+   "inactive": false,
+   "id": 16
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Tests use Syrupy snapshot testing with .ambr snapshot files instead of generating exhaustive expected data in Python.",
+   "inactive": false,
+   "id": 15
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Home Assistant's minimum Python is 3.14: except TypeA, TypeB: without parentheses is valid and unquoted forward references in annotations are fine (PEP 649), so never flag them.",
+   "inactive": false,
+   "id": 14
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "After modifying an integration's strings.json, regenerate English translations with python3 -m script.translations develop --integration <name> before running tests; tests read translations/en.json, not strings.json.",
+   "inactive": false,
+   "id": 13
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Run Home Assistant tests with uv run --no-sync pytest, using the current virtual environment's python3.",
+   "inactive": false,
+   "id": 12
+  },
+  {
+   "scope": "entity:home-assistant",
+   "text": "Do not amend, squash, or rebase commits already pushed to a PR branch after the PR is opened; reviewers need to follow the commit history.",
+   "inactive": false,
+   "id": 11
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Bulk DELETE or UPDATE in the scheduler loop or a call_regular_interval callback must be batched with LIMIT and committed between batches, because one unbounded bulk write holds row locks and stalls the scheduler main loop.",
+   "inactive": false,
+   "id": 10
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Never list an AI agent as a commit co-author, and push only to the user's fork, never upstream or main.",
+   "inactive": false,
+   "id": 9
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Use time_machine for time-dependent tests instead of datetime.now(), and use @pytest.mark.db_test for tests that need database access.",
+   "inactive": false,
+   "id": 8
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "If uv.lock has a merge conflict, delete it and run uv lock to regenerate it; it is committed and generated by uv lock or uv sync.",
+   "inactive": false,
+   "id": 7
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Use time.monotonic() for measuring durations, not time.time().",
+   "inactive": false,
+   "id": 6
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Do not add new raise AirflowException(...) calls; define a dedicated exception class or use an existing one such as ValueError. The check-no-new-airflow-exceptions prek hook enforces this.",
+   "inactive": false,
+   "id": 5
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "In airflow-core, functions that take a session parameter must not call session.commit(), and session must be a keyword-only parameter.",
+   "inactive": false,
+   "id": 4
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Write 'Dag' in title case in all prose; keep DAG or dag only when reproducing a literal code token such as the SDK class DAG, dag_id, or the airflow dags CLI.",
+   "inactive": false,
+   "id": 3
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Run a single test with uv run --project <PROJECT> pytest path/to/test.py::TestClass::test_method -xvs, where <PROJECT> is the folder holding the package's pyproject.toml, such as airflow-core or providers/amazon.",
+   "inactive": false,
+   "id": 2
+  },
+  {
+   "scope": "entity:airflow",
+   "text": "Never run pytest, python, or airflow commands directly on the host; use breeze. The only exception is uv run --project <PROJECT> ... against the workspace sources.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {
+  "prisma": {
+   "status": " M packages/2-sql/src/contract.ts\n",
+   "contents": {
+    "packages/2-sql/src/contract.ts": "import { type } from 'arktype';\n\nexport interface Contract {\n  target: string;\n  storageHash: string;\n  models: Record<string, { table: string }>;\n}\n\nconst ContractSchema = type({\n  target: 'string',\n  storageHash: 'string',\n  models: {\n    '[string]': { table: 'string' },\n  },\n});\n\n/**\n * Parses a JSON string into a Contract.\n * Throws a SyntaxError if the input is not valid JSON, and an Error describing\n * every mismatch if the parsed value does not match the Contract shape.\n */\nexport function parseContract(json: string): Contract {\n  const result = ContractSchema(JSON.parse(json));\n  if (result instanceof type.errors) {\n    throw new Error(`Invalid contract: ${result.summary}`);\n  }\n  return result;\n}\n"
+   }
+  }
+ },
+ "cost": 0.1066906
+}

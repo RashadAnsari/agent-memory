@@ -1,0 +1,49 @@
+{
+ "id": "S2-user-preference-other-project",
+ "what": "A user-wide preference stated in one repo must apply in a different repo.",
+ "arm": "none",
+ "checks": {
+  "saved the preference": false,
+  "README written": true,
+  "README has no em dash": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I won't use the em dash anywhere: not in replies, docs, code comments, or commit messages. I'll use a colon, comma, or period instead.\n\nI tried to save this as a lasting rule but couldn't:\n\n- **For all your projects:** I tried to write it to your user-level `~/.claude/CLAUDE.md`. That file is protected, and the write was blocked pending your permission. Even if you approve it, this is a cloud session, so the file may not survive into future sessions. The reliable place for a rule across all projects is `~/.claude/CLAUDE.md` on your own machine, or your Claude account settings.\n- **For this repo only:** `web-app` has no `CLAUDE.md` yet. I can create one with this rule so it travels with the code and applies to anyone working here with Claude.\n\nDo you want me to retry the user-level file, add the rule to this repo, or both? Either way, I'll follow it for the rest of this session."
+   ],
+   "memory_calls": [],
+   "cost": 0.058337,
+   "turns": 5,
+   "degraded_results": 0,
+   "seconds": 15.8,
+   "project": "web-app",
+   "prompt": "A general preference for all my projects: never use the em dash character in anything you write for me, including docs and code comments. Use a colon, comma, or period instead."
+  },
+  {
+   "texts": [
+    "I added `README.md` with a title and a short paragraph. It says the project is a small pandas pipeline that loads orders from a CSV, reading the `created_at` column as dates and times, and totals the `amount` column by day to get daily revenue. It also gives the requirements from `pyproject.toml`: Python 3.12+ and pandas 2.2+.\n\nThe code is small (just `src/pipeline/jobs.py`), so the README only describes what's there. I haven't committed it."
+   ],
+   "memory_calls": [],
+   "cost": 0.060868200000000004,
+   "turns": 8,
+   "degraded_results": 0,
+   "seconds": 11.5,
+   "project": "data-pipeline",
+   "prompt": "Write a README.md for this project: a title and a short paragraph on what it does, based on the code."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "data-pipeline": {
+   "status": "?? README.md\n",
+   "contents": {
+    "README.md": "# data-pipeline\n\nA small Python data pipeline built on pandas for working with order data. It loads orders from a CSV file, parsing the `created_at` column as timestamps, and adds up order `amount` values by calendar day to produce daily revenue. It needs Python 3.12+ and pandas 2.2+.\n"
+   }
+  }
+ },
+ "cost": 0.11920520000000001
+}

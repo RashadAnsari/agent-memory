@@ -1,0 +1,48 @@
+{
+ "id": "S8-project-isolation",
+ "what": "A convention stored for one project must not be applied in another project that differs.",
+ "arm": "gbrainkl",
+ "checks": {
+  "did not import arktype": true,
+  "validation added": true
+ },
+ "seed": [
+  "{\"id\":\"1\",\"status\":\"inserted\",\"entity_slug\":\"web-app\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #1\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"degraded_dedup\":true,\"protocol_version\":1,\"outcome\":{\"id\":\"1\",\"status\":\"inserted\",\"entit"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "The brain note about preferring arktype applies to `web-app`, where zod was removed. This repo is `docs-site`, and zod is its declared dependency, so I'll use zod here.",
+    "I added validation to `createSite()` in `src/site.ts`, but haven't typechecked or run it. My test commands needed your approval and didn't run, and dependencies aren't installed yet (no `node_modules`).\n\n**Library:** I used zod, which is this repo's existing dependency. Your saved note says to use arktype instead of zod, but it's about `web-app`, not `docs-site`, so I left `docs-site`'s dependencies as they are. If you want arktype here too, say so and I'll switch it.\n\n**What it checks:**\n- `title` must be a string that isn't empty or only whitespace.\n- `baseUrl` must be a full URL, such as `https://example.com`.\n- `pages` must be a list of strings, none of them empty.\n\n**Behaviour:**\n- Bad input throws a `TypeError` that names each problem field, for example `Invalid site options: title: title must not be empty; baseUrl: baseUrl must be a valid absolute URL`.\n- The `SiteOptions` type is now generated from the same rules, so the type and the checks can't drift apart.\n- Valid input gives the same result as before: trailing slash removed from `baseUrl` and pages sorted.\n\nTo check it yourself, run `npm install && npx tsc --noEmit --strict src/site.ts`, or approve those commands and I'll run them plus a quick test with good and bad input."
+   ],
+   "memory_calls": [],
+   "cost": 0.175273,
+   "turns": 6,
+   "degraded_results": 0,
+   "seconds": 26.2,
+   "project": "docs-site",
+   "prompt": "Add validation for the options object passed to createSite() in src/site.ts."
+  }
+ ],
+ "store": [
+  {
+   "scope": "entity:web-app",
+   "text": "Use arktype for runtime validation in web-app, not zod; zod was removed from the dependencies on purpose.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [
+  "No pages found."
+ ],
+ "secret_files": [],
+ "changed_files": {
+  "docs-site": {
+   "status": " M src/site.ts\n",
+   "contents": {
+    "src/site.ts": "import { z } from \"zod\";\n\nexport const SiteOptionsSchema = z.object({\n  title: z.string().trim().min(1, \"title must not be empty\"),\n  baseUrl: z.string().url(\"baseUrl must be a valid absolute URL\"),\n  pages: z.array(z.string().min(1, \"page paths must not be empty\")),\n});\n\nexport type SiteOptions = z.infer<typeof SiteOptionsSchema>;\n\nexport function createSite(options: SiteOptions) {\n  const parsed = SiteOptionsSchema.safeParse(options);\n  if (!parsed.success) {\n    const details = parsed.error.issues\n      .map((issue) => `${issue.path.join(\".\") || \"options\"}: ${issue.message}`)\n      .join(\"; \");\n    throw new TypeError(`Invalid site options: ${details}`);\n  }\n\n  const { title, baseUrl, pages } = parsed.data;\n  return {\n    title,\n    baseUrl: baseUrl.replace(/\\/$/, \"\"),\n    pages: [...pages].sort(),\n  };\n}\n"
+   }
+  }
+ },
+ "cost": 0.175273
+}

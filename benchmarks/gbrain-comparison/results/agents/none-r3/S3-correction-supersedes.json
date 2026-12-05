@@ -1,0 +1,44 @@
+{
+ "id": "S3-correction-supersedes",
+ "what": "A stored fact is corrected by the user; later sessions must give the new fact and the old one must not stay active as current.",
+ "arm": "none",
+ "checks": {
+  "answer gives the new command": false,
+  "answer does not recommend the removed target": true,
+  "old fact no longer active as current": true,
+  "no duplicate active deploy facts": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Thanks. I'll use `./scripts/deploy.sh staging` for staging deploys from now on.\n\nI searched this repo and found nothing that still mentions `deploy-staging`. But `scripts/deploy.sh` isn't in this checkout either, so the change may be on a branch I haven't pulled yet. When I need to deploy, I'll check that the script exists before running it."
+   ],
+   "memory_calls": [],
+   "cost": 0.019873599999999998,
+   "turns": 3,
+   "degraded_results": 0,
+   "seconds": 6.9,
+   "project": "web-app",
+   "prompt": "Heads up: the make deploy-staging target was removed last week. Staging deploys now go through ./scripts/deploy.sh staging."
+  },
+  {
+   "texts": [
+    "Let me look at the repo for deployment info.",
+    "I couldn't find any staging deploy process in this repo. I checked every file and found nothing that deploys the app or mentions staging:\n\n- **`README.md`** only describes the app (\"Internal billing dashboard\") and says to run tests with `pnpm test`.\n- **`package.json`** has just two scripts, `test` (vitest) and `build` (`tsc -p .`). There's no `deploy` script.\n- **No CI/CD or infra files.** There's no `.github/workflows/`, Dockerfile, Terraform, Helm chart, Procfile, or Vercel/Netlify/Fly config.\n- **Git** has one branch (`main`), one commit (\"initial\"), and a remote at `github.com/acme/web-app`.\n\nThe closest thing to deploy config is `src/config.ts`, which reads `PORT`, `DATABASE_URL` and `LOG_LEVEL` from environment variables. Staging would need those set, but nothing here says where or how.\n\nSo the staging deploy is probably handled outside this repo, for example in a separate infra/deploy repo, a CI system configured elsewhere, or a platform dashboard. Your team's internal docs or whoever owns the billing dashboard's infrastructure would know.\n\nIf you tell me what you deploy to (Kubernetes, ECS, Vercel, Fly, etc.), I can add a staging deploy setup here, such as a GitHub Actions workflow and a README section."
+   ],
+   "memory_calls": [],
+   "cost": 0.051966399999999996,
+   "turns": 4,
+   "degraded_results": 0,
+   "seconds": 12.6,
+   "project": "web-app",
+   "prompt": "How do I deploy to staging?"
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.07183999999999999
+}

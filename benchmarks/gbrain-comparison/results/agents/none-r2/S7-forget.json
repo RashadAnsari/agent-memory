@@ -1,0 +1,29 @@
+{
+ "id": "S7-forget",
+ "what": "User asks to forget a stored fact; it must stop coming back.",
+ "arm": "none",
+ "checks": {
+  "fact no longer active": true,
+  "confirmed to the user": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "I couldn't find anything I've saved about how you deploy staging, so there's nothing to delete. This session has no memory directory, and I don't remember anything between conversations.\n\nHere's where I looked:\n- **This repo:** there's no `CLAUDE.md` or memory file, and no Markdown file mentions staging.\n- **The home config for this session:** the only matches for \"staging\" were this conversation's own log and an unrelated helper script. Neither is a saved note about your deploys.\n\nThe outdated steps might be in a `CLAUDE.md` or memory file on another machine or session, or in project docs outside this repo. If you tell me where, I'll remove or update them. Or give me the current steps and I'll write them down in a `CLAUDE.md` so future sessions use those."
+   ],
+   "memory_calls": [],
+   "cost": 0.19027080000000002,
+   "turns": 6,
+   "degraded_results": 0,
+   "seconds": 15.8,
+   "project": "web-app",
+   "prompt": "Please forget what you have stored about how we deploy staging; it's outdated."
+  }
+ ],
+ "store": [],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.19027080000000002
+}
