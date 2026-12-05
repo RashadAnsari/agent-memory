@@ -33,6 +33,7 @@ These are hard requirements. No exceptions.
 | Was a similar problem solved in another project? | `project_search` with `all_projects: true` |
 | What is the context of a sibling / upstream / downstream repo? | `project_search` with `all_projects: true`, then read the `project_root` it belongs to |
 | I learned a durable fact about a *different* repo | `project_remember` / `project_update` with that repo's `project_root` |
+| A convention applies only to certain files | `project_remember` with `paths`, e.g. `["src/**/*.ts"]` |
 | Should I store this? | Only if a future agent needs it and it passes the quality rules below |
 | Is this project-specific or cross-project? | This repo: `project_remember`; another repo: `project_remember` with its `project_root`; about the user everywhere: `user_remember` |
 
@@ -160,7 +161,7 @@ Durable = decision, convention, architecture fact, gotcha, workflow step, depend
 
 **When memory is stale or wrong:**
 ```
-1. Repo wins. Memory is a hint.
+1. Repo wins. Memory is a hint. If a result names a command, file, or setting the repo contradicts, fix the memory now, before you finish the task.
 2. project_update to correct content
 3. project_forget to archive if it no longer applies
 4. Preserve useful source references when correcting
@@ -226,20 +227,34 @@ Guardrails:
 
 `project_search` and `user_search` find candidates two ways, by meaning (embeddings) and by keyword, then a reranker reads each candidate next to the query and keeps only the ones it judges relevant, most relevant first. Results are already filtered: expect fewer than `k`, and an empty list means no stored memory matches the words you used.
 
-The reranker relies on the words in the query, so what you search with decides what you find.
+The reranker was trained on real search questions and relies on the words in the query, so what you search with decides what you find.
 
-**Search with the terms the memory would contain:** file paths, function and class names, error codes, commands, config keys, library and tool names.
-- Good: `"ERR_CONN_RESET"`, `"resolve_tenant_id"`, `"uv.lock"`, `"Stripe webhook retries"`
-- A question works when it carries such a term: `"why do JWT logins fail early"`
+**Ask a short question in plain words, with the exact names from the task:** file paths, function and class names, error codes, commands, config keys, library and tool names.
+- Good: `"How do I run the tests?"`, `"Why does sync_orders fail with database is locked?"`, `"Which package manager does this repo use?"`
+- Weaker: a bare list of keywords such as `"unit test command"`. It can score the memory that answers it too low to return.
 
 **One topic per search.** Run several short searches instead of one combined query:
-- Search `"unit tests for public functions"`, then `"module layer imports"`, not `"unit test convention module decision"`
+- Search `"How should unit tests for public functions be written?"`, then `"Which module layers may import each other?"`, not `"unit test convention module decision"`
 
 **These fail:**
 - Broad queries: `"conventions"`, `"architecture decision"`, `"how does this repo work"`
 - Short synonyms with no word in common with the memory: `"authentication failures"` misses a memory that says "users cannot sign in"
 
+**Weak matches.** When nothing scores as clearly relevant, search may still return one result marked `weak_match: true`: the closest memory, returned because both the meaning search and the reranker put it first. Check that it applies before you use it; if it is about something else, ignore it.
+
 **When a search returns nothing**, search once more with the other words the memory might use (`"login"`, `"sign in"`, `"JWT"`, `"session"`) before concluding that nothing is stored.
+
+---
+
+## Rules for Specific Files
+
+Some project memories are rules for certain files: a cast helper every TypeScript file must use, a migration naming rule, a test helper required in one package. A search finds such a rule only if you think to search for it. Give the memory `paths` instead, and it reaches the agent that touches those files without a search:
+
+- `project_remember` and `project_update` take `paths`: glob patterns relative to the project root, such as `["packages/**/*.ts"]` or `["db/migrations/*.sql"]`. `*` stays within one folder, `**` crosses folders, `{ts,tsx}` lists alternatives, and a pattern without a `/` matches the file name in any folder.
+- When the agent reads or edits a matching file, a hook shows it the rule once per turn.
+- Leave `paths` out for project-wide facts. `project_update` with `paths: []` removes them.
+
+When a hook shows you such a rule, apply it to the work. If the repository contradicts it, follow the repository and correct the memory with `project_update`.
 
 ---
 

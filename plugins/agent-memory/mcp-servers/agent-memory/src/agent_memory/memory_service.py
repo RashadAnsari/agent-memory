@@ -1,9 +1,11 @@
+import dataclasses
 import logging
 from datetime import UTC, datetime, timedelta
 
 from . import rerank
 from .db import AgentMemoryStore, pack_vector
 from .embedding import embed_one
+from .path_rules import check_patterns
 from .quality import evaluate_memory_quality, evaluate_user_memory_quality, looks_like_secret
 from .types import ProjectMemoryRecord, UserMemoryRecord
 
@@ -33,6 +35,16 @@ def _clean_optional(value: str | None) -> str | None:
     return cleaned if cleaned else None
 
 
+def _checked_paths(paths: list[str] | None) -> list[str] | None:
+    """`paths` cleaned, or None when not given. Raises MemoryQualityError on a bad pattern."""
+    if paths is None:
+        return None
+    cleaned, reasons = check_patterns(paths)
+    if reasons:
+        raise MemoryQualityError(reasons)
+    return cleaned
+
+
 def _clamp(value: int, lo: int, hi: int) -> int:
     return max(lo, min(hi, value))
 
@@ -40,7 +52,14 @@ def _clamp(value: int, lo: int, hi: int) -> int:
 async def _relevant[M: (ProjectMemoryRecord, UserMemoryRecord)](
     query: str, candidates: list[M], limit: int, offset: int
 ) -> list[M]:
-    """The candidates the reranker scores as relevant to the query, best first, paginated."""
+    """The candidates the reranker scores as relevant to the query, best first, paginated.
+
+    `candidates` starts with the memory nearest to the query by embedding. When none is
+    relevant, that memory alone is returned as a weak match if the reranker also ranks it
+    first and scores it at least rerank.WEAK_CUTOFF.
+    """
+    if not candidates:
+        return []
     scores = await rerank.score(query, [c.content for c in candidates])
     ranked = sorted(zip(scores, candidates, strict=True), key=lambda pair: pair[0], reverse=True)
     relevant = [
@@ -48,6 +67,10 @@ async def _relevant[M: (ProjectMemoryRecord, UserMemoryRecord)](
         for i, (s, memory) in enumerate(ranked)
         if s >= rerank.EXTRA_CUTOFF or (i == 0 and s >= rerank.TOP_CUTOFF)
     ]
+    if not relevant and offset == 0:
+        best_score, best = ranked[0]
+        if best is candidates[0] and best_score >= rerank.WEAK_CUTOFF:
+            return [dataclasses.replace(best, weak_match=True)]
     return relevant[offset : offset + limit]
 
 
@@ -61,7 +84,9 @@ class ProjectMemoryService:
         content: str,
         source: str | None = None,
         source_ref: str | None = None,
+        paths: list[str] | None = None,
     ) -> ProjectMemoryRecord:
+        checked_paths = _checked_paths(paths)
         project = self._store.get_or_create_project(project_root)
         existing = self._store.list_active_project_memories(project.id)
         existing_contents = [m.content for m in existing]
@@ -79,6 +104,7 @@ class ProjectMemoryService:
             source=_clean_optional(source),
             source_ref=_clean_optional(source_ref),
             vector=vector,
+            paths=checked_paths,
         )
 
     def similar(self, memory: ProjectMemoryRecord) -> list[tuple[ProjectMemoryRecord, float]]:
@@ -128,7 +154,9 @@ class ProjectMemoryService:
         memory_id: int,
         content: str | None = None,
         archive: bool = False,
+        paths: list[str] | None = None,
     ) -> ProjectMemoryRecord:
+        checked_paths = _checked_paths(paths)
         project = self._store.get_project(project_root)
         if not project:
             raise ValueError(f"Project not found: {project_root}")
@@ -150,6 +178,7 @@ class ProjectMemoryService:
             content=content.strip() if content else None,
             archived_at=datetime.now(tz=UTC).isoformat() if archive else None,
             vector=vector,
+            paths=checked_paths,
         )
 
     def forget(self, project_root: str, memory_id: int, hard_delete: bool = False) -> dict:

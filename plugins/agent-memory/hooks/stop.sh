@@ -20,7 +20,7 @@ needs_check() {
   key=$(turn_key)
   [ -n "$key" ] || return 0
   marks=$(cat "$TURNS_DIR/$key" 2>/dev/null) || true
-  rm -f "$TURNS_DIR/$key"
+  rm -f "$TURNS_DIR/$key" "$TURNS_DIR/rules_$key"
   # Records of turns that never reached this hook (an aborted turn) are left behind.
   find "$TURNS_DIR" -type f -mmin +1440 -delete 2>/dev/null || true
   [[ "$marks" != *saved* && "$marks" == *work* ]]

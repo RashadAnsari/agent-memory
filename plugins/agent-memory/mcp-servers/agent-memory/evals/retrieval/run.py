@@ -9,7 +9,11 @@ Run from the server directory:
 --noise adds the first paragraph of docstrings from the installed packages as extra
 memories, which tests search in a large store full of text that shares words with
 the queries. The exit code is 1 when F1 drops more than 0.03 below the baseline for
-the same noise level, or when an unrelated query returns anything.
+the same noise level, or when an unrelated query returns anything other than a weak match.
+
+Weak matches (results marked weak_match, returned only when nothing passes the relevance
+cutoff) are left out of precision, recall, and F1, and counted on their own: how many
+named a memory the query expected, and how many did not.
 """
 
 import argparse
@@ -63,11 +67,16 @@ async def evaluate(noise: int) -> dict:
     service = UserMemoryService(store)
 
     by_kind = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0, "queries": 0})
+    weak = {"right": 0, "wrong": 0}
     problems = []
     for q in data["queries"]:
-        results = await service.search(query=q["query"])
-        got = [memory_ids.get(ids[r.id], "noise: " + ids[r.id][:60]) for r in results]
+        found = await service.search(query=q["query"])
         relevant = set(q["relevant"])
+        for r in found:
+            if r.weak_match:
+                weak["right" if memory_ids.get(ids[r.id]) in relevant else "wrong"] += 1
+        results = [r for r in found if not r.weak_match]
+        got = [memory_ids.get(ids[r.id], "noise: " + ids[r.id][:60]) for r in results]
         stats = by_kind[q["kind"]]
         stats["queries"] += 1
         stats["tp"] += len(relevant & set(got))
@@ -88,6 +97,7 @@ async def evaluate(noise: int) -> dict:
         "overall": scores(total),
         "by_kind": {kind: {"queries": s["queries"], **scores(s)} for kind, s in sorted(by_kind.items())},
         "unrelated_results": by_kind["unrelated"]["fp"],
+        "weak_matches": weak,
         "problems": problems,
     }
 
@@ -102,6 +112,7 @@ def main() -> int:
     print(f"noise={result['noise']} overall {result['overall']}")
     for kind, s in result["by_kind"].items():
         print(f"  {kind:10s} {s}")
+    print(f"  weak matches: {result['weak_matches']['right']} right, {result['weak_matches']['wrong']} wrong")
     for p in result["problems"]:
         print(f"  MISMATCH {p['query']!r}: expected {p['expected']}, got {p['got']}")
 

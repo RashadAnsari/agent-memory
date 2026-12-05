@@ -37,6 +37,8 @@ class AgentMemoryStore(ProjectsMixin, ProjectMemoriesMixin, UserMemoriesMixin):
             self._conn.execute("PRAGMA wal_autocheckpoint = 1000;")
             self._conn.execute("PRAGMA foreign_keys = ON;")
             self._ensure_vec_tables()
+            self._rules_path = Path(db_path).parent / "path-rules.tsv"
+            self.write_path_rules()
         except Exception as exc:
             logger.error("database initialization failed for %s: %s", db_path, exc)
             raise
@@ -72,8 +74,8 @@ class AgentMemoryStore(ProjectsMixin, ProjectMemoriesMixin, UserMemoriesMixin):
         limit: int,
         include_archived: bool,
         project_id: int | None = None,
-    ) -> set[int]:
-        """Ids of the `limit` nearest memories by embedding plus the `limit` best keyword matches.
+    ) -> list[int]:
+        """Ids of the `limit` nearest memories by embedding, nearest first, then the other of the `limit` best keyword matches.
 
         `kind` is "project" or "user". Filters run inside both searches, so memories of
         other projects and archived memories never take a place in either list.
@@ -90,10 +92,11 @@ class AgentMemoryStore(ProjectsMixin, ProjectMemoriesMixin, UserMemoriesMixin):
 
         rows = self._conn.execute(
             f"SELECT memory_id FROM {kind}_memory_vec WHERE embedding MATCH ? AND k = ?"
-            + "".join(f" AND {f}" for f in vec_filters),
+            + "".join(f" AND {f}" for f in vec_filters)
+            + " ORDER BY distance",
             (query_vector, limit, *filter_params),
         ).fetchall()
-        ids = {r[0] for r in rows}
+        ids = [r[0] for r in rows]
 
         fts_query = keyword_query(query)
         if fts_query:
@@ -105,7 +108,7 @@ class AgentMemoryStore(ProjectsMixin, ProjectMemoriesMixin, UserMemoriesMixin):
                 + " ORDER BY rank LIMIT ?",
                 (fts_query, *filter_params, limit),
             ).fetchall()
-            ids.update(r[0] for r in rows)
+            ids += [r[0] for r in rows if r[0] not in ids]
         return ids
 
     def _nearest_to(self, kind: str, memory_id: int, k: int, project_id: int | None = None) -> list[tuple[int, float]]:

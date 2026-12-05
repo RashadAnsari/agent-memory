@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "project_remember",
-      "description": "Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. Search for the fact first and use project_update if a memory already covers it: the duplicate check only rejects identical text, and a save that reads much like an existing memory is stored and returned with similar_memories, to merge if they state the same fact. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate.",
+      "description": "Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. When the fact is a rule for certain files, set paths so it reaches the agent that edits them. Search for the fact first and use project_update if a memory already covers it: the duplicate check only rejects identical text, and a save that reads much like an existing memory is stored and returned with similar_memories, to merge if they state the same fact. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -37,6 +37,21 @@
             ],
             "default": null,
             "description": "Optional reference such as a file path, PR number, or test command."
+          },
+          "paths": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Glob patterns, relative to the project root, of the files this memory is a rule for, such as ['packages/**/*.ts'] or ['migrations/*.sql']. A pattern without a '/' matches the file name in any folder. The memory is then shown to the agent whenever it reads or edits a matching file, even when nobody searches for it. Set this for a convention or gotcha that applies to certain files or file types; leave it out for project-wide facts."
           }
         },
         "required": [
@@ -57,7 +72,7 @@
     },
     {
       "name": "project_search",
-      "description": "Search project memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Call this at task start with specific terms: file names, function names, domain concepts, error messages. Do not use generic questions as queries. An empty list means no stored memory is relevant; before concluding that, retry once with different specific terms. Set all_projects: true only when looking for knowledge from other repositories, such as a similar problem solved elsewhere or a convention shared across projects; memories from other projects may not apply to the current one, so check the project_name/project_root provenance on each result. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails.",
+      "description": "Search project memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Call this at task start, one topic per search. Write each query as a short question in plain words that a stored memory would answer, with the exact names from the task (file names, function names, commands, error messages), not as a bare list of keywords or a generic question such as 'what are the conventions'. An empty list does not yet mean nothing is stored: before concluding that, always search once more with other words, such as the underlying concept, a synonym, or the error text. A result with weak_match: true scored below the relevance cutoff; it is returned only because nothing scored higher and it is also the memory closest in meaning, so check that it applies before using it. Memory can be out of date: when a result names a command, file, or setting that the repository contradicts, follow the repository and correct the memory with project_update. Set all_projects: true only when looking for knowledge from other repositories, such as a similar problem solved elsewhere or a convention shared across projects; memories from other projects may not apply to the current one, so check the project_name/project_root provenance on each result. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -66,7 +81,7 @@
             "type": "string"
           },
           "query": {
-            "description": "Specific search terms: file names, function names, concepts, or error messages.",
+            "description": "A short question in plain words that a stored memory would answer, with the exact names from the task: 'How do I run the tests?', 'Why does sync_orders fail with database is locked?'. One topic per search.",
             "type": "string"
           },
           "k": {
@@ -121,7 +136,7 @@
     },
     {
       "name": "project_update",
-      "description": "Correct, refine, or soft-delete a project memory record. Use when a stored memory is inaccurate, incomplete, or outdated: the repo always wins over memory. Prefer updating over forgetting when the core fact is still valid but needs correction. Raises MemoryQualityError if updated content contains secrets. Raises ValueError if memory not found.",
+      "description": "Correct, refine, or soft-delete a project memory record, or change the files it is a rule for. Use when a stored memory is inaccurate, incomplete, or outdated: the repo always wins over memory. Prefer updating over forgetting when the core fact is still valid but needs correction. Raises MemoryQualityError if updated content contains secrets or a path pattern is invalid. Raises ValueError if memory not found.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -149,6 +164,21 @@
             "default": false,
             "description": "Set true to soft-delete this memory.",
             "type": "boolean"
+          },
+          "paths": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Glob patterns, relative to the project root, of the files this memory is a rule for, such as ['packages/**/*.ts'] or ['migrations/*.sql']. A pattern without a '/' matches the file name in any folder. The memory is then shown to the agent whenever it reads or edits a matching file, even when nobody searches for it. Set this for a convention or gotcha that applies to certain files or file types; leave it out for project-wide facts. Replaces the memory's patterns; [] removes them; leave out to keep them."
           }
         },
         "required": [
@@ -287,12 +317,12 @@
     },
     {
       "name": "user_search",
-      "description": "Search global user memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Use at session start with task-specific terms to load relevant context. An empty list means no stored memory is relevant; before concluding that, retry once with different specific terms. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails.",
+      "description": "Search global user memory by meaning and by keyword, returning only memories relevant to the query, most relevant first. Use at session start, one topic per search, with a short question in plain words about the user's preferences for the task at hand. An empty list does not yet mean nothing is stored: before concluding that, always search once more with other words, such as the underlying concept, a synonym, or the error text. A result with weak_match: true scored below the relevance cutoff; it is returned only because nothing scored higher and it is also the memory closest in meaning, so check that it applies before using it. Memory can be out of date: when a result names a command, file, or setting that the repository contradicts, follow the repository and correct the memory with user_update. Returns at most k results, starting at offset for pagination. Raises RuntimeError if embedding fails.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "query": {
-            "description": "Search terms relevant to the current task or domain, e.g. 'typescript', 'git workflow'.",
+            "description": "A short question in plain words that a stored memory about the user would answer, e.g. 'How does the user want answers formatted?', 'Which package manager does the user prefer?'.",
             "type": "string"
           },
           "k": {

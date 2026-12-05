@@ -16,6 +16,15 @@ _MODEL_ID = "Xenova/ms-marco-MiniLM-L-6-v2"
 TOP_CUTOFF = -5.0
 EXTRA_CUTOFF = -1.0
 
+# When nothing reaches TOP_CUTOFF, the best match is still returned, marked as a weak
+# match, if it reaches WEAK_CUTOFF and is also the memory nearest to the query by
+# embedding. Short keyword queries ("unit test command") score a relevant memory around
+# -8, and unrelated queries score around -11. On the retrieval dataset and a held-out set
+# of 46 real conventions, with and without 3000 noise sentences, the two models agreeing
+# on a memory above -10 picked the right memory 9 times and a wrong one never; the
+# reranker's best match alone was wrong 7 times out of 8 in the noisy held-out store.
+WEAK_CUTOFF = -10.0
+
 _model: TextCrossEncoder | None = None
 
 

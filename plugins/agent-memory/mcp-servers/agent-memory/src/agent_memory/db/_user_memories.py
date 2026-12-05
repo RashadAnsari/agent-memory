@@ -101,7 +101,7 @@ class UserMemoriesMixin:
         limit: int,
         include_archived: bool = False,
     ) -> list[UserMemoryRecord]:
-        """Search candidates: the nearest memories by embedding plus the best keyword matches, unordered."""
+        """Search candidates: the nearest memories by embedding, nearest first, then the best keyword matches."""
         ids = self._candidate_ids("user", query_vector, query, limit, include_archived)
         if not ids:
             return []
@@ -109,7 +109,8 @@ class UserMemoriesMixin:
             f"SELECT * FROM user_memories WHERE id IN ({', '.join('?' * len(ids))})",
             tuple(ids),
         ).fetchall()
-        return [map_user_memory(r) for r in rows]
+        order = {memory_id: i for i, memory_id in enumerate(ids)}
+        return sorted((map_user_memory(r) for r in rows), key=lambda m: order[m.id])
 
     def similar_user_memories(self, memory: UserMemoryRecord, k: int) -> list[tuple[UserMemoryRecord, float]]:
         """The active user memories nearest to `memory`, with their cosine similarity."""

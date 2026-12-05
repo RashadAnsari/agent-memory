@@ -56,10 +56,12 @@ The MCP server runs with [uv](https://docs.astral.sh/uv/). If `uv` is not on `PA
 
 ### MCP server
 
-`agent-memory` stores two kinds of memory and rejects vague, duplicate, and secret-containing entries, including passwords and keys written into a sentence. A save that reads much like an existing memory is stored and returned with that memory, so the agent can merge the two instead of keeping a reworded copy. Search finds memories by meaning and by keyword, then a reranker keeps only the ones relevant to the query, most relevant first: the best match even when it is worded differently from the query, and further matches only when they are clearly relevant, so an unrelated query returns nothing:
+`agent-memory` stores two kinds of memory and rejects vague, duplicate, and secret-containing entries, including passwords and keys written into a sentence. A save that reads much like an existing memory is stored and returned with that memory, so the agent can merge the two instead of keeping a reworded copy. Search finds memories by meaning and by keyword, then a reranker keeps only the ones relevant to the query, most relevant first: the best match even when it is worded differently from the query, and further matches only when they are clearly relevant, so an unrelated query returns nothing. When nothing is clearly relevant, search can still return one result marked `weak_match`: the memory that both the meaning search and the reranker rank first, which catches a short keyword query such as "unit test command" that the reranker scores too low:
 
 - **Project memory** is tied to the repository's `origin` remote, so it follows the repo across clones and machines. Repositories without a remote fall back to their local path. `project_search` with `all_projects: true` searches every project at once, and each result says which repository it came from.
 - **User memory** holds your preferences and applies to every project.
+
+A project memory can carry `paths`, glob patterns such as `packages/**/*.ts`, when it is a rule for certain files. When the agent reads or edits a matching file, the `post-tool-use` hook shows it the rule, once per turn, so the rule is applied even when the agent never thinks to search for it. Memories without `paths` reach the agent only through search.
 
 Tools: `project_remember`, `project_search`, `project_update`, `project_forget`, `project_purge`, and the same five for `user_`. See the [server README](plugins/agent-memory/mcp-servers/agent-memory/README.md) for details.
 
@@ -67,7 +69,7 @@ Tools: `project_remember`, `project_search`, `project_update`, `project_forget`,
 
 | Skill | What it does |
 |-------|--------------|
-| `agent-memory` | Search memory before non-trivial work, and save durable learnings after it, telling you each one in the chat. Teaches agents how to search with terms that find memories and how to write memories that later searches find |
+| `agent-memory` | Search memory before non-trivial work, and save durable learnings after it, telling you each one in the chat. Teaches agents how to search with questions that find memories, how to write memories that later searches find, and when to tie a memory to file paths |
 | `/remember <what>` | Saves something to project or user memory, or this session's learnings when given nothing, updating an existing memory instead of saving a reworded copy |
 | `/forget <what>` | Finds and removes matching entries from project and user memory |
 | `/enrich` | Mines the 100 most recently merged pull requests for decisions, conventions, and gotchas, and saves them to project memory |
@@ -80,7 +82,7 @@ Tools: `project_remember`, `project_search`, `project_update`, `project_forget`,
 |------|------|--------------|
 | `session-start` | Start of every session | Tells the agent to search memory and load the `agent-memory` skill before its first answer. |
 | `user-prompt-submit` | Every prompt | Repeats a one-line memory reminder, since session-start context fades in long conversations |
-| `post-tool-use` | After a file edit, a shell command, or a memory write | Records what the turn did, for the `stop` hook. In Cursor it runs on `afterFileEdit`, `afterShellExecution`, and `afterMCPExecution` |
+| `post-tool-use` | After a file read or edit, a shell command, or a memory write | Records what the turn did, for the `stop` hook, and shows the agent the project memories whose `paths` match a file it read or edited. Codex has no file-read tool, so there it matches files named in shell commands such as `cat` or `sed -n`. In Cursor it runs on `postToolUse` |
 | `stop` | End of a turn that edited files or ran commands and saved nothing | Asks the agent whether it learned anything durable and, if so, to save it and tell you what it saved and why. Turns that only answered, or already saved, finish without the extra check |
 
 Cursor drops the context a session-start hook returns and has no per-prompt hook, so the plugin also ships `rules/agent-memory.mdc`, an always-on rule with the same text.
@@ -89,7 +91,7 @@ Cursor drops the context a session-start hook returns and has no per-prompt hook
 
 ## Storage
 
-Memory lives in one SQLite database at `~/.agent-memory/memory.sqlite`, outside every repository and every plugin folder, so updating or uninstalling the plugin keeps it. Set `AGENT_MEMORY_DIR` to move it.
+Memory lives in one SQLite database at `~/.agent-memory/memory.sqlite`, outside every repository and every plugin folder, so updating or uninstalling the plugin keeps it. Next to it, `path-rules.tsv` lists the memories that carry `paths`, for the `post-tool-use` hook, which runs plain bash and cannot read SQLite; the server rewrites it on every change. Set `AGENT_MEMORY_DIR` to move both. Set it in the environment your agent starts in, not only in the MCP server's settings, so the hook finds the same folder.
 
 ---
 

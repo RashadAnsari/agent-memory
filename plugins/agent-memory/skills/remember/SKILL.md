@@ -61,6 +61,7 @@ For **project memory**, call `project_remember` (agent-memory MCP server) with:
 - `project_root`: value of `PROJECT_ROOT`
 - `content`: the memory written as in Step 4
 - `source`: `"user"` if the user explicitly told you, `"agent"` if you inferred it
+- `paths`: only when the fact is a rule for certain files or file types, glob patterns relative to the project root such as `["packages/**/*.ts"]`; the memory is then shown to any agent that reads or edits a matching file
 
 For **user memory**, call `user_remember` (agent-memory MCP server) with:
 - `content`: the memory written as in Step 4
