@@ -1,6 +1,6 @@
 {
   "name": "agent-memory",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Durable project and user memory with semantic search for Codex.",
   "author": {
     "name": "Rashad Ansari",
@@ -28,6 +28,18 @@
               "type": "command",
               "command": "PLATFORM=codex bash \"${PLUGIN_ROOT}/hooks/user-prompt-submit.sh\"",
               "timeout": 30
+            }
+          ]
+        }
+      ],
+      "PostToolUse": [
+        {
+          "matcher": "^(Bash|apply_patch|mcp__.*_(project|user)_(remember|update|forget))$",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "PLATFORM=codex bash \"${PLUGIN_ROOT}/hooks/post-tool-use.sh\"",
+              "timeout": 10
             }
           ]
         }

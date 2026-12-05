@@ -22,6 +22,19 @@ _HARD_DELETE_DESC = (
 _ID_DESC = "Numeric id of the memory record."
 
 
+def _with_similar(memory: object, similar: list, scope: str) -> dict:
+    """The saved memory, plus any existing memories that may state the same fact."""
+    result = dataclasses.asdict(memory)
+    if similar:
+        result["similar_memories"] = [{"id": m.id, "content": m.content, "similarity": round(s, 2)} for m, s in similar]
+        result["note"] = (
+            "Saved. The memories in similar_memories read much like this one. If one states the same fact, keep"
+            f" one copy: put the best wording in one with {scope}_update and archive the other with {scope}_forget."
+            " If they are different facts, leave both."
+        )
+    return result
+
+
 def _log_tool(name: str, **context: object) -> None:
     parts = " ".join(f"{k}={v!r}" for k, v in context.items())
     logger.debug("tool %s %s", name, parts)
@@ -39,7 +52,7 @@ def _register_project_tools(mcp: FastMCP, project_service: ProjectMemoryService)
             str | None, Field(description="Optional reference such as a file path, PR number, or test command.")
         ] = None,
     ) -> dict:
-        """Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. Search for the fact first and use project_update if a memory already covers it: the duplicate check only rejects identical text. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate."""
+        """Store a durable, reusable fact scoped to this project. Call this after completing work when you learned something non-obvious: a decision with rationale, a convention, an architecture fact, a gotcha, or a recurring bug cause. Search for the fact first and use project_update if a memory already covers it: the duplicate check only rejects identical text, and a save that reads much like an existing memory is stored and returned with similar_memories, to merge if they state the same fact. Rejected if content is too short, vague, or contains secrets. Idempotent by content: a second call with identical content raises MemoryQualityError (reason: 'duplicates'), confirming the memory already exists without creating a duplicate."""
         _log_tool("project_remember", project=project_root)
         mem = await project_service.remember(
             project_root=project_root,
@@ -47,7 +60,7 @@ def _register_project_tools(mcp: FastMCP, project_service: ProjectMemoryService)
             source=source,
             source_ref=source_ref,
         )
-        return dataclasses.asdict(mem)
+        return _with_similar(mem, project_service.similar(mem), "project")
 
     @mcp.tool(name="project_search")
     async def project_search(
@@ -127,14 +140,14 @@ def _register_user_tools(mcp: FastMCP, user_service: UserMemoryService) -> None:
         source: Annotated[str | None, Field(description="Where this was observed, e.g. 'agent' or 'user'.")] = None,
         source_ref: Annotated[str | None, Field(description="Optional contextual reference.")] = None,
     ) -> dict:
-        """Store a durable, cross-project fact about the user: their preferences, recurring behaviors, background context, global conventions, tool choices, or communication style. Applied across all projects and sessions. Search for the fact first and use user_update if a memory already covers it: the duplicate check only rejects identical text. Rejected if content is too short, vague, a duplicate, or contains secrets."""
+        """Store a durable, cross-project fact about the user: their preferences, recurring behaviors, background context, global conventions, tool choices, or communication style. Applied across all projects and sessions. Search for the fact first and use user_update if a memory already covers it: the duplicate check only rejects identical text, and a save that reads much like an existing memory is stored and returned with similar_memories, to merge if they state the same fact. Rejected if content is too short, vague, a duplicate, or contains secrets."""
         _log_tool("user_remember")
         mem = await user_service.remember(
             content=content,
             source=source,
             source_ref=source_ref,
         )
-        return dataclasses.asdict(mem)
+        return _with_similar(mem, user_service.similar(mem), "user")
 
     @mcp.tool(name="user_search")
     async def user_search(

@@ -69,6 +69,30 @@ _SECRET_SIGNALS = [
     re.compile(r"(?<![A-Za-z0-9])[A-Za-z0-9+/]*[+/][A-Za-z0-9+/]{30,}={0,2}(?![A-Za-z0-9+/=])"),
 ]
 
+# A credential given in a sentence, such as "the staging password is Xk9#vP2mQ7rL4tWz". The value
+# must look generated (letters and digits, no spaces) so that sentences like
+# "the password is stored in Vault" or "the token is refreshed hourly" are not rejected.
+_PROSE_SECRET = re.compile(
+    r"\b(?:password|passwd|passphrase|pwd|secret|api[ _-]?key|access[ _-]?key|token|credentials?)"
+    r"\b[^.\n]{0,40}?\b(?:is|are|was|=|:)\s*[`'\"]?"
+    r"(?P<value>[^\s`'\",;]{8,})",
+    re.IGNORECASE,
+)
+
+
+def _prose_secret_hit(value: str) -> bool:
+    for match in _PROSE_SECRET.finditer(value):
+        candidate = match.group("value").rstrip(".")
+        # Paths, URLs, hosts and dotted names (module.Class, host.internal:5432) are not credentials.
+        if any(c in candidate for c in "/.:@"):
+            continue
+        has_letter = any(c.isalpha() for c in candidate)
+        has_digit = any(c.isdigit() for c in candidate)
+        if has_letter and has_digit and not candidate.startswith(("$", "%")):
+            return True
+    return False
+
+
 _DUPLICATE_PROJECT_MSG = "Memory duplicates an existing active memory."
 _DUPLICATE_USER_MSG = "Memory duplicates an existing active user memory."
 
@@ -111,6 +135,8 @@ def looks_like_secret(value: str) -> bool:
     if _detect_secrets_hit(value):
         return True
     if any(sig.search(value) for sig in _SECRET_SIGNALS):
+        return True
+    if _prose_secret_hit(value):
         return True
     return any(
         len(part) >= 40

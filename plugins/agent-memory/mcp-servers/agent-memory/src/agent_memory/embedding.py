@@ -1,15 +1,18 @@
 import asyncio
 import os
+from typing import TYPE_CHECKING
 
-from fastembed import TextEmbedding
+# fastembed takes about 0.3 seconds to import, so it loads only when a model is needed.
+if TYPE_CHECKING:
+    from fastembed import TextEmbedding
 
 EMBEDDING_DIM = 384
 _MODEL_ID = os.environ.get("AGENT_MEMORY_EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
 
-_model: TextEmbedding | None = None
+_model: "TextEmbedding | None" = None
 
 
-def _get_model() -> TextEmbedding:
+def _get_model() -> "TextEmbedding":
     global _model
     if _model is None:
         from fastembed import TextEmbedding

@@ -242,3 +242,43 @@ async def test_hard_delete_removes_from_search(service: ProjectMemoryService, tm
         project_root=str(tmp_dir), query="embedding model lazy initialization startup", include_archived=True
     )
     assert all(r.id != memory.id for r in results)
+
+
+_PNPM = "Run the web-app test suite with pnpm test from the repository root; npm is not used in this repo."
+
+
+async def test_similar_finds_a_reworded_copy(service: ProjectMemoryService, tmp_dir):
+    base = await service.remember(project_root=str(tmp_dir), content=_PNPM)
+    await service.remember(
+        project_root=str(tmp_dir),
+        content="Pull requests are squash-merged, so the pull request title becomes the commit message on master.",
+    )
+    copy = await service.remember(
+        project_root=str(tmp_dir),
+        content="In web-app, tests are run from the repo root with pnpm test (npm is not used here).",
+    )
+
+    assert [m.id for m, _ in service.similar(copy)] == [base.id]
+
+
+async def test_similar_ignores_other_facts_and_archived_memories(service: ProjectMemoryService, tmp_dir):
+    base = await service.remember(project_root=str(tmp_dir), content=_PNPM)
+    other = await service.remember(
+        project_root=str(tmp_dir),
+        content="Pull requests are squash-merged, so the pull request title becomes the commit message on master.",
+    )
+    assert service.similar(other) == []
+
+    service.forget(project_root=str(tmp_dir), memory_id=base.id)
+    copy = await service.remember(
+        project_root=str(tmp_dir),
+        content="In web-app, tests are run from the repo root with pnpm test (npm is not used here).",
+    )
+    assert service.similar(copy) == []
+
+
+async def test_user_similar_finds_a_reworded_copy(user_service: UserMemoryService):
+    base = await user_service.remember(content="The user prefers short answers that lead with the result.")
+    copy = await user_service.remember(content="Keep answers short for this user and lead with the result.")
+
+    assert [m.id for m, _ in user_service.similar(copy)] == [base.id]

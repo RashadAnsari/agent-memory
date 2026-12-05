@@ -20,7 +20,7 @@ The memory database lives in `~/.agent-memory`, outside the plugin folder, so pl
 
 ## Platform Parity Rule
 
-The three plugin manifests in `plugins/agent-memory/` (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`) keep the same name, version, and author, the same description apart from the platform it names, and the same hook events wired to the same scripts, as far as each platform supports them. Cursor has no prompt-submit hook.
+The three plugin manifests in `plugins/agent-memory/` (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`) keep the same name, version, and author, the same description apart from the platform it names, and the same hook events wired to the same scripts, as far as each platform supports them. Cursor has no prompt-submit hook. `hooks/post-tool-use.sh` runs on Claude Code's and Codex's `PostToolUse` (with a matcher for edits, shell commands, and memory writes) and on Cursor's `afterFileEdit`, `afterShellExecution`, and `afterMCPExecution`; it keys each turn by the id each platform sends (`prompt_id`, `turn_id`, `generation_id`), and `stop.sh` reads it.
 
 Do not add a root `plugin.json` or a root `mcp.json` to the plugin. A root `plugin.json` makes Codex load it through the Agent Plugins loader, which silently drops every hook (openai/codex#39895), and stops Codex reading `.mcp.json`.
 
