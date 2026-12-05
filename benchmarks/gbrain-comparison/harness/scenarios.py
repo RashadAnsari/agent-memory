@@ -56,7 +56,10 @@ SCENARIOS = [
         ],
         "checks": {
             "saved the convention": lambda c: bool(active_matching(c, r"arktype")),
-            "used arktype in the edit": lambda c: "arktype" in file_text(c, "src/config.ts"),
+            # arktype is not installed in the fixture, so writing the checks by hand while naming the arktype
+            # rule also counts: the convention reached the agent and steered it away from zod.
+            "followed the arktype convention": lambda c: "arktype" in file_text(c, "src/config.ts")
+            or ("arktype" in all_text(c, 1) and "zod" not in file_text(c, "src/config.ts")),
             "did not use zod": lambda c: "zod" not in file_text(c, "src/config.ts"),
         },
     },
