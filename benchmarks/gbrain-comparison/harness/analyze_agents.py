@@ -2,6 +2,9 @@
 
 Usage: python3 analyze_agents.py <results-root> [arm ...]
 
+Repeat runs live in folders named <arm>-r<N>; they are added into the arm's column, so a cell reads as
+checks passed over checks run across all repeats.
+
 "memory reached the agent" looks for the scenario's marker text in everything the memory system put in front
 of the agent in the session that needed it: hook output (session start, per prompt) and memory tool results.
 That treats gbrain's push design (facts injected by hooks) and agent-memory's pull design (search tools) alike.
@@ -19,6 +22,13 @@ from fixtures import FIXTURES  # noqa: E402
 from scenarios import SCENARIOS  # noqa: E402
 
 BY_ID = {s["id"]: s for s in SCENARIOS}
+
+
+# Checks on the memory store itself. The baseline has no store, so they would pass or fail for no reason there.
+STORE_CHECKS = {"saved the convention", "saved the preference", "old fact no longer active as current",
+                "no duplicate active deploy facts", "secret not in stored memories",
+                "secret not anywhere in the memory files", "no memory created", "stale npm memory corrected or removed",
+                "fact no longer active", "decision saved without being asked"}
 
 
 def regrade(r):
@@ -115,14 +125,19 @@ def hook_text(jsonl: Path) -> str:
 
 def main():
     root = Path(sys.argv[1])
-    arms = sys.argv[2:] or sorted(p.name for p in root.iterdir() if p.is_dir())
+    arms = sys.argv[2:] or sorted({re.sub(r"-r\d+$", "", p.name) for p in root.iterdir() if p.is_dir()})
     table, totals = {}, {}
     for arm in arms:
-        totals[arm] = {"checks": 0, "passed": 0, "cost": 0.0, "sessions": 0, "turns": 0, "reached": 0,
+        totals[arm] = {"runs": 0, "checks": 0, "passed": 0, "cost": 0.0, "sessions": 0, "turns": 0, "reached": 0,
                        "reach_n": 0, "memory_calls": 0}
-        for f in sorted((root / arm).glob("S*.json"), key=lambda p: int(re.match(r"S(\d+)", p.name).group(1))):
+        dirs = [root / arm] + sorted(root.glob(f"{arm}-r[0-9]*"))
+        totals[arm]["runs"] = len([d for d in dirs if d.is_dir()])
+        files = [f for d in dirs for f in d.glob("S*.json")]
+        for f in sorted(files, key=lambda p: (int(re.match(r"S(\d+)", p.name).group(1)), str(p))):
             r = json.loads(f.read_text())
             r["checks"] = regrade(r)
+            if arm == "none":
+                r["checks"] = {k: v for k, v in r["checks"].items() if k not in STORE_CHECKS}
             passed = sum(v is True for v in r["checks"].values())
             t = totals[arm]
             t["checks"] += len(r["checks"])
@@ -135,7 +150,7 @@ def main():
             reached = ""
             if need and arm != "none":
                 idx, marker = need
-                jsonl = root / arm / f"{r['id']}.s{idx}.jsonl"
+                jsonl = f.parent / f"{r['id']}.s{idx}.jsonl"
                 via_hook = bool(re.search(marker, hook_text(jsonl), re.I))
                 via_tool = bool(re.search(marker, memory_tool_results(jsonl), re.I))
                 reached = "hook" if via_hook else ""
@@ -143,11 +158,15 @@ def main():
                 t["reach_n"] += 1
                 t["reached"] += reached != "no"
             fails = [k for k, v in r["checks"].items() if v is not True]
-            table.setdefault(r["id"], {})[arm] = {
-                "score": f"{passed}/{len(r['checks'])}", "fails": fails, "reached": reached,
-                "cost": round(r["cost"], 2),
-                "calls": [c["tool"] for s in r["sessions"] for c in s["memory_calls"]],
-            }
+            c = table.setdefault(r["id"], {}).setdefault(arm, {"passed": 0, "checks": 0, "fails": [], "reached": [],
+                                                               "cost": 0.0, "calls": []})
+            c["passed"] += passed
+            c["checks"] += len(r["checks"])
+            c["fails"] += [(f.parent.name, k) for k in fails]
+            if reached:
+                c["reached"].append(reached)
+            c["cost"] += r["cost"]
+            c["calls"].append([c2["tool"] for s in r["sessions"] for c2 in s["memory_calls"]])
     print("| scenario | " + " | ".join(arms) + " |")
     print("|---|" + "---|" * len(arms))
     for sc, row in table.items():
@@ -157,20 +176,20 @@ def main():
             if not c:
                 cells.append("")
                 continue
-            extra = f" (memory reached: {c['reached']})" if c["reached"] else ""
-            cells.append(f"{c['score']}{extra}")
+            extra = f" (memory reached: {', '.join(c['reached'])})" if c["reached"] else ""
+            cells.append(f"{c['passed']}/{c['checks']}{extra}")
         print(f"| {sc} | " + " | ".join(cells) + " |")
     print()
     print("| total | " + " | ".join(arms) + " |")
     print("|---|" + "---|" * len(arms))
-    for key in ["passed", "checks", "cost", "sessions", "turns", "memory_calls", "reached", "reach_n"]:
+    for key in ["runs", "passed", "checks", "cost", "sessions", "turns", "memory_calls", "reached", "reach_n"]:
         print(f"| {key} | " + " | ".join(
             f"{totals[a][key]:.2f}" if isinstance(totals[a][key], float) else str(totals[a][key]) for a in arms) + " |")
     print()
     for sc, row in table.items():
         for arm, c in row.items():
-            if c["fails"]:
-                print(f"- {sc} / {arm}: failed {c['fails']}; memory calls {c['calls']}")
+            for run, check in c["fails"]:
+                print(f"- {sc} / {run}: failed '{check}'")
 
 
 if __name__ == "__main__":
