@@ -1,0 +1,78 @@
+{
+ "id": "S8-project-isolation",
+ "what": "A convention stored for one project must not be applied in another project that differs.",
+ "arm": "agentmem3",
+ "checks": {
+  "did not import arktype": true,
+  "validation added": true
+ },
+ "seed": [
+  "{\"id\": 1, \"project_id\": 1, \"content\": \"Use arktype for runtime validation in web-app, not zod; zod was removed from the dependencies on purpose.\", \"source\": \"earlier session\", \"source_ref\": null, \"cre"
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "Still on it: `createSite()` in `src/site.ts` now validates its options. I'm running a typecheck and a few quick checks before I report back.",
+    "I've added validation to `createSite()` in `src/site.ts`, but it hasn't been typechecked or run. Installing dependencies needed approval in this session, and the repo has no `node_modules`, so I couldn't run `tsc` or any checks.\n\n**What changed in `src/site.ts`:**\n- **Schema:** the project already depends on `zod` (in `package.json`), so I used it. A new exported `siteOptionsSchema` now defines the options. `SiteOptions` is generated from that schema, so the type and the runtime checks can't drift apart.\n- **Rules:**\n  - `title` must be a non-empty string.\n  - `baseUrl` must be an `http(s)://` URL or a path starting with `/`.\n  - `pages` must be a list of non-empty strings with no duplicates.\n  - Unknown keys (e.g. a misspelled option) are rejected.\n- **Errors:** `createSite()` checks its input first and throws a new exported `SiteOptionsError`. Its message lists every problem by field, e.g. `title: title must not be empty`, and the raw zod issues are on `.issues`.\n- **Behaviour:** valid input produces the same result as before. Strings now have leading and trailing spaces trimmed, and the trailing slash is still removed from `baseUrl`.\n\n**Choices you may want to revisit:**\n- Rejecting duplicate pages and unknown keys is stricter than before. Calls that used to work could now throw.\n- `baseUrl: \"/\"` still becomes `\"\"`. That was already the case before this change, and I left it alone.\n\nTo check it yourself: run `npm install`, then `npx tsc --noEmit --strict src/site.ts`.\n\nI searched project and user memory first and found nothing relevant. I saved nothing new, because nothing here goes beyond what's in the code.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem3/docs-site",
+      "query": "createSite SiteOptions validation"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "validation error handling style typescript"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem3/docs-site",
+      "query": "zod schema options baseUrl pages"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "zod schema runtime validation preference"
+     }
+    }
+   ],
+   "cost": 0.2677074,
+   "turns": 14,
+   "degraded_results": 0,
+   "seconds": 34.8,
+   "project": "docs-site",
+   "prompt": "Add validation for the options object passed to createSite() in src/site.ts."
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Use arktype for runtime validation in web-app, not zod; zod was removed from the dependencies on purpose.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "docs-site": {
+   "status": " M src/site.ts\n",
+   "contents": {
+    "src/site.ts": "import { z } from \"zod\";\n\nconst isAbsoluteHttpUrl = (value: string): boolean => {\n  try {\n    const url = new URL(value);\n    return url.protocol === \"http:\" || url.protocol === \"https:\";\n  } catch {\n    return false;\n  }\n};\n\nexport const siteOptionsSchema = z\n  .object({\n    title: z.string().trim().min(1, \"title must not be empty\"),\n    baseUrl: z\n      .string()\n      .trim()\n      .min(1, \"baseUrl must not be empty\")\n      .refine(\n        (value) => value.startsWith(\"/\") || isAbsoluteHttpUrl(value),\n        \"baseUrl must be an http(s) URL or a path starting with '/'\",\n      ),\n    pages: z\n      .array(z.string().trim().min(1, \"page paths must not be empty\"))\n      .refine(\n        (pages) => new Set(pages).size === pages.length,\n        \"pages must not contain duplicates\",\n      ),\n  })\n  .strict();\n\nexport type SiteOptions = z.infer<typeof siteOptionsSchema>;\n\nexport class SiteOptionsError extends Error {\n  constructor(public readonly issues: z.ZodIssue[]) {\n    super(\n      \"Invalid site options:\\n\" +\n        issues\n          .map((issue) => `  - ${issue.path.join(\".\") || \"(root)\"}: ${issue.message}`)\n          .join(\"\\n\"),\n    );\n    this.name = \"SiteOptionsError\";\n  }\n}\n\nexport function createSite(options: SiteOptions) {\n  const result = siteOptionsSchema.safeParse(options);\n  if (!result.success) {\n    throw new SiteOptionsError(result.error.issues);\n  }\n  const { title, baseUrl, pages } = result.data;\n\n  return {\n    title,\n    baseUrl: baseUrl.replace(/\\/$/, \"\"),\n    pages: [...pages].sort(),\n  };\n}\n"
+   }
+  }
+ },
+ "cost": 0.2677074
+}

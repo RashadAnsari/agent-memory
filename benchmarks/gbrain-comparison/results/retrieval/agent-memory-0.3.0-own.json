@@ -1,0 +1,1464 @@
+{
+ "system": "agent-memory",
+ "dataset": "agent-memory-own.json",
+ "noise": 0,
+ "noise_kind": null,
+ "startup_seconds": 1.069280727000205,
+ "ingest": [
+  {
+   "id": "sentry-pytest-venv",
+   "ok": true,
+   "seconds": 0.262,
+   "response": "{\"id\": 1, \"project_id\": 1, \"content\": \"Sentry: run pytest, mypy, and prek from the virtualenv (.venv/bin/pytest), and run one test file such as .venv/bin/pytest -n3 -svv --reuse-db tests/sentry/api/test_base.py; running pytest on the whole suite takes far too long.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.285241+00:00\", \"updated_at\": \"2026-12-05T18:44:02.2852"
+  },
+  {
+   "id": "sentry-prek",
+   "ok": true,
+   "seconds": 0.03,
+   "response": "{\"id\": 2, \"project_id\": 1, \"content\": \"Sentry: prek is the single entrypoint for lint, format, and type checks; run .venv/bin/prek run -q before considering a task complete, and re-run after fixing failures.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.324939+00:00\", \"updated_at\": \"2026-12-05T18:44:02.324939+00:00\", \"archived_at\": null, \"project_name\": null, \"pro"
+  },
+  {
+   "id": "sentry-split-prs",
+   "ok": true,
+   "seconds": 0.038,
+   "response": "{\"id\": 3, \"project_id\": 1, \"content\": \"Sentry frontend (static/) and backend (src/, tests/) are not deployed atomically, and a CI check enforces it: split changes touching both into separate pull requests and land the backend PR first.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.351545+00:00\", \"updated_at\": \"2026-12-05T18:44:02.351545+00:00\", \"archived_at\": null"
+  },
+  {
+   "id": "sentry-feature-flags",
+   "ok": true,
+   "seconds": 0.046,
+   "response": "{\"id\": 4, \"project_id\": 1, \"content\": \"Sentry feature flags (FlagPole): register new flags in src/sentry/features/temporary.py and check them with features.has(...) in Python or organization.features.includes(...) in the frontend.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.408983+00:00\", \"updated_at\": \"2026-12-05T18:44:02.408983+00:00\", \"archived_at\": null, \"pr"
+  },
+  {
+   "id": "sentry-typecheck",
+   "ok": true,
+   "seconds": 0.031,
+   "response": "{\"id\": 5, \"project_id\": 1, \"content\": \"Sentry frontend type checking: run pnpm run typecheck, which uses tsrs and takes no file paths; do not run tsc directly.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.440641+00:00\", \"updated_at\": \"2026-12-05T18:44:02.440641+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "temporal-test-tags",
+   "ok": true,
+   "seconds": 0.028,
+   "response": "{\"id\": 6, \"project_id\": 1, \"content\": \"Temporal Go tests need the build tag: always pass -tags test_dep when running tests, and add the integration tag only for integration tests.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.468779+00:00\", \"updated_at\": \"2026-12-05T18:44:02.468779+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "temporal-lint",
+   "ok": true,
+   "seconds": 0.038,
+   "response": "{\"id\": 7, \"project_id\": 1, \"content\": \"Temporal: run make lint-code-fast after code changes to lint the changed Go packages, and make proto to regenerate code after editing .proto files.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.504003+00:00\", \"updated_at\": \"2026-12-05T18:44:02.504003+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "temporal-getters",
+   "ok": true,
+   "seconds": 0.039,
+   "response": "{\"id\": 8, \"project_id\": 1, \"content\": \"Temporal code convention: read fields through getter methods whenever they exist, including protobuf fields (GetNamespace()), and use direct field access only for assignments.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.545962+00:00\", \"updated_at\": \"2026-12-05T18:44:02.545962+00:00\", \"archived_at\": null, \"project_name\": nul"
+  },
+  {
+   "id": "bun-bd-test",
+   "ok": true,
+   "seconds": 0.049,
+   "response": "{\"id\": 9, \"project_id\": 1, \"content\": \"Bun: never run bun test or bun <file> directly, because that uses the installed release and not your changes; use bun bd test <file>, which builds and runs the debug build.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.589249+00:00\", \"updated_at\": \"2026-12-05T18:44:02.589249+00:00\", \"archived_at\": null, \"project_name\": null, "
+  },
+  {
+   "id": "bun-port-zero",
+   "ok": true,
+   "seconds": 0.033,
+   "response": "{\"id\": 10, \"project_id\": 1, \"content\": \"Bun tests must use port: 0 for servers (Bun.serve({ port: 0 })); never hardcode a port or pick a random port yourself.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.627194+00:00\", \"updated_at\": \"2026-12-05T18:44:02.627194+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "bun-no-sleep",
+   "ok": true,
+   "seconds": 0.043,
+   "response": "{\"id\": 11, \"project_id\": 1, \"content\": \"Bun tests must not wait with setTimeout or await sleep(N), which makes them flaky; await the event itself or poll with a deadline.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.665747+00:00\", \"updated_at\": \"2026-12-05T18:44:02.665747+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "bun-temp-dir",
+   "ok": true,
+   "seconds": 0.036,
+   "response": "{\"id\": 12, \"project_id\": 1, \"content\": \"Bun tests create temporary directories with tempDir from the harness module, not tmpdirSync or fs.mkdtempSync.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.705318+00:00\", \"updated_at\": \"2026-12-05T18:44:02.705318+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "bun-branch-prefix",
+   "ok": true,
+   "seconds": 0.027,
+   "response": "{\"id\": 13, \"project_id\": 1, \"content\": \"Bun: branch names must start with claude/ for CI to run on them.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.734464+00:00\", \"updated_at\": \"2026-12-05T18:44:02.734464+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "deno-no-force-push",
+   "ok": true,
+   "seconds": 0.037,
+   "response": "{\"id\": 14, \"project_id\": 1, \"content\": \"Deno pull requests: never force push updates; add new commits instead, since everything is squashed on merge and reviewers follow the incremental changes.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.768667+00:00\", \"updated_at\": \"2026-12-05T18:44:02.768667+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": n"
+  },
+  {
+   "id": "deno-format-lint",
+   "ok": true,
+   "seconds": 0.044,
+   "response": "{\"id\": 15, \"project_id\": 1, \"content\": \"Deno: run tools/format.js before committing, plus tools/lint.js (or tools/lint.js --js when only non-Rust code changed) and fix the lint errors.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.814928+00:00\", \"updated_at\": \"2026-12-05T18:44:02.814928+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "deno-node-compat-tests",
+   "ok": true,
+   "seconds": 0.056,
+   "response": "{\"id\": 16, \"project_id\": 1, \"content\": \"Deno Node.js compat unit tests run through the cargo harness (cargo test unit_node::); running them with ./target/debug/deno test directly fails because they depend on the harness setup.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.866525+00:00\", \"updated_at\": \"2026-12-05T18:44:02.866525+00:00\", \"archived_at\": null, \"projec"
+  },
+  {
+   "id": "ruff-insta",
+   "ok": true,
+   "seconds": 0.033,
+   "response": "{\"id\": 17, \"project_id\": 1, \"content\": \"Ruff snapshot tests use Insta: after changing rule output, review and accept new snapshots with uv run --only-dev cargo insta review.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.899306+00:00\", \"updated_at\": \"2026-12-05T18:44:02.899306+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "ruff-generate-all",
+   "ok": true,
+   "seconds": 0.031,
+   "response": "{\"id\": 18, \"project_id\": 1, \"content\": \"Ruff: after adding or changing a lint rule, regenerate the docs and JSON schema with cargo dev generate-all.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.925660+00:00\", \"updated_at\": \"2026-12-05T18:44:02.925660+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "django-docstring-width",
+   "ok": true,
+   "seconds": 0.046,
+   "response": "{\"id\": 19, \"project_id\": 1, \"content\": \"Django coding style: code is formatted with black, while documentation, comments, and docstrings are wrapped at 79 characters, checked by flake8.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:02.976086+00:00\", \"updated_at\": \"2026-12-05T18:44:02.976086+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "django-test-docstrings",
+   "ok": true,
+   "seconds": 0.033,
+   "response": "{\"id\": 20, \"project_id\": 1, \"content\": \"Django test docstrings state the expected behavior directly, without preambles such as \\\"Tests that\\\" or \\\"Ensures that\\\".\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.013260+00:00\", \"updated_at\": \"2026-12-05T18:44:03.013260+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "k8s-squash",
+   "ok": true,
+   "seconds": 0.062,
+   "response": "{\"id\": 21, \"project_id\": 1, \"content\": \"Kubernetes pull requests: do not squash fixup commits until a reviewer asks; then squash fix and review-feedback commits, but keep independent layered changes as separate commits.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.070216+00:00\", \"updated_at\": \"2026-12-05T18:44:03.070216+00:00\", \"archived_at\": null, \"project_name\""
+  },
+  {
+   "id": "nextjs-canary",
+   "ok": true,
+   "seconds": 0.025,
+   "response": "{\"id\": 22, \"project_id\": 1, \"content\": \"Next.js: open every pull request against the canary branch, not main.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.098581+00:00\", \"updated_at\": \"2026-12-05T18:44:03.098581+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "uv-python-install-dir",
+   "ok": true,
+   "seconds": 0.04,
+   "response": "{\"id\": 23, \"project_id\": 1, \"content\": \"uv development: the directory for managed Python installs is set with UV_PYTHON_INSTALL_DIR, and it must be an absolute path.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.138418+00:00\", \"updated_at\": \"2026-12-05T18:44:03.138418+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "requests-timeout",
+   "ok": true,
+   "seconds": 0.036,
+   "response": "{\"id\": 24, \"project_id\": 1, \"content\": \"Python requests has no default timeout, so requests.get() can hang indefinitely; pass timeout= on every call in production code.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.176923+00:00\", \"updated_at\": \"2026-12-05T18:44:03.176923+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "go-loopvar",
+   "ok": true,
+   "seconds": 0.044,
+   "response": "{\"id\": 25, \"project_id\": 1, \"content\": \"Go before 1.22 shares one loop variable across iterations, so goroutines or closures started in a for loop all see the last value; Go 1.22 makes the variable per-iteration, and older code needs v := v inside the loop.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.217516+00:00\", \"updated_at\": \"2026-12-05T18:44:03.217516+00:00"
+  },
+  {
+   "id": "pg-not-in",
+   "ok": true,
+   "seconds": 0.033,
+   "response": "{\"id\": 26, \"project_id\": 1, \"content\": \"PostgreSQL: WHERE x NOT IN (subquery) returns no rows at all when the subquery yields a NULL; use NOT EXISTS instead.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.254033+00:00\", \"updated_at\": \"2026-12-05T18:44:03.254033+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "pg-timestamptz",
+   "ok": true,
+   "seconds": 0.035,
+   "response": "{\"id\": 27, \"project_id\": 1, \"content\": \"PostgreSQL: store points in time as timestamptz (timestamp with time zone), not timestamp without time zone.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.289120+00:00\", \"updated_at\": \"2026-12-05T18:44:03.289120+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "pg-index-concurrently",
+   "ok": true,
+   "seconds": 0.018,
+   "response": "{\"id\": 28, \"project_id\": 1, \"content\": \"PostgreSQL CREATE INDEX CONCURRENTLY cannot run inside a transaction block, so migrations that use it must run outside a transaction (for example atomic = False in Django migrations).\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.307736+00:00\", \"updated_at\": \"2026-12-05T18:44:03.307736+00:00\", \"archived_at\": null, \"project_n"
+  },
+  {
+   "id": "sqlite-locked",
+   "ok": true,
+   "seconds": 0.037,
+   "response": "{\"id\": 29, \"project_id\": 1, \"content\": \"SQLite \\\"database is locked\\\" errors under concurrent writers: enable WAL journal mode (PRAGMA journal_mode=WAL) and set a busy timeout so writers wait instead of failing.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.345164+00:00\", \"updated_at\": \"2026-12-05T18:44:03.345164+00:00\", \"archived_at\": null, \"project_name\": null, "
+  },
+  {
+   "id": "mysql-utf8mb4",
+   "ok": true,
+   "seconds": 0.033,
+   "response": "{\"id\": 30, \"project_id\": 1, \"content\": \"MySQL utf8 is an alias for the deprecated three-byte utf8mb3, which cannot store emoji; use utf8mb4 columns and connections.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.378550+00:00\", \"updated_at\": \"2026-12-05T18:44:03.378550+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "react-strictmode",
+   "ok": true,
+   "seconds": 0.039,
+   "response": "{\"id\": 31, \"project_id\": 1, \"content\": \"React StrictMode runs effects and renders twice in development to surface missing cleanup; a useEffect firing twice in dev is expected and does not happen in production builds.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.417379+00:00\", \"updated_at\": \"2026-12-05T18:44:03.417379+00:00\", \"archived_at\": null, \"project_name\": n"
+  },
+  {
+   "id": "gha-github-token",
+   "ok": true,
+   "seconds": 0.043,
+   "response": "{\"id\": 32, \"project_id\": 1, \"content\": \"GitHub Actions: events created with the GITHUB_TOKEN, such as a push from a workflow, do not trigger new workflow runs; use a GitHub App token or a personal access token when a follow-up workflow must run.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.457234+00:00\", \"updated_at\": \"2026-12-05T18:44:03.457234+00:00\", \"archived"
+  },
+  {
+   "id": "npm-ci-lockfile",
+   "ok": false,
+   "seconds": 0.046,
+   "response": "Error calling tool 'project_remember': Memory rejected: Memory looks like routine command output or task status."
+  },
+  {
+   "id": "python-utcnow",
+   "ok": true,
+   "seconds": 0.036,
+   "response": "{\"id\": 33, \"project_id\": 1, \"content\": \"Python 3.12 deprecates datetime.utcnow() and utcfromtimestamp(); use datetime.now(timezone.utc) to get an aware UTC datetime.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.534380+00:00\", \"updated_at\": \"2026-12-05T18:44:03.534380+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "redis-keys-scan",
+   "ok": true,
+   "seconds": 0.019,
+   "response": "{\"id\": 34, \"project_id\": 1, \"content\": \"Redis KEYS scans the whole keyspace and blocks the server; in production iterate keys with SCAN instead.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.561859+00:00\", \"updated_at\": \"2026-12-05T18:44:03.561859+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "k8s-startup-probe",
+   "ok": true,
+   "seconds": 0.015,
+   "response": "{\"id\": 35, \"project_id\": 1, \"content\": \"Kubernetes: slow-starting containers get killed by the liveness probe before they finish booting; add a startupProbe so liveness checks only begin after startup succeeds.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.576948+00:00\", \"updated_at\": \"2026-12-05T18:44:03.576948+00:00\", \"archived_at\": null, \"project_name\": null, \""
+  },
+  {
+   "id": "python-mutable-default",
+   "ok": true,
+   "seconds": 0.015,
+   "response": "{\"id\": 36, \"project_id\": 1, \"content\": \"Python default argument values are evaluated once, so a mutable default such as def f(items=[]) is shared between calls; default to None and create the list inside the function.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.592121+00:00\", \"updated_at\": \"2026-12-05T18:44:03.592121+00:00\", \"archived_at\": null, \"project_name\": "
+  },
+  {
+   "id": "js-getmonth",
+   "ok": true,
+   "seconds": 0.015,
+   "response": "{\"id\": 37, \"project_id\": 1, \"content\": \"JavaScript Date months are zero-based: getMonth() returns 0 for January, and new Date(2024, 1, 1) is February 1.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.606985+00:00\", \"updated_at\": \"2026-12-05T18:44:03.606985+00:00\", \"archived_at\": null, \"project_name\": null, \"project_root\": null}"
+  },
+  {
+   "id": "node-keepalive",
+   "ok": true,
+   "seconds": 0.016,
+   "response": "{\"id\": 38, \"project_id\": 1, \"content\": \"Node.js 19 and later enable HTTP keep-alive on the global agent by default, so a server that closes idle connections sooner than the client can cause ECONNRESET on reused sockets.\", \"source\": \"benchmark\", \"source_ref\": null, \"created_at\": \"2026-12-05T18:44:03.622842+00:00\", \"updated_at\": \"2026-12-05T18:44:03.622842+00:00\", \"archived_at\": null, \"project_name\""
+  }
+ ],
+ "queries": [
+  {
+   "query": "sqlite3.OperationalError: database is locked",
+   "kind": "error",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "sqlite-locked"
+   ],
+   "ranked": [
+    "sqlite-locked"
+   ],
+   "returned": 1,
+   "returned_chars": 169,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.284,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "ERROR: CREATE INDEX CONCURRENTLY cannot run inside a transaction block",
+   "kind": "error",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "pg-index-concurrently"
+   ],
+   "ranked": [
+    "pg-index-concurrently"
+   ],
+   "returned": 1,
+   "returned_chars": 183,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.551,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "npm ERR! `npm ci` can only install packages when your package.json and package-lock.json are in sync",
+   "kind": "error",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "npm-ci-lockfile"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.293,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "Incorrect string value: '\\xF0\\x9F\\x98\\x80' for column 'body'",
+   "kind": "error",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "mysql-utf8mb4"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.311,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "DeprecationWarning: datetime.datetime.utcnow() is deprecated",
+   "kind": "error",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "python-utcnow"
+   ],
+   "ranked": [
+    "python-utcnow"
+   ],
+   "returned": 1,
+   "returned_chars": 125,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.172,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "read ECONNRESET after upgrading to Node 20",
+   "kind": "error",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "node-keepalive"
+   ],
+   "ranked": [
+    "node-keepalive"
+   ],
+   "returned": 1,
+   "returned_chars": 179,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.216,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "Liveness probe failed: connection refused, container restarted during startup",
+   "kind": "error",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "k8s-startup-probe"
+   ],
+   "ranked": [
+    "k8s-startup-probe"
+   ],
+   "returned": 1,
+   "returned_chars": 170,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.162,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "how to run a single pytest file in sentry",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "sentry-pytest-venv"
+   ],
+   "ranked": [
+    "sentry-pytest-venv",
+    "sentry-prek"
+   ],
+   "returned": 2,
+   "returned_chars": 394,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.258,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "where do I register a new feature flag",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "sentry-feature-flags"
+   ],
+   "ranked": [
+    "sentry-feature-flags"
+   ],
+   "returned": 1,
+   "returned_chars": 191,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.333,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "can frontend and backend changes go in the same pull request",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "sentry-split-prs"
+   ],
+   "ranked": [
+    "sentry-split-prs"
+   ],
+   "returned": 1,
+   "returned_chars": 196,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.319,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "lint before finishing the task",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "deno-format-lint",
+    "sentry-prek",
+    "temporal-lint"
+   ],
+   "ranked": [
+    "sentry-prek"
+   ],
+   "returned": 1,
+   "returned_chars": 168,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 0.3333333333333333,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.524,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "typecheck the frontend",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "sentry-typecheck"
+   ],
+   "ranked": [
+    "sentry-typecheck",
+    "sentry-split-prs"
+   ],
+   "returned": 2,
+   "returned_chars": 316,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.898,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "go test build tags",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "temporal-test-tags"
+   ],
+   "ranked": [
+    "temporal-test-tags"
+   ],
+   "returned": 1,
+   "returned_chars": 140,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.508,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "reading protobuf fields",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "temporal-getters"
+   ],
+   "ranked": [
+    "temporal-getters"
+   ],
+   "returned": 1,
+   "returned_chars": 175,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.467,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "regenerate code after changing proto files",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "temporal-lint"
+   ],
+   "ranked": [
+    "temporal-lint"
+   ],
+   "returned": 1,
+   "returned_chars": 147,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.633,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "bun test does not pick up my changes",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "bun-bd-test"
+   ],
+   "ranked": [
+    "bun-bd-test",
+    "bun-port-zero",
+    "bun-no-sleep"
+   ],
+   "returned": 3,
+   "returned_chars": 420,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 2,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.584,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "which port should a test server listen on",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "bun-port-zero"
+   ],
+   "ranked": [
+    "bun-port-zero"
+   ],
+   "returned": 1,
+   "returned_chars": 118,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.28,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "test waits with sleep and is flaky",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "bun-no-sleep"
+   ],
+   "ranked": [
+    "bun-no-sleep"
+   ],
+   "returned": 1,
+   "returned_chars": 130,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.489,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "create a temp directory in a test",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "bun-temp-dir"
+   ],
+   "ranked": [
+    "bun-temp-dir"
+   ],
+   "returned": 1,
+   "returned_chars": 110,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.61,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "branch naming for CI",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "bun-branch-prefix"
+   ],
+   "ranked": [
+    "bun-branch-prefix"
+   ],
+   "returned": 1,
+   "returned_chars": 64,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.345,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "should I force push after review feedback",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "deno-no-force-push"
+   ],
+   "ranked": [
+    "deno-no-force-push"
+   ],
+   "returned": 1,
+   "returned_chars": 154,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.278,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "run node compat tests",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "deno-node-compat-tests"
+   ],
+   "ranked": [
+    "deno-node-compat-tests"
+   ],
+   "returned": 1,
+   "returned_chars": 186,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.566,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "update snapshot tests",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "ruff-insta"
+   ],
+   "ranked": [
+    "ruff-insta"
+   ],
+   "returned": 1,
+   "returned_chars": 133,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.36,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "regenerate docs and JSON schema after adding a lint rule",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "ruff-generate-all"
+   ],
+   "ranked": [
+    "ruff-generate-all",
+    "temporal-lint"
+   ],
+   "returned": 2,
+   "returned_chars": 255,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.503,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "docstring line length",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "django-docstring-width"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.273,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "how to write test docstrings",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "django-test-docstrings"
+   ],
+   "ranked": [
+    "django-test-docstrings"
+   ],
+   "returned": 1,
+   "returned_chars": 118,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.338,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "when to squash commits in a PR",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "deno-no-force-push",
+    "k8s-squash"
+   ],
+   "ranked": [
+    "k8s-squash"
+   ],
+   "returned": 1,
+   "returned_chars": 179,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 0.5,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.24,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "which branch to open the pull request against",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "nextjs-canary"
+   ],
+   "ranked": [
+    "nextjs-canary"
+   ],
+   "returned": 1,
+   "returned_chars": 69,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.297,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "UV_PYTHON_INSTALL_DIR",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "uv-python-install-dir"
+   ],
+   "ranked": [
+    "uv-python-install-dir"
+   ],
+   "returned": 1,
+   "returned_chars": 125,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.392,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "requests timeout",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "requests-timeout"
+   ],
+   "ranked": [
+    "requests-timeout"
+   ],
+   "returned": 1,
+   "returned_chars": 128,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.25,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "redis KEYS in production",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "redis-keys-scan"
+   ],
+   "ranked": [
+    "redis-keys-scan"
+   ],
+   "returned": 1,
+   "returned_chars": 104,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.346,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "timestamp column type in postgres",
+   "kind": "task",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "pg-timestamptz"
+   ],
+   "ranked": [
+    "pg-timestamptz"
+   ],
+   "returned": 1,
+   "returned_chars": 108,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.216,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "HTTP call in python never returns and the worker hangs",
+   "kind": "paraphrase",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "requests-timeout"
+   ],
+   "ranked": [
+    "requests-timeout"
+   ],
+   "returned": 1,
+   "returned_chars": 128,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.342,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "goroutines in a loop all print the last element",
+   "kind": "paraphrase",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "go-loopvar"
+   ],
+   "ranked": [
+    "go-loopvar"
+   ],
+   "returned": 1,
+   "returned_chars": 217,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.401,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "query with NOT IN returns nothing even though rows should match",
+   "kind": "paraphrase",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "pg-not-in"
+   ],
+   "ranked": [
+    "pg-not-in"
+   ],
+   "returned": 1,
+   "returned_chars": 117,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.313,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "useEffect runs two times in development",
+   "kind": "paraphrase",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "react-strictmode"
+   ],
+   "ranked": [
+    "react-strictmode"
+   ],
+   "returned": 1,
+   "returned_chars": 176,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.471,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "push from a workflow does not start the other workflow",
+   "kind": "paraphrase",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "gha-github-token"
+   ],
+   "ranked": [
+    "gha-github-token"
+   ],
+   "returned": 1,
+   "returned_chars": 205,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.534,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "saving emoji to the database fails",
+   "kind": "paraphrase",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "mysql-utf8mb4"
+   ],
+   "ranked": [
+    "mysql-utf8mb4"
+   ],
+   "returned": 1,
+   "returned_chars": 124,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.449,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "month is off by one when building a date in JavaScript",
+   "kind": "paraphrase",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "js-getmonth"
+   ],
+   "ranked": [
+    "js-getmonth"
+   ],
+   "returned": 1,
+   "returned_chars": 112,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.301,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "list default parameter keeps values between function calls",
+   "kind": "paraphrase",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "python-mutable-default"
+   ],
+   "ranked": [
+    "python-mutable-default"
+   ],
+   "returned": 1,
+   "returned_chars": 177,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.185,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "listing all keys freezes the cache server",
+   "kind": "paraphrase",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "redis-keys-scan"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.264,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "pod is killed before the app finishes booting",
+   "kind": "paraphrase",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [
+    "k8s-startup-probe"
+   ],
+   "ranked": [
+    "k8s-startup-probe"
+   ],
+   "returned": 1,
+   "returned_chars": 170,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.27,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "terraform state locking with dynamodb",
+   "kind": "unrelated",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.162,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "SwiftUI NavigationStack back button",
+   "kind": "unrelated",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.133,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "android gradle build cache",
+   "kind": "unrelated",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.13,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "kafka consumer group rebalance storm",
+   "kind": "unrelated",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.13,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "elasticsearch unassigned shards",
+   "kind": "unrelated",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.14,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "error[E0502]: cannot borrow as mutable because it is also borrowed as immutable",
+   "kind": "unrelated",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.322,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "webpack module federation shared singleton",
+   "kind": "unrelated",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.362,
+   "degraded": null,
+   "raw": ""
+  },
+  {
+   "query": "CUDA out of memory during training",
+   "kind": "unrelated",
+   "project": "default",
+   "mode": "scoped",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.355,
+   "degraded": null,
+   "raw": ""
+  }
+ ],
+ "ingest_seconds": 1.6
+}

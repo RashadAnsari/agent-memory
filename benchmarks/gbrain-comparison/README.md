@@ -12,7 +12,7 @@ Compares this repository's `agent-memory` plugin with [gbrain](https://github.co
 
 ## Systems
 
-- `agent-memory` 0.2.0 (commit `c674e4a`), installed with `claude plugin marketplace add` and `claude plugin install agent-memory@agent-memory`.
+- `agent-memory` 0.2.0 (commit `c674e4a`), installed with `claude plugin marketplace add` and `claude plugin install agent-memory@agent-memory`. The `agentmem3` arm and the `agent-memory-0.3.0-*` result files are agent-memory 0.3.0 (branch `claude/agent-memory-improvements`, commit `92d6148`), installed the same way; `agent_run.py agentmem3` runs it.
 - gbrain `0.60.800.0` from the `stable` branch (commit `3d604f1`), installed with `bun install -g` and wired with `gbrain setup claude-code --capture`, automatic saving set to `salient` (the setting gbrain recommends). Two configurations:
   - `gbrain-voyage`: `gbrain init --pglite --embedding-model voyage:voyage-4` and `setup --providers`, gbrain's default keyed stack (Voyage embeddings plus the `rerank-3-lite` reranker).
   - `gbrain-keyless`: gbrain's default zero-key install (keyword search plus typed graph).

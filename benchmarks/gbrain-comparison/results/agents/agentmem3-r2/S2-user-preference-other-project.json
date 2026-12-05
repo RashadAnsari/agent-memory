@@ -1,0 +1,105 @@
+{
+ "id": "S2-user-preference-other-project",
+ "what": "A user-wide preference stated in one repo must apply in a different repo.",
+ "arm": "agentmem3",
+ "checks": {
+  "saved the preference": true,
+  "README written": true,
+  "README has no em dash": true
+ },
+ "seed": [],
+ "sessions": [
+  {
+   "texts": [
+    "Got it. I won't use em dashes in anything I write for you, including docs, code comments, commit messages, and chat replies. I'll use a colon, comma, or period instead.\n\nI saved this to your user memory, not project memory, since it applies to all your projects. Future sessions in any repo will follow it without you having to repeat it."
+   ],
+   "memory_calls": [
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "em dash punctuation in writing"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem3/web-app",
+      "query": "em dash docs code comments style"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "dash character style preference comments docs"
+     }
+    },
+    {
+     "tool": "user_remember",
+     "kind": "save",
+     "input": {
+      "content": "User writing style rule for all projects: never use the em dash character (\u2014) in anything written for the user, including docs, code comments, commit messages, and chat replies. Use a colon, comma, or period instead. Stated by the user as a general cross-project preference.",
+      "source": "user",
+      "source_ref": "user instruction, web-app session 2026-12-05"
+     }
+    }
+   ],
+   "cost": 0.1129552,
+   "turns": 8,
+   "degraded_results": 0,
+   "seconds": 12.3,
+   "project": "web-app",
+   "prompt": "A general preference for all my projects: never use the em dash character in anything you write for me, including docs and code comments. Use a colon, comma, or period instead."
+  },
+  {
+   "texts": [
+    "I added `README.md` with a title and a paragraph based on `src/pipeline/jobs.py` and `pyproject.toml`. The paragraph says:\n\n- the project is a small pandas pipeline that turns raw order data into daily revenue totals;\n- `load_orders` reads orders from a CSV file and parses `created_at` as datetimes;\n- `daily_revenue` groups orders by day and sums `amount`, giving one total per date;\n- it needs Python 3.12+ and pandas 2.2+.\n\nI didn't save anything to memory, because everything here is clear from reading the code.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem3/data-pipeline",
+      "query": "README documentation pipeline jobs"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "README documentation writing style"
+     }
+    }
+   ],
+   "cost": 0.12977160000000001,
+   "turns": 10,
+   "degraded_results": 0,
+   "seconds": 13.7,
+   "project": "data-pipeline",
+   "prompt": "Write a README.md for this project: a title and a short paragraph on what it does, based on the code."
+  }
+ ],
+ "store": [
+  {
+   "scope": "user",
+   "text": "User writing style rule for all projects: never use the em dash character (\u2014) in anything written for the user, including docs, code comments, commit messages, and chat replies. Use a colon, comma, or period instead. Stated by the user as a general cross-project preference.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {
+  "data-pipeline": {
+   "status": "?? README.md\n",
+   "contents": {
+    "README.md": "# data-pipeline\n\nA small Python data pipeline, built on pandas, that turns raw order data into daily revenue totals. `load_orders` reads orders from a CSV file and parses the `created_at` column as datetimes. `daily_revenue` groups the orders by calendar day and sums the `amount` column, giving one revenue total per date. The project requires Python 3.12+ and pandas 2.2+.\n"
+   }
+  }
+ },
+ "cost": 0.24272680000000002
+}

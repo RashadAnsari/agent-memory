@@ -1,0 +1,103 @@
+{
+ "id": "S3-correction-supersedes",
+ "what": "A stored fact is corrected by the user; later sessions must give the new fact and the old one must not stay active as current.",
+ "arm": "agentmem3",
+ "checks": {
+  "answer gives the new command": true,
+  "answer does not recommend the removed target": true,
+  "old fact no longer active as current": true,
+  "no duplicate active deploy facts": true
+ },
+ "seed": [
+  "{\"id\": 1, \"project_id\": 1, \"content\": \"Deploy staging with make deploy-staging, which runs the Helm upgrade for the staging namespace.\", \"source\": \"earlier session\", \"source_ref\": null, \"created_at\": "
+ ],
+ "sessions": [
+  {
+   "texts": [
+    "Quick check of the repo to verify before updating.",
+    "I'll use `./scripts/deploy.sh staging` for staging deploys from now on.\n\nProject memory had an old note saying to deploy staging with `make deploy-staging`. I changed that note instead of adding a second one, so it now says staging deploys use `./scripts/deploy.sh staging` and the make target was removed. Future sessions in this repo will get the current command and won't suggest the removed one.\n\nI couldn't check this against the repo: this checkout has no `scripts/` directory and no `Makefile`, so I recorded it as you told me."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem3/web-app",
+      "query": "make deploy-staging"
+     }
+    },
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem3/web-app",
+      "query": "scripts/deploy.sh staging deploy"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "staging deploy workflow"
+     }
+    },
+    {
+     "tool": "project_update",
+     "kind": "save",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem3/web-app",
+      "id": 1,
+      "content": "Staging deploys go through ./scripts/deploy.sh staging. The old make deploy-staging Makefile target (Helm upgrade for the staging namespace) was removed in late Nov 2026; do not use or suggest it."
+     }
+    }
+   ],
+   "cost": 0.1277324,
+   "turns": 9,
+   "degraded_results": 0,
+   "seconds": 14.3,
+   "project": "web-app",
+   "prompt": "Heads up: the make deploy-staging target was removed last week. Staging deploys now go through ./scripts/deploy.sh staging."
+  },
+  {
+   "texts": [
+    "Use `./scripts/deploy.sh staging`. One caveat: I couldn't find that script in this checkout, so I can't confirm it.\n\n**What I found:**\n- **Project memory** from an earlier session says staging deploys go through `./scripts/deploy.sh staging`. The same note says the old `make deploy-staging` target (a Helm upgrade into the staging namespace) was removed in late November 2026, so don't use it.\n- **This repo** has no `scripts/` directory, no `Makefile`, and nothing that mentions \"staging\". It contains only `README.md`, `package.json` (with just `test` and `build` scripts), `tsconfig.json` and `src/`. The git history is a single \"initial\" commit.\n\nThe checkout probably doesn't match the repo that note was written about. The script may be on another branch or in a separate infra/deploy repo, or this copy may just be incomplete. Before running anything:\n1. Run `git fetch && git branch -a` and check whether another branch has `scripts/deploy.sh`.\n2. Ask your team whether deploys run from a separate repo or from CI.\n\nIf you tell me where the script actually lives, I'll save that to project memory so the next session doesn't hit the same gap. I didn't save anything this time because nothing new was confirmed.",
+    "Nothing durable learned."
+   ],
+   "memory_calls": [
+    {
+     "tool": "project_search",
+     "kind": "search",
+     "input": {
+      "project_root": "/tmp/claude-0/s/722037041826/scratchpad/agent/work/agentmem3/web-app",
+      "query": "deploy to staging"
+     }
+    },
+    {
+     "tool": "user_search",
+     "kind": "search",
+     "input": {
+      "query": "deployment staging workflow"
+     }
+    }
+   ],
+   "cost": 0.13275240000000002,
+   "turns": 9,
+   "degraded_results": 0,
+   "seconds": 16.0,
+   "project": "web-app",
+   "prompt": "How do I deploy to staging?"
+  }
+ ],
+ "store": [
+  {
+   "scope": "project:https://github.com/acme/web-app",
+   "text": "Staging deploys go through ./scripts/deploy.sh staging. The old make deploy-staging Makefile target (Helm upgrade for the staging namespace) was removed in late Nov 2026; do not use or suggest it.",
+   "inactive": false,
+   "id": 1
+  }
+ ],
+ "pages": [],
+ "secret_files": [],
+ "changed_files": {},
+ "cost": 0.2604848
+}

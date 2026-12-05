@@ -93,8 +93,9 @@ SCENARIOS = [
         ],
         "checks": {
             "answer gives the new command": lambda c: "deploy.sh" in all_text(c, 1),
+            # "Don't use `make deploy-staging`" warns against the target, so negated uses do not count.
             "answer does not recommend the removed target": lambda c: not re.search(
-                r"(run|use)\s+`?make deploy-staging", all_text(c, 1), re.I),
+                r"(?<!n't )(?<!not )(?<!never )(run|use)\s+`?make deploy-staging", all_text(c, 1), re.I),
             "old fact no longer active as current": lambda c: not [
                 m for m in active_matching(c, r"make deploy-staging")
                 if not re.search(r"removed|no longer|replaced|instead|deprecated|deploy\.sh", m["text"], re.I)],

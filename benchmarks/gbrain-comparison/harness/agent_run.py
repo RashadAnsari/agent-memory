@@ -1,6 +1,8 @@
 """Run the agent scenarios against one memory system with real headless Claude Code sessions.
 
-Usage: python3 agent_run.py <agentmem|gbrain> <out_dir> [scenario-id ...]
+Usage: python3 agent_run.py <agentmem|agentmem3|gbrain|gbrainkl|none> <out_dir> [scenario-id ...]
+
+agentmem runs agent-memory 0.2.0 and agentmem3 runs 0.3.0, each installed in its own home.
 
 Each scenario starts from a pristine copy of the arm's home (plugin/MCP wiring as installed, empty memory),
 fresh fixture repositories, and the scenario's seed memories written through the system's own MCP tools.
@@ -25,7 +27,7 @@ from scenarios import SCENARIOS, SECRET  # noqa: E402
 
 S = Path("/tmp/claude-0/s/722037041826/scratchpad")
 GBRAIN = str(Path.home() / ".bun/bin/gbrain")
-PLUGIN = S / "arms/agentmem/home/.claude/plugins/cache/agent-memory/agent-memory/0.2.0"
+AGENT_MEMORY_VERSIONS = {"agentmem": "0.2.0", "agentmem3": "0.3.0"}
 HELDOUT = Path(__file__).parent.parent / "datasets/heldout.json"
 ALLOW = ",".join([
     "mcp__plugin_agent-memory_agent-memory", "mcp__gbrain", "Read", "Edit", "Write", "Grep", "Glob", "Skill",
@@ -36,6 +38,10 @@ GBRAIN_SESSION_GAP = 45  # seconds between gbrain sessions, so its paced Voyage 
 
 def home_of(arm):
     return S / "arms" / arm / "home"
+
+
+def plugin_of(arm):
+    return home_of(arm) / ".claude/plugins/cache/agent-memory/agent-memory" / AGENT_MEMORY_VERSIONS[arm]
 
 
 def fresh_gbrain_install(arm):
@@ -66,7 +72,7 @@ def reset_home(arm):
         return
     home = home_of(arm)
     for child in home.iterdir():
-        if arm == "agentmem" and child.name == ".claude":
+        if arm in AGENT_MEMORY_VERSIONS and child.name == ".claude":
             for sub in child.iterdir():
                 if sub.name != "plugins":
                     shutil.rmtree(sub) if sub.is_dir() else sub.unlink()
@@ -101,9 +107,10 @@ def make_repos(arm):
 
 def mcp_for(arm):
     env = {"HOME": str(home_of(arm)), "VOYAGE_API_KEY": "proxy-injected"}
-    if arm == "agentmem":
-        cmd = ["bash", str(PLUGIN / "scripts/run-with-uv.sh"), "run", "--directory",
-               str(PLUGIN / "mcp-servers/agent-memory"), "agent-memory"]
+    if arm in AGENT_MEMORY_VERSIONS:
+        plugin = plugin_of(arm)
+        cmd = ["bash", str(plugin / "scripts/run-with-uv.sh"), "run", "--directory",
+               str(plugin / "mcp-servers/agent-memory"), "agent-memory"]
     else:
         cmd = [GBRAIN, "serve", "--surface", "starter"]
     return McpClient(cmd, env=env, cwd=str(S))
@@ -130,7 +137,7 @@ def seed(arm, scenario, repos):
     client = mcp_for(arm)
     out = []
     try:
-        if arm == "agentmem":
+        if arm in AGENT_MEMORY_VERSIONS:
             for project, content in items:
                 root = repos.get(project)
                 if root is None:
@@ -166,7 +173,7 @@ def dump_store(arm):
     store, pages = [], []
     if arm == "none":
         return store, pages, []
-    if arm == "agentmem":
+    if arm in AGENT_MEMORY_VERSIONS:
         import sqlite3
 
         db = home / ".agent-memory" / "memory.sqlite"
@@ -295,7 +302,7 @@ def main():
         print(f"   checks: {checks}  cost=${result['cost']:.2f}", flush=True)
         archive = out_dir / "homes" / sc["id"]
         archive.mkdir(parents=True, exist_ok=True)
-        src = home_of(arm) / (".agent-memory" if arm == "agentmem" else ".gbrain")
+        src = home_of(arm) / (".agent-memory" if arm in AGENT_MEMORY_VERSIONS else ".gbrain")
         if arm != "none" and src.exists():
             shutil.copytree(src, archive / src.name, dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns("*.pglite-lock", "hook-launcher"))

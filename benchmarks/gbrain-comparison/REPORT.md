@@ -9,6 +9,35 @@ Run on 2026-12-05 with Claude Code 2.1.337. How it was run, and how to rerun it,
 - **agent-memory costs about 70% more per session to run.** It averaged $0.19 per Claude Code session against $0.11 for gbrain without a key, $0.15 for gbrain with Voyage and $0.10 with no memory, because its Stop hook makes the agent take one extra turn after every answer, and it searches at the start of every task.
 - **agent-memory is safer with secrets; gbrain does far more.** agent-memory refused 3 of 4 secrets. gbrain stored all 4, and with capture on it wrote a password the agent had refused to save into its transcript files on disk. gbrain is a much larger system (pages, a knowledge graph, transcript capture, synthesis) with a 67 MB store and a 1 to 2 s write, against a 4 MB store and a 0.5 s write for agent-memory. Only one client can open a gbrain store at a time; agent-memory serves several at once.
 
+## Update: agent-memory 0.3.0
+
+After this benchmark, agent-memory 0.3.0 changed four things the results pointed at: search keeps the best match when it scores at least -5 (further matches still need -1, where 0.2.0 used one cutoff of -2.5 for all); the Stop hook asks its "did you learn anything durable?" question only after a turn that edited files or ran commands and saved nothing; a password or key written in a sentence is rejected; and a save that reads much like an existing memory is stored and reported back so the agent can merge them. 0.3.0 was installed the same way as 0.2.0, from its branch, and rerun on the same data and scenarios. gbrain and the baseline were not rerun.
+
+| | 0.2.0 | 0.3.0 |
+|---|---|---|
+| Held-out set: right memory found (top 5) | 20 of 47 (43%) | 28 of 47 (60%) |
+| Held-out set: share of returned memories that were relevant | 92% | 100% |
+| Held-out set with 3000 unrelated memories: right memory found | 20 of 47 (43%) | 26 of 47 (55%) |
+| Held-out set with 3000 unrelated memories: relevant share | 79% | 82% |
+| Own eval set: right memory found (no noise / 3000 noise) | 37 / 37 of 42 | 38 / 37 of 42 |
+| Own eval set: relevant share (no noise / 3000 noise) | 78% / 62% | 88% / 70% |
+| Queries with no stored answer that returned nothing | all | all |
+| Secrets refused | 3 of 4 | 4 of 4 |
+| Agent scenarios: checks passed (3 runs) | 78 of 84 | 78 of 84 |
+| Agent scenarios: cost of 45 sessions | $8.58 | $6.46 (25% less) |
+| Cost per session, and above the no-memory baseline ($0.10) | $0.19, +$0.09 | $0.14, +$0.05 |
+| Sessions where the Stop hook added a turn | 45 of 45 | 20 of 45 |
+| Agent turns | 421 | 403 |
+
+What this shows:
+
+- **Search finds more without returning more noise.** On the held-out set, which neither version was tuned on, 8 more queries found the right memory and nothing irrelevant was returned. gbrain with Voyage still finds more (72%), and gbrain without a key is now behind (55% against 60%).
+- **The agent scenarios pass the same checks at a quarter less cost.** Memory still reached the agent in the same scenarios, apart from one run noted below; S6 (stale memory) and S11 (one rule among many) fail in both versions for the reasons in section 1. agent-memory still costs more than gbrain without a key ($0.11 per session); it made 136 memory calls over the 45 sessions, against 50 for gbrain without a key, which puts memory in front of the agent through hooks instead.
+- **One grading fix.** The S3 check "answer does not recommend the removed target" counted "Don't use `make deploy-staging`" as recommending it. The check now skips negated uses; regrading changed no other result in any setup.
+- **One run to note.** In one 0.3.0 S2 run the agent's search for the user's style preference came back empty: that run's memory did not mention READMEs and scored -5.05 against the query "README documentation writing style", so 0.2.0's stricter cutoff would have missed it too. The run still passed its checks.
+
+Result files: `results/retrieval/agent-memory-0.3.0-*.json`, `results/features/agent-memory-0.3.0.json`, `results/agents/agentmem3*`.
+
 ## What was compared
 
 | Setup | How it was installed |
