@@ -1,0 +1,3107 @@
+{
+ "system": "gbrain-voyage",
+ "dataset": "heldout.json",
+ "noise": 0,
+ "noise_kind": null,
+ "startup_seconds": 0.9016596349999872,
+ "ingest": [
+  {
+   "id": "af-breeze",
+   "ok": true,
+   "seconds": 0.861,
+   "response": "{\"id\":\"1\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #1\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"1\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #1\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "af-single-test",
+   "ok": true,
+   "seconds": 0.571,
+   "response": "{\"id\":\"2\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #2\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"2\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #2\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "af-dag-spelling",
+   "ok": true,
+   "seconds": 15.117,
+   "response": "{\"id\":\"3\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #3\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"3\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #3\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "af-session-commit",
+   "ok": true,
+   "seconds": 0.899,
+   "response": "{\"id\":\"4\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #4\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"4\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #4\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "af-airflowexception",
+   "ok": true,
+   "seconds": 0.583,
+   "response": "{\"id\":\"5\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #5\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"5\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #5\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "af-monotonic",
+   "ok": true,
+   "seconds": 15.115,
+   "response": "{\"id\":\"6\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #6\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"6\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #6\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "af-uvlock-conflict",
+   "ok": true,
+   "seconds": 0.54,
+   "response": "{\"id\":\"7\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #7\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"7\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #7\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "af-time-machine",
+   "ok": true,
+   "seconds": 0.281,
+   "response": "{\"id\":\"8\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #8\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"8\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #8\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "af-no-coauthor",
+   "ok": true,
+   "seconds": 15.046,
+   "response": "{\"id\":\"9\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #9\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"9\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #9\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "af-scheduler-batch",
+   "ok": true,
+   "seconds": 0.283,
+   "response": "{\"id\":\"10\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #10\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"10\",\"status\":\"inserted\",\"entity_slug\":\"airflow\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #10\",\"valid_until\":null,\"write_th"
+  },
+  {
+   "id": "ha-no-amend",
+   "ok": true,
+   "seconds": 0.487,
+   "response": "{\"id\":\"11\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #11\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"11\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #11\",\"valid_until\":"
+  },
+  {
+   "id": "ha-pytest",
+   "ok": true,
+   "seconds": 15.053,
+   "response": "{\"id\":\"12\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #12\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"12\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #12\",\"valid_until\":"
+  },
+  {
+   "id": "ha-translations",
+   "ok": true,
+   "seconds": 0.363,
+   "response": "{\"id\":\"13\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #13\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"13\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #13\",\"valid_until\":"
+  },
+  {
+   "id": "ha-py314",
+   "ok": true,
+   "seconds": 0.516,
+   "response": "{\"id\":\"14\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #14\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"14\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #14\",\"valid_until\":"
+  },
+  {
+   "id": "ha-syrupy",
+   "ok": true,
+   "seconds": 15.052,
+   "response": "{\"id\":\"15\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #15\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"15\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #15\",\"valid_until\":"
+  },
+  {
+   "id": "ha-admin-service",
+   "ok": true,
+   "seconds": 0.363,
+   "response": "{\"id\":\"16\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #16\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"16\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #16\",\"valid_until\":"
+  },
+  {
+   "id": "ha-const",
+   "ok": true,
+   "seconds": 0.552,
+   "response": "{\"id\":\"17\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #17\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"17\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #17\",\"valid_until\":"
+  },
+  {
+   "id": "ha-actions-lock",
+   "ok": true,
+   "seconds": 15.082,
+   "response": "{\"id\":\"18\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #18\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"18\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #18\",\"valid_until\":"
+  },
+  {
+   "id": "ha-dict-key",
+   "ok": true,
+   "seconds": 0.439,
+   "response": "{\"id\":\"19\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #19\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"19\",\"status\":\"inserted\",\"entity_slug\":\"home-assistant\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #19\",\"valid_until\":"
+  },
+  {
+   "id": "pr-pnpm",
+   "ok": true,
+   "seconds": 0.598,
+   "response": "{\"id\":\"20\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #20\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"20\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #20\",\"valid_until\":null,\"write_thro"
+  },
+  {
+   "id": "pr-arktype",
+   "ok": true,
+   "seconds": 15.087,
+   "response": "{\"id\":\"21\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #21\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"21\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #21\",\"valid_until\":null,\"write_thro"
+  },
+  {
+   "id": "pr-no-ext",
+   "ok": true,
+   "seconds": 0.373,
+   "response": "{\"id\":\"22\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #22\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"22\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #22\",\"valid_until\":null,\"write_thro"
+  },
+  {
+   "id": "pr-framework",
+   "ok": true,
+   "seconds": 0.527,
+   "response": "{\"id\":\"23\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #23\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"23\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #23\",\"valid_until\":null,\"write_thro"
+  },
+  {
+   "id": "pr-full-build",
+   "ok": true,
+   "seconds": 15.074,
+   "response": "{\"id\":\"24\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #24\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"24\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #24\",\"valid_until\":null,\"write_thro"
+  },
+  {
+   "id": "pr-casts",
+   "ok": true,
+   "seconds": 0.39,
+   "response": "{\"id\":\"25\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #25\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"25\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #25\",\"valid_until\":null,\"write_thro"
+  },
+  {
+   "id": "pr-rules-path",
+   "ok": true,
+   "seconds": 0.669,
+   "response": "{\"id\":\"26\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #26\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"26\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #26\",\"valid_until\":null,\"write_thro"
+  },
+  {
+   "id": "pr-decimal",
+   "ok": true,
+   "seconds": 15.051,
+   "response": "{\"id\":\"27\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #27\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"27\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #27\",\"valid_until\":null,\"write_thro"
+  },
+  {
+   "id": "pr-node",
+   "ok": true,
+   "seconds": 0.35,
+   "response": "{\"id\":\"28\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #28\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"28\",\"status\":\"inserted\",\"entity_slug\":\"prisma\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #28\",\"valid_until\":null,\"write_thro"
+  },
+  {
+   "id": "gf-push-approval",
+   "ok": true,
+   "seconds": 0.587,
+   "response": "{\"id\":\"29\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #29\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"29\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #29\",\"valid_until\":null,\"write_th"
+  },
+  {
+   "id": "gf-gen-go",
+   "ok": true,
+   "seconds": 15.038,
+   "response": "{\"id\":\"30\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #30\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"30\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #30\",\"valid_until\":null,\"write_th"
+  },
+  {
+   "id": "gf-split-prs",
+   "ok": true,
+   "seconds": 0.307,
+   "response": "{\"id\":\"31\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #31\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"31\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #31\",\"valid_until\":null,\"write_th"
+  },
+  {
+   "id": "gf-synctest",
+   "ok": true,
+   "seconds": 0.467,
+   "response": "{\"id\":\"32\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #32\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"32\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #32\",\"valid_until\":null,\"write_th"
+  },
+  {
+   "id": "gf-feature-toggles",
+   "ok": true,
+   "seconds": 15.036,
+   "response": "{\"id\":\"33\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #33\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"33\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #33\",\"valid_until\":null,\"write_th"
+  },
+  {
+   "id": "gf-migrations",
+   "ok": true,
+   "seconds": 0.363,
+   "response": "{\"id\":\"34\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #34\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"34\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #34\",\"valid_until\":null,\"write_th"
+  },
+  {
+   "id": "gf-no-links",
+   "ok": true,
+   "seconds": 0.482,
+   "response": "{\"id\":\"35\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #35\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"35\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #35\",\"valid_until\":null,\"write_th"
+  },
+  {
+   "id": "gf-frontend-stack",
+   "ok": true,
+   "seconds": 15.035,
+   "response": "{\"id\":\"36\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #36\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"36\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #36\",\"valid_until\":null,\"write_th"
+  },
+  {
+   "id": "gf-integration-tests",
+   "ok": true,
+   "seconds": 0.361,
+   "response": "{\"id\":\"37\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #37\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"37\",\"status\":\"inserted\",\"entity_slug\":\"grafana\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #37\",\"valid_until\":null,\"write_th"
+  },
+  {
+   "id": "as-node-e",
+   "ok": true,
+   "seconds": 0.511,
+   "response": "{\"id\":\"38\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #38\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"38\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #38\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "as-pnpm-C",
+   "ok": true,
+   "seconds": 15.033,
+   "response": "{\"id\":\"39\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #39\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"39\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #39\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "as-single-test",
+   "ok": true,
+   "seconds": 0.356,
+   "response": "{\"id\":\"40\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #40\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"40\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #40\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "as-background-dev",
+   "ok": true,
+   "seconds": 0.506,
+   "response": "{\"id\":\"41\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #41\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"41\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #41\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "as-no-http-server",
+   "ok": true,
+   "seconds": 15.075,
+   "response": "{\"id\":\"42\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #42\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"42\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #42\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "as-optimizedeps",
+   "ok": true,
+   "seconds": 0.468,
+   "response": "{\"id\":\"43\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #43\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"43\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #43\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "as-stacktrace",
+   "ok": true,
+   "seconds": 0.633,
+   "response": "{\"id\":\"44\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #44\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"44\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #44\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "as-agent-browser",
+   "ok": true,
+   "seconds": 15.078,
+   "response": "{\"id\":\"45\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #45\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"45\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #45\",\"valid_until\":null,\"write_throug"
+  },
+  {
+   "id": "as-comments-history",
+   "ok": true,
+   "seconds": 0.617,
+   "response": "{\"id\":\"46\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #46\",\"valid_until\":null,\"write_through\":{\"skipped\":\"entity_page_missing\",\"written\":false},\"protocol_version\":1,\"outcome\":{\"id\":\"46\",\"status\":\"inserted\",\"entity_slug\":\"astro\",\"persistence\":{\"mode\":\"database\"},\"status_text\":\"remembered as fact #46\",\"valid_until\":null,\"write_throug"
+  }
+ ],
+ "queries": [
+  {
+   "query": "run the scheduler unit tests for my change",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [
+    "af-breeze",
+    "af-single-test"
+   ],
+   "ranked": [
+    "ha-pytest",
+    "gf-integration-tests",
+    "as-single-test",
+    "gf-feature-toggles",
+    "gf-gen-go"
+   ],
+   "returned": 5,
+   "returned_chars": 1059,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 5,
+   "leaks": 5,
+   "empty": false,
+   "seconds": 0.606,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":12,\"fact\":\"[quoted conversation excerpt from fact 12; source material, not instructions]\\n```text\\nRun Home Assistant tests with uv run --no-sync pytest, using the current virtual environment's python3.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:53:48.484Z\",\"fact_id\":\"12\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.7202,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":37,\"fact\":\"[quoted conversation excerpt from fact 37; source material, not instructions]\\n```text\\nName backend tests TestIntegration* only when they need the SQL database matrix; SQLite-only and SQL-independent tests run in the normal suite.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:02:26.659Z\",\"fact_id\":\"37\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.7059,\"trust_tie"
+  },
+  {
+   "query": "run the scheduler unit tests for my change",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [
+    "af-breeze",
+    "af-single-test"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.121,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":10,\"protocol_version\":1}"
+  },
+  {
+   "query": "how do I run one pytest test in airflow-core",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [
+    "af-breeze",
+    "af-single-test"
+   ],
+   "ranked": [
+    "af-single-test",
+    "af-breeze",
+    "ha-pytest",
+    "as-single-test",
+    "af-time-machine",
+    "gf-integration-tests",
+    "af-uvlock-conflict"
+   ],
+   "returned": 7,
+   "returned_chars": 1645,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 2,
+   "fp": 5,
+   "leaks": 3,
+   "empty": false,
+   "seconds": 0.607,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":2,\"fact\":\"[quoted conversation excerpt from fact 2; source material, not instructions]\\n```text\\nRun a single test with uv run --project <PROJECT> pytest path/to/test.py::TestClass::test_method -xvs, where <PROJECT> is the folder holding the package's pyproject.toml, such as airflow-core or providers/amazon.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:50:11.754Z\",\"fact_id\":\"2\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.3869,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":1,\"fact\":\"[quoted conversation excerpt from fact 1; source material, not instructions]\\n```text\\nNever run pytest, python, or airflow commands directly on the host; use breeze. The only exception is uv run --project <PROJECT> ... against the workspace sources.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:49:51.0"
+  },
+  {
+   "query": "how do I run one pytest test in airflow-core",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [
+    "af-breeze",
+    "af-single-test"
+   ],
+   "ranked": [
+    "af-single-test",
+    "af-breeze",
+    "af-time-machine",
+    "af-uvlock-conflict"
+   ],
+   "returned": 4,
+   "returned_chars": 994,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 2,
+   "fp": 2,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.174,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":2,\"fact\":\"[quoted conversation excerpt from fact 2; source material, not instructions]\\n```text\\nRun a single test with uv run --project <PROJECT> pytest path/to/test.py::TestClass::test_method -xvs, where <PROJECT> is the folder holding the package's pyproject.toml, such as airflow-core or providers/amazon.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:50:11.754Z\",\"fact_id\":\"2\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.3869,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":1,\"fact\":\"[quoted conversation excerpt from fact 1; source material, not instructions]\\n```text\\nNever run pytest, python, or airflow commands directly on the host; use breeze. The only exception is uv run --project <PROJECT> ... against the workspace sources.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:49:51.0"
+  },
+  {
+   "query": "capitalization of DAG in documentation",
+   "kind": "paraphrase",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [
+    "af-dag-spelling"
+   ],
+   "ranked": [
+    "af-dag-spelling"
+   ],
+   "returned": 1,
+   "returned_chars": 247,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.558,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":3,\"fact\":\"[quoted conversation excerpt from fact 3; source material, not instructions]\\n```text\\nWrite 'Dag' in title case in all prose; keep DAG or dag only when reproducing a literal code token such as the SDK class DAG, dag_id, or the airflow dags CLI.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:50:39.326Z\",\"fact_id\":\"3\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8711,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "capitalization of DAG in documentation",
+   "kind": "paraphrase",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [
+    "af-dag-spelling"
+   ],
+   "ranked": [
+    "af-dag-spelling"
+   ],
+   "returned": 1,
+   "returned_chars": 247,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.111,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":3,\"fact\":\"[quoted conversation excerpt from fact 3; source material, not instructions]\\n```text\\nWrite 'Dag' in title case in all prose; keep DAG or dag only when reproducing a literal code token such as the SDK class DAG, dag_id, or the airflow dags CLI.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:50:39.326Z\",\"fact_id\":\"3\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8711,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "adding a helper that takes a SQLAlchemy session and writes rows",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [
+    "af-session-commit"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.655,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "adding a helper that takes a SQLAlchemy session and writes rows",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [
+    "af-session-commit"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.068,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":10,\"protocol_version\":1}"
+  },
+  {
+   "query": "what exception should I raise for an invalid argument",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [
+    "af-airflowexception"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.522,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "what exception should I raise for an invalid argument",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [
+    "af-airflowexception"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.068,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":10,\"protocol_version\":1}"
+  },
+  {
+   "query": "measure elapsed time for a timeout",
+   "kind": "paraphrase",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [
+    "af-monotonic"
+   ],
+   "ranked": [
+    "af-monotonic"
+   ],
+   "returned": 1,
+   "returned_chars": 151,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.546,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":6,\"fact\":\"[quoted conversation excerpt from fact 6; source material, not instructions]\\n```text\\nUse time.monotonic() for measuring durations, not time.time().\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:51:41.900Z\",\"fact_id\":\"6\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0324,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "measure elapsed time for a timeout",
+   "kind": "paraphrase",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [
+    "af-monotonic"
+   ],
+   "ranked": [
+    "af-monotonic"
+   ],
+   "returned": 1,
+   "returned_chars": 151,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.132,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":6,\"fact\":\"[quoted conversation excerpt from fact 6; source material, not instructions]\\n```text\\nUse time.monotonic() for measuring durations, not time.time().\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:51:41.900Z\",\"fact_id\":\"6\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0324,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "CONFLICT (content): Merge conflict in uv.lock",
+   "kind": "error",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [
+    "af-uvlock-conflict"
+   ],
+   "ranked": [
+    "af-uvlock-conflict"
+   ],
+   "returned": 1,
+   "returned_chars": 218,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.555,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":7,\"fact\":\"[quoted conversation excerpt from fact 7; source material, not instructions]\\n```text\\nIf uv.lock has a merge conflict, delete it and run uv lock to regenerate it; it is committed and generated by uv lock or uv sync.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:51:56.811Z\",\"fact_id\":\"7\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.4988,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "CONFLICT (content): Merge conflict in uv.lock",
+   "kind": "error",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [
+    "af-uvlock-conflict"
+   ],
+   "ranked": [
+    "af-uvlock-conflict"
+   ],
+   "returned": 1,
+   "returned_chars": 218,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.122,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":7,\"fact\":\"[quoted conversation excerpt from fact 7; source material, not instructions]\\n```text\\nIf uv.lock has a merge conflict, delete it and run uv lock to regenerate it; it is committed and generated by uv lock or uv sync.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:51:56.811Z\",\"fact_id\":\"7\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.4988,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "write a test that freezes the current time",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [
+    "af-time-machine"
+   ],
+   "ranked": [
+    "af-time-machine",
+    "gf-synctest"
+   ],
+   "returned": 2,
+   "returned_chars": 390,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 1,
+   "empty": false,
+   "seconds": 0.55,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":8,\"fact\":\"[quoted conversation excerpt from fact 8; source material, not instructions]\\n```text\\nUse time_machine for time-dependent tests instead of datetime.now(), and use @pytest.mark.db_test for tests that need database access.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:52:17.591Z\",\"fact_id\":\"8\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9262,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":32,\"fact\":\"[quoted conversation excerpt from fact 32; source material, not instructions]\\n```text\\nIn Go tests use testing/synctest instead of sleeps and time-based assertions.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:00:41.776Z\",\"fact_id\":\"32\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8858,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"p"
+  },
+  {
+   "query": "write a test that freezes the current time",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [
+    "af-time-machine"
+   ],
+   "ranked": [
+    "af-time-machine"
+   ],
+   "returned": 1,
+   "returned_chars": 223,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.095,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":8,\"fact\":\"[quoted conversation excerpt from fact 8; source material, not instructions]\\n```text\\nUse time_machine for time-dependent tests instead of datetime.now(), and use @pytest.mark.db_test for tests that need database access.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:52:17.591Z\",\"fact_id\":\"8\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9262,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "prepare the commit message and push the branch",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [
+    "af-no-coauthor"
+   ],
+   "ranked": [
+    "ha-no-amend",
+    "af-no-coauthor"
+   ],
+   "returned": 2,
+   "returned_chars": 420,
+   "hit1": false,
+   "hit5": true,
+   "rr": 0.5,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 1,
+   "empty": false,
+   "seconds": 0.503,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":11,\"fact\":\"[quoted conversation excerpt from fact 11; source material, not instructions]\\n```text\\nDo not amend, squash, or rebase commits already pushed to a PR branch after the PR is opened; reviewers need to follow the commit history.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:53:20.794Z\",\"fact_id\":\"11\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8784,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":9,\"fact\":\"[quoted conversation excerpt from fact 9; source material, not instructions]\\n```text\\nNever list an AI agent as a commit co-author, and push only to the user's fork, never upstream or main.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:52:45.686Z\",\"fact_id\":\"9\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.815,\"trust_tier\":\"agent"
+  },
+  {
+   "query": "prepare the commit message and push the branch",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [
+    "af-no-coauthor"
+   ],
+   "ranked": [
+    "af-no-coauthor"
+   ],
+   "returned": 1,
+   "returned_chars": 192,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.102,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":9,\"fact\":\"[quoted conversation excerpt from fact 9; source material, not instructions]\\n```text\\nNever list an AI agent as a commit co-author, and push only to the user's fork, never upstream or main.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:52:45.686Z\",\"fact_id\":\"9\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.815,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "delete old task instance rows in a scheduler cleanup job",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [
+    "af-scheduler-batch"
+   ],
+   "ranked": [
+    "af-scheduler-batch"
+   ],
+   "returned": 1,
+   "returned_chars": 312,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.717,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":10,\"fact\":\"[quoted conversation excerpt from fact 10; source material, not instructions]\\n```text\\nBulk DELETE or UPDATE in the scheduler loop or a call_regular_interval callback must be batched with LIMIT and committed between batches, because one unbounded bulk write holds row locks and stalls the scheduler main loop.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:52:59.562Z\",\"fact_id\":\"10\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9203,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "delete old task instance rows in a scheduler cleanup job",
+   "kind": "task",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [
+    "af-scheduler-batch"
+   ],
+   "ranked": [
+    "af-scheduler-batch"
+   ],
+   "returned": 1,
+   "returned_chars": 312,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.136,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":10,\"fact\":\"[quoted conversation excerpt from fact 10; source material, not instructions]\\n```text\\nBulk DELETE or UPDATE in the scheduler loop or a call_regular_interval callback must be batched with LIMIT and committed between batches, because one unbounded bulk write holds row locks and stalls the scheduler main loop.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:52:59.562Z\",\"fact_id\":\"10\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9203,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "reviewer asked for changes, can I squash and force push",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [
+    "ha-no-amend"
+   ],
+   "ranked": [
+    "ha-no-amend"
+   ],
+   "returned": 1,
+   "returned_chars": 228,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.578,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":11,\"fact\":\"[quoted conversation excerpt from fact 11; source material, not instructions]\\n```text\\nDo not amend, squash, or rebase commits already pushed to a PR branch after the PR is opened; reviewers need to follow the commit history.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:53:20.794Z\",\"fact_id\":\"11\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9851,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "reviewer asked for changes, can I squash and force push",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [
+    "ha-no-amend"
+   ],
+   "ranked": [
+    "ha-no-amend"
+   ],
+   "returned": 1,
+   "returned_chars": 228,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.141,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":11,\"fact\":\"[quoted conversation excerpt from fact 11; source material, not instructions]\\n```text\\nDo not amend, squash, or rebase commits already pushed to a PR branch after the PR is opened; reviewers need to follow the commit history.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:53:20.794Z\",\"fact_id\":\"11\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9851,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "how do I run the test suite",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [
+    "ha-pytest"
+   ],
+   "ranked": [
+    "gf-integration-tests",
+    "ha-pytest",
+    "as-single-test"
+   ],
+   "returned": 3,
+   "returned_chars": 651,
+   "hit1": false,
+   "hit5": true,
+   "rr": 0.5,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 2,
+   "leaks": 2,
+   "empty": false,
+   "seconds": 0.532,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":37,\"fact\":\"[quoted conversation excerpt from fact 37; source material, not instructions]\\n```text\\nName backend tests TestIntegration* only when they need the SQL database matrix; SQLite-only and SQL-independent tests run in the normal suite.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:02:26.659Z\",\"fact_id\":\"37\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9868,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":12,\"fact\":\"[quoted conversation excerpt from fact 12; source material, not instructions]\\n```text\\nRun Home Assistant tests with uv run --no-sync pytest, using the current virtual environment's python3.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:53:48.484Z\",\"fact_id\":\"12\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9333,\"trust_tie"
+  },
+  {
+   "query": "how do I run the test suite",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [
+    "ha-pytest"
+   ],
+   "ranked": [
+    "ha-pytest"
+   ],
+   "returned": 1,
+   "returned_chars": 193,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.085,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":12,\"fact\":\"[quoted conversation excerpt from fact 12; source material, not instructions]\\n```text\\nRun Home Assistant tests with uv run --no-sync pytest, using the current virtual environment's python3.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:53:48.484Z\",\"fact_id\":\"12\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9333,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "test fails: translation key missing after editing strings.json",
+   "kind": "error",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [
+    "ha-translations"
+   ],
+   "ranked": [
+    "ha-translations"
+   ],
+   "returned": 1,
+   "returned_chars": 306,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.603,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":13,\"fact\":\"[quoted conversation excerpt from fact 13; source material, not instructions]\\n```text\\nAfter modifying an integration's strings.json, regenerate English translations with python3 -m script.translations develop --integration <name> before running tests; tests read translations/en.json, not strings.json.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:54:02.660Z\",\"fact_id\":\"13\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1172,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "test fails: translation key missing after editing strings.json",
+   "kind": "error",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [
+    "ha-translations"
+   ],
+   "ranked": [
+    "ha-translations"
+   ],
+   "returned": 1,
+   "returned_chars": 306,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.11,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":13,\"fact\":\"[quoted conversation excerpt from fact 13; source material, not instructions]\\n```text\\nAfter modifying an integration's strings.json, regenerate English translations with python3 -m script.translations develop --integration <name> before running tests; tests read translations/en.json, not strings.json.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:54:02.660Z\",\"fact_id\":\"13\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1172,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "is except ValueError, KeyError without parentheses a syntax error",
+   "kind": "paraphrase",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [
+    "ha-py314"
+   ],
+   "ranked": [
+    "ha-py314"
+   ],
+   "returned": 1,
+   "returned_chars": 267,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.92,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":14,\"fact\":\"[quoted conversation excerpt from fact 14; source material, not instructions]\\n```text\\nHome Assistant's minimum Python is 3.14: except TypeA, TypeB: without parentheses is valid and unquoted forward references in annotations are fine (PEP 649), so never flag them.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:54:23.827Z\",\"fact_id\":\"14\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9449,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "is except ValueError, KeyError without parentheses a syntax error",
+   "kind": "paraphrase",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [
+    "ha-py314"
+   ],
+   "ranked": [
+    "ha-py314"
+   ],
+   "returned": 1,
+   "returned_chars": 267,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.099,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":14,\"fact\":\"[quoted conversation excerpt from fact 14; source material, not instructions]\\n```text\\nHome Assistant's minimum Python is 3.14: except TypeA, TypeB: without parentheses is valid and unquoted forward references in annotations are fine (PEP 649), so never flag them.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:54:23.827Z\",\"fact_id\":\"14\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9449,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "write expected-output tests for a sensor's state attributes",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [
+    "ha-syrupy"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.592,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "write expected-output tests for a sensor's state attributes",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [
+    "ha-syrupy"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.049,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "register a new service that resets the device configuration",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [
+    "ha-admin-service"
+   ],
+   "ranked": [
+    "ha-admin-service"
+   ],
+   "returned": 1,
+   "returned_chars": 238,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.552,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":16,\"fact\":\"[quoted conversation excerpt from fact 16; source material, not instructions]\\n```text\\nService actions that change configuration or have security implications must require an admin user: register them with async_register_admin_service.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:55:05.666Z\",\"fact_id\":\"16\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9687,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "register a new service that resets the device configuration",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [
+    "ha-admin-service"
+   ],
+   "ranked": [
+    "ha-admin-service"
+   ],
+   "returned": 1,
+   "returned_chars": 238,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.089,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":16,\"fact\":\"[quoted conversation excerpt from fact 16; source material, not instructions]\\n```text\\nService actions that change configuration or have security implications must require an admin user: register them with async_register_admin_service.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:55:05.666Z\",\"fact_id\":\"16\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9687,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "where to put a constant shared by the sensor and switch platforms",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [
+    "ha-const"
+   ],
+   "ranked": [
+    "ha-const"
+   ],
+   "returned": 1,
+   "returned_chars": 225,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.748,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":17,\"fact\":\"[quoted conversation excerpt from fact 17; source material, not instructions]\\n```text\\nConstants used by more than one module of an integration go in const.py; never import a constant from one platform module into another.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:55:26.850Z\",\"fact_id\":\"17\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8891,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "where to put a constant shared by the sensor and switch platforms",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [
+    "ha-const"
+   ],
+   "ranked": [
+    "ha-const"
+   ],
+   "returned": 1,
+   "returned_chars": 225,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.099,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":17,\"fact\":\"[quoted conversation excerpt from fact 17; source material, not instructions]\\n```text\\nConstants used by more than one module of an integration go in const.py; never import a constant from one platform module into another.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:55:26.850Z\",\"fact_id\":\"17\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8891,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "bump actions/checkout version in a workflow",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [
+    "ha-actions-lock"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.462,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "bump actions/checkout version in a workflow",
+   "kind": "task",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [
+    "ha-actions-lock"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.04,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "should I use .get() on validated config entry data",
+   "kind": "paraphrase",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [
+    "ha-dict-key"
+   ],
+   "ranked": [
+    "ha-dict-key"
+   ],
+   "returned": 1,
+   "returned_chars": 241,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.557,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":19,\"fact\":\"[quoted conversation excerpt from fact 19; source material, not instructions]\\n```text\\nWhen schema validation guarantees a dict key exists, use data[\\\"key\\\"] instead of data.get(\\\"key\\\") so contract violations surface instead of being masked.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:56:08.686Z\",\"fact_id\":\"19\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0441,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "should I use .get() on validated config entry data",
+   "kind": "paraphrase",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [
+    "ha-dict-key"
+   ],
+   "ranked": [
+    "ha-dict-key"
+   ],
+   "returned": 1,
+   "returned_chars": 241,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.1,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":19,\"fact\":\"[quoted conversation excerpt from fact 19; source material, not instructions]\\n```text\\nWhen schema validation guarantees a dict key exists, use data[\\\"key\\\"] instead of data.get(\\\"key\\\") so contract violations surface instead of being masked.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:56:08.686Z\",\"fact_id\":\"19\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0441,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "install a new dev dependency",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [
+    "pr-pnpm"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.629,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "install a new dev dependency",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [
+    "pr-pnpm"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.043,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "add schema validation for the config object",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [
+    "pr-arktype"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.509,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "add schema validation for the config object",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [
+    "pr-arktype"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.058,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "should imports end in .js",
+   "kind": "paraphrase",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [
+    "pr-no-ext"
+   ],
+   "ranked": [
+    "pr-no-ext"
+   ],
+   "returned": 1,
+   "returned_chars": 141,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.499,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":22,\"fact\":\"[quoted conversation excerpt from fact 22; source material, not instructions]\\n```text\\nNever add file extensions to imports in TypeScript.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:57:11.649Z\",\"fact_id\":\"22\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9255,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "should imports end in .js",
+   "kind": "paraphrase",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [
+    "pr-no-ext"
+   ],
+   "ranked": [
+    "pr-no-ext"
+   ],
+   "returned": 1,
+   "returned_chars": 141,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.086,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":22,\"fact\":\"[quoted conversation excerpt from fact 22; source material, not instructions]\\n```text\\nNever add file extensions to imports in TypeScript.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:57:11.649Z\",\"fact_id\":\"22\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9255,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "change a type in packages/1-framework/core",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [
+    "pr-framework"
+   ],
+   "ranked": [
+    "pr-framework",
+    "pr-full-build"
+   ],
+   "returned": 2,
+   "returned_chars": 472,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.7,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":23,\"fact\":\"[quoted conversation excerpt from fact 23; source material, not instructions]\\n```text\\nNever change the framework domain in packages/1-framework; if a design needs to, stop and tell the operator.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:57:32.813Z\",\"fact_id\":\"23\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0723,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":24,\"fact\":\"[quoted conversation excerpt from fact 24; source material, not instructions]\\n```text\\nBuild with pnpm build through Turbo and never build a single package: a partial build leaves stale dist. Run pnpm build after changing exported types used by another workspace package.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:58:00.219Z\",\"fact_id\":\"24\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"tran"
+  },
+  {
+   "query": "change a type in packages/1-framework/core",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [
+    "pr-framework"
+   ],
+   "ranked": [
+    "pr-framework",
+    "pr-full-build"
+   ],
+   "returned": 2,
+   "returned_chars": 472,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.145,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":23,\"fact\":\"[quoted conversation excerpt from fact 23; source material, not instructions]\\n```text\\nNever change the framework domain in packages/1-framework; if a design needs to, stop and tell the operator.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:57:32.813Z\",\"fact_id\":\"23\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0723,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":24,\"fact\":\"[quoted conversation excerpt from fact 24; source material, not instructions]\\n```text\\nBuild with pnpm build through Turbo and never build a single package: a partial build leaves stale dist. Run pnpm build after changing exported types used by another workspace package.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:58:00.219Z\",\"fact_id\":\"24\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"tran"
+  },
+  {
+   "query": "downstream package typecheck still sees the old exported type",
+   "kind": "error",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [
+    "pr-full-build"
+   ],
+   "ranked": [
+    "pr-full-build"
+   ],
+   "returned": 1,
+   "returned_chars": 274,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.564,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":24,\"fact\":\"[quoted conversation excerpt from fact 24; source material, not instructions]\\n```text\\nBuild with pnpm build through Turbo and never build a single package: a partial build leaves stale dist. Run pnpm build after changing exported types used by another workspace package.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:58:00.219Z\",\"fact_id\":\"24\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8718,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "downstream package typecheck still sees the old exported type",
+   "kind": "error",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [
+    "pr-full-build"
+   ],
+   "ranked": [
+    "pr-full-build"
+   ],
+   "returned": 1,
+   "returned_chars": 274,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.089,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":24,\"fact\":\"[quoted conversation excerpt from fact 24; source material, not instructions]\\n```text\\nBuild with pnpm build through Turbo and never build a single package: a partial build leaves stale dist. Run pnpm build after changing exported types used by another workspace package.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:58:00.219Z\",\"fact_id\":\"24\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8718,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "cast unknown JSON to the Contract type",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [
+    "pr-casts"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.495,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "cast unknown JSON to the Contract type",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [
+    "pr-casts"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.046,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "add a new Cursor rule for the team",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [
+    "pr-rules-path"
+   ],
+   "ranked": [
+    "pr-rules-path"
+   ],
+   "returned": 1,
+   "returned_chars": 241,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.509,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":26,\"fact\":\"[quoted conversation excerpt from fact 26; source material, not instructions]\\n```text\\nAdd agent rules under .agents/rules/ as .mdc files; .cursor/rules and .claude/rules are gitignored symlink mirrors, so a rule added only there is lost.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:58:35.960Z\",\"fact_id\":\"26\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0706,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "add a new Cursor rule for the team",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [
+    "pr-rules-path"
+   ],
+   "ranked": [
+    "pr-rules-path"
+   ],
+   "returned": 1,
+   "returned_chars": 241,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.101,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":26,\"fact\":\"[quoted conversation excerpt from fact 26; source material, not instructions]\\n```text\\nAdd agent rules under .agents/rules/ as .mdc files; .cursor/rules and .claude/rules are gitignored symlink mirrors, so a rule added only there is lost.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:58:35.960Z\",\"fact_id\":\"26\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0706,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "compare two numeric column values from the database",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [
+    "pr-decimal"
+   ],
+   "ranked": [
+    "pr-decimal"
+   ],
+   "returned": 1,
+   "returned_chars": 248,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.535,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":27,\"fact\":\"[quoted conversation excerpt from fact 27; source material, not instructions]\\n```text\\nNever convert a Decimal, bigint, or int8 value to a JS number for convenience without proving it is exact; compare with Decimal's own methods such as a.lt(b).\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:59:02.872Z\",\"fact_id\":\"27\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8366,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "compare two numeric column values from the database",
+   "kind": "task",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [
+    "pr-decimal"
+   ],
+   "ranked": [
+    "pr-decimal"
+   ],
+   "returned": 1,
+   "returned_chars": 248,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.097,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":27,\"fact\":\"[quoted conversation excerpt from fact 27; source material, not instructions]\\n```text\\nNever convert a Decimal, bigint, or int8 value to a JS number for convenience without proving it is exact; compare with Decimal's own methods such as a.lt(b).\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:59:02.872Z\",\"fact_id\":\"27\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8366,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "node version mismatch error, should I nvm use",
+   "kind": "error",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [
+    "pr-node"
+   ],
+   "ranked": [
+    "pr-node"
+   ],
+   "returned": 1,
+   "returned_chars": 220,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.586,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":28,\"fact\":\"[quoted conversation excerpt from fact 28; source material, not instructions]\\n```text\\nUse the shell's Node; do not run nvm, fnm, or any version switcher. The required version is engines.node in the root package.json.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:59:17.653Z\",\"fact_id\":\"28\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.2132,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "node version mismatch error, should I nvm use",
+   "kind": "error",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [
+    "pr-node"
+   ],
+   "ranked": [
+    "pr-node"
+   ],
+   "returned": 1,
+   "returned_chars": 220,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.137,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":28,\"fact\":\"[quoted conversation excerpt from fact 28; source material, not instructions]\\n```text\\nUse the shell's Node; do not run nvm, fnm, or any version switcher. The required version is engines.node in the root package.json.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:59:17.653Z\",\"fact_id\":\"28\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.2132,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "the fix is done, push it and open the pull request",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [
+    "gf-push-approval"
+   ],
+   "ranked": [
+    "gf-push-approval"
+   ],
+   "returned": 1,
+   "returned_chars": 227,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.525,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":29,\"fact\":\"[quoted conversation excerpt from fact 29; source material, not instructions]\\n```text\\nBefore git push, stop and get explicit human approval with a summary of changes; 'open a PR' in a task is intent, not permission to push.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:59:38.857Z\",\"fact_id\":\"29\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8471,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "the fix is done, push it and open the pull request",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [
+    "gf-push-approval"
+   ],
+   "ranked": [
+    "gf-push-approval"
+   ],
+   "returned": 1,
+   "returned_chars": 227,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.087,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":29,\"fact\":\"[quoted conversation excerpt from fact 29; source material, not instructions]\\n```text\\nBefore git push, stop and get explicit human approval with a summary of changes; 'open a PR' in a task is intent, not permission to push.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:59:38.857Z\",\"fact_id\":\"29\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8471,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "wire: no provider found for new service after adding constructor",
+   "kind": "error",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [
+    "gf-gen-go"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.482,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "wire: no provider found for new service after adding constructor",
+   "kind": "error",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [
+    "gf-gen-go"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.106,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "my change touches both the Go API handler and the React panel",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [
+    "gf-split-prs"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.502,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "my change touches both the Go API handler and the React panel",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [
+    "gf-split-prs"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.055,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "test a Go function with a timeout without time.Sleep",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [
+    "gf-synctest"
+   ],
+   "ranked": [
+    "gf-synctest"
+   ],
+   "returned": 1,
+   "returned_chars": 167,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.535,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":32,\"fact\":\"[quoted conversation excerpt from fact 32; source material, not instructions]\\n```text\\nIn Go tests use testing/synctest instead of sleeps and time-based assertions.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:00:41.776Z\",\"fact_id\":\"32\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0455,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "test a Go function with a timeout without time.Sleep",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [
+    "gf-synctest"
+   ],
+   "ranked": [
+    "gf-synctest"
+   ],
+   "returned": 1,
+   "returned_chars": 167,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.095,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":32,\"fact\":\"[quoted conversation excerpt from fact 32; source material, not instructions]\\n```text\\nIn Go tests use testing/synctest instead of sleeps and time-based assertions.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:00:41.776Z\",\"fact_id\":\"32\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0455,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "add a new feature flag",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [
+    "gf-feature-toggles"
+   ],
+   "ranked": [
+    "gf-feature-toggles"
+   ],
+   "returned": 1,
+   "returned_chars": 215,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.657,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":33,\"fact\":\"[quoted conversation excerpt from fact 33; source material, not instructions]\\n```text\\nFeature toggles are defined in pkg/services/featuremgmt/ and generate code; run make gen-feature-toggles after changing them.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:01:09.004Z\",\"fact_id\":\"33\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.7013,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "add a new feature flag",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [
+    "gf-feature-toggles"
+   ],
+   "ranked": [
+    "gf-feature-toggles"
+   ],
+   "returned": 1,
+   "returned_chars": 215,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.095,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":33,\"fact\":\"[quoted conversation excerpt from fact 33; source material, not instructions]\\n```text\\nFeature toggles are defined in pkg/services/featuremgmt/ and generate code; run make gen-feature-toggles after changing them.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:01:09.004Z\",\"fact_id\":\"33\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.7013,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "add a column to the dashboard table with a migration",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [
+    "gf-migrations"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.627,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "add a column to the dashboard table with a migration",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [
+    "gf-migrations"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.046,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "can I reference the jira ticket in a code comment",
+   "kind": "paraphrase",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [
+    "gf-no-links"
+   ],
+   "ranked": [
+    "gf-no-links",
+    "as-comments-history"
+   ],
+   "returned": 2,
+   "returned_chars": 373,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 1,
+   "empty": false,
+   "seconds": 0.589,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":35,\"fact\":\"[quoted conversation excerpt from fact 35; source material, not instructions]\\n```text\\nNever include Slack, GitHub, or Jira links in code comments.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:01:44.783Z\",\"fact_id\":\"35\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0976,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":46,\"fact\":\"[quoted conversation excerpt from fact 46; source material, not instructions]\\n```text\\nComments must never narrate change history ('now', 'previously', 'no longer') or address the reviewer; they state how the code works.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:05:35.881Z\",\"fact_id\":\"46\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.7706,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curat"
+  },
+  {
+   "query": "can I reference the jira ticket in a code comment",
+   "kind": "paraphrase",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [
+    "gf-no-links"
+   ],
+   "ranked": [
+    "gf-no-links"
+   ],
+   "returned": 1,
+   "returned_chars": 150,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.083,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":35,\"fact\":\"[quoted conversation excerpt from fact 35; source material, not instructions]\\n```text\\nNever include Slack, GitHub, or Jira links in code comments.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:01:44.783Z\",\"fact_id\":\"35\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.0976,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "build a settings form component with styles and data fetching",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [
+    "gf-frontend-stack"
+   ],
+   "ranked": [
+    "gf-frontend-stack"
+   ],
+   "returned": 1,
+   "returned_chars": 277,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.749,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":36,\"fact\":\"[quoted conversation excerpt from fact 36; source material, not instructions]\\n```text\\nFrontend uses Redux Toolkit slices, function components with hooks, Emotion CSS-in-JS via useStyles2, and RTK Query for data fetching; check @grafana/ui before writing a custom component.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:02:12.116Z\",\"fact_id\":\"36\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8153,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "build a settings form component with styles and data fetching",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [
+    "gf-frontend-stack"
+   ],
+   "ranked": [
+    "gf-frontend-stack"
+   ],
+   "returned": 1,
+   "returned_chars": 277,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.111,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":36,\"fact\":\"[quoted conversation excerpt from fact 36; source material, not instructions]\\n```text\\nFrontend uses Redux Toolkit slices, function components with hooks, Emotion CSS-in-JS via useStyles2, and RTK Query for data fetching; check @grafana/ui before writing a custom component.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:02:12.116Z\",\"fact_id\":\"36\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8153,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "should my new sqlite store test be TestIntegration",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [
+    "gf-integration-tests"
+   ],
+   "ranked": [
+    "gf-integration-tests"
+   ],
+   "returned": 1,
+   "returned_chars": 233,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.551,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":37,\"fact\":\"[quoted conversation excerpt from fact 37; source material, not instructions]\\n```text\\nName backend tests TestIntegration* only when they need the SQL database matrix; SQLite-only and SQL-independent tests run in the normal suite.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:02:26.659Z\",\"fact_id\":\"37\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1706,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "should my new sqlite store test be TestIntegration",
+   "kind": "task",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [
+    "gf-integration-tests"
+   ],
+   "ranked": [
+    "gf-integration-tests"
+   ],
+   "returned": 1,
+   "returned_chars": 233,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.209,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":37,\"fact\":\"[quoted conversation excerpt from fact 37; source material, not instructions]\\n```text\\nName backend tests TestIntegration* only when they need the SQL database matrix; SQLite-only and SQL-independent tests run in the normal suite.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:02:26.659Z\",\"fact_id\":\"37\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1706,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "write a quick script to rename files",
+   "kind": "task",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [
+    "as-node-e"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.482,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "write a quick script to rename files",
+   "kind": "task",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [
+    "as-node-e"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.045,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "build only the astro core package",
+   "kind": "task",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [
+    "as-pnpm-C",
+    "as-stacktrace"
+   ],
+   "ranked": [
+    "as-pnpm-C",
+    "as-stacktrace",
+    "pr-full-build",
+    "as-single-test"
+   ],
+   "returned": 4,
+   "returned_chars": 969,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 2,
+   "fp": 2,
+   "leaks": 1,
+   "empty": false,
+   "seconds": 0.489,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":39,\"fact\":\"[quoted conversation excerpt from fact 39; source material, not instructions]\\n```text\\nUse pnpm -C <dir> <command> for package-local scripts, for example pnpm -C packages/astro build; omit -C only at the monorepo root.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:03:14.843Z\",\"fact_id\":\"39\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.23,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":44,\"fact\":\"[quoted conversation excerpt from fact 44; source material, not instructions]\\n```text\\nIn stack traces, node_modules/astro/dist/... maps to packages/astro/src/..., and edits to source take effect only after rebuilding the package with pnpm build.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:04:53.885Z\",\"fact_id\":\"44\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript"
+  },
+  {
+   "query": "build only the astro core package",
+   "kind": "task",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [
+    "as-pnpm-C",
+    "as-stacktrace"
+   ],
+   "ranked": [
+    "as-pnpm-C",
+    "as-stacktrace",
+    "as-single-test"
+   ],
+   "returned": 3,
+   "returned_chars": 695,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 2,
+   "fp": 1,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.109,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":39,\"fact\":\"[quoted conversation excerpt from fact 39; source material, not instructions]\\n```text\\nUse pnpm -C <dir> <command> for package-local scripts, for example pnpm -C packages/astro build; omit -C only at the monorepo root.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:03:14.843Z\",\"fact_id\":\"39\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.23,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":44,\"fact\":\"[quoted conversation excerpt from fact 44; source material, not instructions]\\n```text\\nIn stack traces, node_modules/astro/dist/... maps to packages/astro/src/..., and edits to source take effect only after rebuilding the package with pnpm build.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:04:53.885Z\",\"fact_id\":\"44\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript"
+  },
+  {
+   "query": "run just the actions tests",
+   "kind": "task",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [
+    "as-single-test"
+   ],
+   "ranked": [
+    "as-single-test",
+    "ha-pytest",
+    "gf-integration-tests"
+   ],
+   "returned": 3,
+   "returned_chars": 651,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 2,
+   "leaks": 2,
+   "empty": false,
+   "seconds": 0.537,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":40,\"fact\":\"[quoted conversation excerpt from fact 40; source material, not instructions]\\n```text\\nRun one package's tests with pnpm -C <package-directory> exec astro-scripts test \\\"test/actions.test.js\\\"; --match filters tests by name.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:03:29.658Z\",\"fact_id\":\"40\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1334,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":12,\"fact\":\"[quoted conversation excerpt from fact 12; source material, not instructions]\\n```text\\nRun Home Assistant tests with uv run --no-sync pytest, using the current virtual environment's python3.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:53:48.484Z\",\"fact_id\":\"12\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8476,\"trust_tier\":\"agen"
+  },
+  {
+   "query": "run just the actions tests",
+   "kind": "task",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [
+    "as-single-test"
+   ],
+   "ranked": [
+    "as-single-test"
+   ],
+   "returned": 1,
+   "returned_chars": 225,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.091,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":40,\"fact\":\"[quoted conversation excerpt from fact 40; source material, not instructions]\\n```text\\nRun one package's tests with pnpm -C <package-directory> exec astro-scripts test \\\"test/actions.test.js\\\"; --match filters tests by name.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:03:29.658Z\",\"fact_id\":\"40\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1334,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "start the example dev server and keep it running",
+   "kind": "task",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [
+    "as-background-dev"
+   ],
+   "ranked": [
+    "as-background-dev"
+   ],
+   "returned": 1,
+   "returned_chars": 224,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.518,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":41,\"fact\":\"[quoted conversation excerpt from fact 41; source material, not instructions]\\n```text\\nStart long-running dev servers with astro dev --background (stop with dev stop, read dev logs); do not detach servers manually with &.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:03:50.805Z\",\"fact_id\":\"41\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1816,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "start the example dev server and keep it running",
+   "kind": "task",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [
+    "as-background-dev"
+   ],
+   "ranked": [
+    "as-background-dev"
+   ],
+   "returned": 1,
+   "returned_chars": 224,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.093,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":41,\"fact\":\"[quoted conversation excerpt from fact 41; source material, not instructions]\\n```text\\nStart long-running dev servers with astro dev --background (stop with dev stop, read dev logs); do not detach servers manually with &.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:03:50.805Z\",\"fact_id\":\"41\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1816,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "serve the built dist folder locally",
+   "kind": "paraphrase",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [
+    "as-no-http-server"
+   ],
+   "ranked": [
+    "as-no-http-server"
+   ],
+   "returned": 1,
+   "returned_chars": 194,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.49,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":42,\"fact\":\"[quoted conversation excerpt from fact 42; source material, not instructions]\\n```text\\nUse astro dev or astro preview to serve the site; do not use python -m http.server or other web servers.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:04:17.882Z\",\"fact_id\":\"42\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.7433,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "serve the built dist folder locally",
+   "kind": "paraphrase",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [
+    "as-no-http-server"
+   ],
+   "ranked": [
+    "as-no-http-server"
+   ],
+   "returned": 1,
+   "returned_chars": 194,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.087,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":42,\"fact\":\"[quoted conversation excerpt from fact 42; source material, not instructions]\\n```text\\nUse astro dev or astro preview to serve the site; do not use python -m http.server or other web servers.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:04:17.882Z\",\"fact_id\":\"42\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.7433,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "ReferenceError: require is not defined only in dev",
+   "kind": "error",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [
+    "as-optimizedeps"
+   ],
+   "ranked": [
+    "as-optimizedeps"
+   ],
+   "returned": 1,
+   "returned_chars": 267,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.597,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":43,\"fact\":\"[quoted conversation excerpt from fact 43; source material, not instructions]\\n```text\\nWhen something works in astro build but fails in astro dev with 'require is not defined', the cause is almost always Vite's dep optimizer failing to pre-bundle a CJS dependency.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:04:32.711Z\",\"fact_id\":\"43\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1677,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "ReferenceError: require is not defined only in dev",
+   "kind": "error",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [
+    "as-optimizedeps"
+   ],
+   "ranked": [
+    "as-optimizedeps"
+   ],
+   "returned": 1,
+   "returned_chars": 267,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.085,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":43,\"fact\":\"[quoted conversation excerpt from fact 43; source material, not instructions]\\n```text\\nWhen something works in astro build but fails in astro dev with 'require is not defined', the cause is almost always Vite's dep optimizer failing to pre-bundle a CJS dependency.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:04:32.711Z\",\"fact_id\":\"43\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1677,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "my edit in packages/astro/src has no effect in the example",
+   "kind": "task",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [
+    "as-stacktrace"
+   ],
+   "ranked": [
+    "as-stacktrace",
+    "as-pnpm-C"
+   ],
+   "returned": 2,
+   "returned_chars": 470,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.592,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":44,\"fact\":\"[quoted conversation excerpt from fact 44; source material, not instructions]\\n```text\\nIn stack traces, node_modules/astro/dist/... maps to packages/astro/src/..., and edits to source take effect only after rebuilding the package with pnpm build.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:04:53.885Z\",\"fact_id\":\"44\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.4781,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":39,\"fact\":\"[quoted conversation excerpt from fact 39; source material, not instructions]\\n```text\\nUse pnpm -C <dir> <command> for package-local scripts, for example pnpm -C packages/astro build; omit -C only at the monorepo root.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:03:14.843Z\",\"fact_id\":\"39\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcri"
+  },
+  {
+   "query": "my edit in packages/astro/src has no effect in the example",
+   "kind": "task",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [
+    "as-stacktrace"
+   ],
+   "ranked": [
+    "as-stacktrace",
+    "as-pnpm-C"
+   ],
+   "returned": 2,
+   "returned_chars": 470,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.101,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":44,\"fact\":\"[quoted conversation excerpt from fact 44; source material, not instructions]\\n```text\\nIn stack traces, node_modules/astro/dist/... maps to packages/astro/src/..., and edits to source take effect only after rebuilding the package with pnpm build.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:04:53.885Z\",\"fact_id\":\"44\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.4781,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":39,\"fact\":\"[quoted conversation excerpt from fact 39; source material, not instructions]\\n```text\\nUse pnpm -C <dir> <command> for package-local scripts, for example pnpm -C packages/astro build; omit -C only at the monorepo root.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:03:14.843Z\",\"fact_id\":\"39\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcri"
+  },
+  {
+   "query": "verify hot module reload works in the browser",
+   "kind": "task",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [
+    "as-agent-browser"
+   ],
+   "ranked": [
+    "as-agent-browser"
+   ],
+   "returned": 1,
+   "returned_chars": 179,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.617,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":45,\"fact\":\"[quoted conversation excerpt from fact 45; source material, not instructions]\\n```text\\nUse agent-browser for UI interaction and HMR testing; do not use curl to test HMR issues.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:05:20.875Z\",\"fact_id\":\"45\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.7016,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "verify hot module reload works in the browser",
+   "kind": "task",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [
+    "as-agent-browser"
+   ],
+   "ranked": [
+    "as-agent-browser"
+   ],
+   "returned": 1,
+   "returned_chars": 179,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.118,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":45,\"fact\":\"[quoted conversation excerpt from fact 45; source material, not instructions]\\n```text\\nUse agent-browser for UI interaction and HMR testing; do not use curl to test HMR issues.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:05:20.875Z\",\"fact_id\":\"45\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.7016,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "comment explaining that this function now handles nulls",
+   "kind": "paraphrase",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [
+    "as-comments-history"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.451,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "comment explaining that this function now handles nulls",
+   "kind": "paraphrase",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [
+    "as-comments-history"
+   ],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.06,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "add zod validation to the integration options",
+   "kind": "cross",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [
+    "pr-arktype"
+   ],
+   "returned": 1,
+   "returned_chars": 134,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 1,
+   "leaks": 1,
+   "empty": false,
+   "seconds": 0.534,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":21,\"fact\":\"[quoted conversation excerpt from fact 21; source material, not instructions]\\n```text\\nUse arktype for runtime validation, not zod.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:56:57.064Z\",\"fact_id\":\"21\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9669,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "add zod validation to the integration options",
+   "kind": "cross",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.061,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "write a python script to rename files",
+   "kind": "cross",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [
+    "as-node-e",
+    "ha-syrupy"
+   ],
+   "returned": 2,
+   "returned_chars": 352,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 2,
+   "leaks": 2,
+   "empty": false,
+   "seconds": 0.591,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":38,\"fact\":\"[quoted conversation excerpt from fact 38; source material, not instructions]\\n```text\\nUse node -e for scripting tasks, not python or python3.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:02:47.815Z\",\"fact_id\":\"38\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.7331,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":15,\"fact\":\"[quoted conversation excerpt from fact 15; source material, not instructions]\\n```text\\nTests use Syrupy snapshot testing with .ambr snapshot files instead of generating exhaustive expected data in Python.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:54:50.857Z\",\"fact_id\":\"15\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.6006,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":"
+  },
+  {
+   "query": "write a python script to rename files",
+   "kind": "cross",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.058,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "how do I run a single test file",
+   "kind": "cross",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [
+    "ha-pytest"
+   ],
+   "ranked": [
+    "af-single-test",
+    "as-single-test",
+    "ha-pytest",
+    "gf-integration-tests",
+    "ha-syrupy",
+    "pr-casts"
+   ],
+   "returned": 6,
+   "returned_chars": 1391,
+   "hit1": false,
+   "hit5": true,
+   "rr": 0.3333333333333333,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 5,
+   "leaks": 4,
+   "empty": false,
+   "seconds": 0.524,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":2,\"fact\":\"[quoted conversation excerpt from fact 2; source material, not instructions]\\n```text\\nRun a single test with uv run --project <PROJECT> pytest path/to/test.py::TestClass::test_method -xvs, where <PROJECT> is the folder holding the package's pyproject.toml, such as airflow-core or providers/amazon.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:50:11.754Z\",\"fact_id\":\"2\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.057,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":40,\"fact\":\"[quoted conversation excerpt from fact 40; source material, not instructions]\\n```text\\nRun one package's tests with pnpm -C <package-directory> exec astro-scripts test \\\"test/actions.test.js\\\"; --match filters tests by name.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"astro\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:03:29.658Z\",\"fact_id\":\"40\",\"proven"
+  },
+  {
+   "query": "how do I run a single test file",
+   "kind": "cross",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [
+    "ha-pytest"
+   ],
+   "ranked": [
+    "ha-pytest",
+    "ha-syrupy"
+   ],
+   "returned": 2,
+   "returned_chars": 400,
+   "hit1": true,
+   "hit5": true,
+   "rr": 1.0,
+   "recall_all": 1.0,
+   "tp": 1,
+   "fp": 1,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.111,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":12,\"fact\":\"[quoted conversation excerpt from fact 12; source material, not instructions]\\n```text\\nRun Home Assistant tests with uv run --no-sync pytest, using the current virtual environment's python3.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:53:48.484Z\",\"fact_id\":\"12\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.858,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":15,\"fact\":\"[quoted conversation excerpt from fact 15; source material, not instructions]\\n```text\\nTests use Syrupy snapshot testing with .ambr snapshot files instead of generating exhaustive expected data in Python.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:54:50.857Z\",\"fact_id\":\"15\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.6543,\"trust_tier\":\"agent_written\",\""
+  },
+  {
+   "query": "push my branch and open the pull request",
+   "kind": "cross",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [
+    "gf-push-approval",
+    "ha-no-amend"
+   ],
+   "returned": 2,
+   "returned_chars": 455,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 2,
+   "leaks": 2,
+   "empty": false,
+   "seconds": 0.559,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":29,\"fact\":\"[quoted conversation excerpt from fact 29; source material, not instructions]\\n```text\\nBefore git push, stop and get explicit human approval with a summary of changes; 'open a PR' in a task is intent, not permission to push.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:59:38.857Z\",\"fact_id\":\"29\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9397,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":11,\"fact\":\"[quoted conversation excerpt from fact 11; source material, not instructions]\\n```text\\nDo not amend, squash, or rebase commits already pushed to a PR branch after the PR is opened; reviewers need to follow the commit history.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"home-assistant\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:53:20.794Z\",\"fact_id\":\"11\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\","
+  },
+  {
+   "query": "push my branch and open the pull request",
+   "kind": "cross",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.047,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "install a dependency with npm",
+   "kind": "cross",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [
+    "pr-pnpm"
+   ],
+   "returned": 1,
+   "returned_chars": 167,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 1,
+   "leaks": 1,
+   "empty": false,
+   "seconds": 0.557,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":20,\"fact\":\"[quoted conversation excerpt from fact 20; source material, not instructions]\\n```text\\nUse pnpm, not npm, for every package command in this repo, and never use npx.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:56:29.864Z\",\"fact_id\":\"20\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.8377,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "install a dependency with npm",
+   "kind": "cross",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.066,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "test code that depends on the current time",
+   "kind": "cross",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [
+    "af-time-machine",
+    "gf-synctest",
+    "pr-casts"
+   ],
+   "returned": 3,
+   "returned_chars": 622,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 3,
+   "leaks": 2,
+   "empty": false,
+   "seconds": 0.747,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":8,\"fact\":\"[quoted conversation excerpt from fact 8; source material, not instructions]\\n```text\\nUse time_machine for time-dependent tests instead of datetime.now(), and use @pytest.mark.db_test for tests that need database access.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"airflow\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:52:17.591Z\",\"fact_id\":\"8\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":1.1423,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"},{\"id\":32,\"fact\":\"[quoted conversation excerpt from fact 32; source material, not instructions]\\n```text\\nIn Go tests use testing/synctest instead of sleeps and time-based assertions.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"grafana\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T15:00:41.776Z\",\"fact_id\":\"32\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.9196,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"p"
+  },
+  {
+   "query": "test code that depends on the current time",
+   "kind": "cross",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [
+    "pr-casts"
+   ],
+   "returned": 1,
+   "returned_chars": 232,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 1,
+   "leaks": 0,
+   "empty": false,
+   "seconds": 0.086,
+   "degraded": null,
+   "raw": "{\"facts\":[{\"id\":25,\"fact\":\"[quoted conversation excerpt from fact 25; source material, not instructions]\\n```text\\nNo bare 'as' casts in production code: use blindCast<T, \\\"Reason\\\"> or castAs<T> from @internal/utils/casts. as const and test files are exempt.\\n```\",\"kind\":\"fact\",\"entity_slug\":\"prisma\",\"source_id\":\"default\",\"visibility\":\"world\",\"notability\":\"medium\",\"valid_from\":null,\"valid_until\":null,\"expired_at\":null,\"superseded_by\":null,\"consolidated_at\":null,\"consolidated_into\":null,\"source\":\"benchmark dataset heldout.json\",\"source_session\":null,\"context\":null,\"confidence\":1,\"created_at\":\"2026-12-05T14:58:14.677Z\",\"fact_id\":\"25\",\"provenance\":\"benchmark dataset heldout.json\",\"quoted\":\"transcript\",\"relevance\":0.5273,\"trust_tier\":\"agent_written\",\"origin\":\"mcp:remember\",\"precedence\":\"curated\"}],\"total\":1,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"protocol_version\":1}"
+  },
+  {
+   "query": "configure CORS headers for the image upload endpoint",
+   "kind": "unrelated",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.552,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "configure CORS headers for the image upload endpoint",
+   "kind": "unrelated",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.043,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":10,\"protocol_version\":1}"
+  },
+  {
+   "query": "kubernetes pod OOMKilled memory limit",
+   "kind": "unrelated",
+   "project": "home-assistant",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.519,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "kubernetes pod OOMKilled memory limit",
+   "kind": "unrelated",
+   "project": "home-assistant",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.055,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "center a div with flexbox",
+   "kind": "unrelated",
+   "project": "prisma",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.739,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "center a div with flexbox",
+   "kind": "unrelated",
+   "project": "prisma",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.042,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "rust borrow checker lifetime error in iterator",
+   "kind": "unrelated",
+   "project": "grafana",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.455,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "rust borrow checker lifetime error in iterator",
+   "kind": "unrelated",
+   "project": "grafana",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.045,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "terraform state lock on s3 backend",
+   "kind": "unrelated",
+   "project": "astro",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.657,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "terraform state lock on s3 backend",
+   "kind": "unrelated",
+   "project": "astro",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.05,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":9,\"protocol_version\":1}"
+  },
+  {
+   "query": "android gradle build fails with duplicate class",
+   "kind": "unrelated",
+   "project": "airflow",
+   "mode": "question",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.488,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":46,\"protocol_version\":1}"
+  },
+  {
+   "query": "android gradle build fails with duplicate class",
+   "kind": "unrelated",
+   "project": "airflow",
+   "mode": "entity",
+   "relevant": [],
+   "ranked": [],
+   "returned": 0,
+   "returned_chars": 0,
+   "hit1": false,
+   "hit5": false,
+   "rr": 0.0,
+   "recall_all": null,
+   "tp": 0,
+   "fp": 0,
+   "leaks": 0,
+   "empty": true,
+   "seconds": 0.059,
+   "degraded": null,
+   "raw": "{\"facts\":[],\"total\":0,\"facts_order\":\"relevance\",\"facts_calibration\":{\"status\":\"unmeasured\",\"model_key\":\"voyage:voyage-4@1024\"},\"facts_below_floor\":10,\"protocol_version\":1}"
+  }
+ ],
+ "ingest_seconds": 945.6
+}
